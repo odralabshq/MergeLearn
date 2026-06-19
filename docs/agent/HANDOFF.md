@@ -5,7 +5,7 @@ The repository has a tested TypeScript CLI/core/MCP slice. `collectChangeContext
 
 ## What works
 - `npm run check`
-- `npm test` currently passes 30 tests.
+- `npm test` currently passes 31 tests.
 - `npm run build`
 - `npm run --silent cli -- analyze --repo . --format json`
 - `node dist/cli.js analyze --repo . --format markdown`
@@ -32,6 +32,7 @@ The repository has a tested TypeScript CLI/core/MCP slice. `collectChangeContext
 - Structured `repoPath` now exposes only the repo basename.
 - Fixture eval coverage added for deleted-test and dependency-change scenarios.
 - Initial import/reference blast-radius hints added to `ChangeContext` and Markdown output.
+- CLI `--output` support added; `mergelearn-output.md` is gitignored.
 
 ## What to read first after reset
 1. `docs/agent/AGENT_STATE.md`
@@ -42,7 +43,7 @@ The repository has a tested TypeScript CLI/core/MCP slice. `collectChangeContext
 6. `long_running_agent_manual_mergelearn.md`
 
 ## Immediate next action
-Consider Secretlint integration, or add CLI report output support if staying dependency-light.
+Consider Secretlint integration, or add MCP client configuration docs if staying dependency-light.
 
 ## Human input needed
 None right now.

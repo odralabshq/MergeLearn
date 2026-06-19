@@ -1,4 +1,7 @@
 #!/usr/bin/env node
+import { mkdir, writeFile } from 'node:fs/promises';
+import path from 'node:path';
+
 import { Command } from 'commander';
 
 import { collectChangeContext } from './core/diffCollector.js';
@@ -18,8 +21,9 @@ program
   .option('-b, --base <ref>', 'base ref for branch diff')
   .option('--head <ref>', 'head ref for branch diff', 'HEAD')
   .option('-f, --format <format>', 'json or markdown', 'markdown')
+  .option('-o, --output <path>', 'write output to a file instead of stdout')
   .option('--raw-diff', 'include raw diff in JSON output', false)
-  .action(async (options: { repo: string; base?: string; head?: string; format: string; rawDiff: boolean }) => {
+  .action(async (options: { repo: string; base?: string; head?: string; format: string; output?: string; rawDiff: boolean }) => {
     const context = await collectChangeContext({
       repoPath: options.repo,
       baseRef: options.base,
@@ -27,16 +31,24 @@ program
       includeRawDiff: options.rawDiff,
     });
 
+    let output: string;
     if (options.format === 'json') {
-      process.stdout.write(`${JSON.stringify(context, null, 2)}\n`);
-      return;
-    }
-
-    if (options.format !== 'markdown') {
+      output = `${JSON.stringify(context, null, 2)}\n`;
+    } else if (options.format === 'markdown') {
+      output = renderMarkdownPacket(context);
+    } else {
       throw new Error(`Unsupported format: ${options.format}`);
     }
 
-    process.stdout.write(renderMarkdownPacket(context));
+    if (options.output) {
+      const outputPath = path.resolve(options.output);
+      await mkdir(path.dirname(outputPath), { recursive: true });
+      await writeFile(outputPath, output);
+      process.stdout.write(`Wrote ${outputPath}\n`);
+      return;
+    }
+
+    process.stdout.write(output);
   });
 
 program.parseAsync(process.argv).catch((error: unknown) => {
