@@ -150,9 +150,9 @@ Opus found the MVP slice direction sound but flagged five risks: substring-based
 - Replaced `/dev/null` with `os.devNull` in untracked-file synthetic diffs.
 - Stopped using `tracked.stdout.includes()` to infer untracked files; porcelain status now marks `isUntracked`.
 - Added coverage for an untracked file whose path appears in another diff body.
+- Broadened best-effort redaction patterns and added a redaction matrix before LLM enhancement ships diffs upstream.
 
 ### Accepted but deferred
-- Broaden best-effort redaction patterns before any LLM enhancement ships diffs upstream.
 - Add repoPath validation/confinement and consider minimizing absolute repoPath in structured output.
 - Convert fixture eval from all-or-nothing checks to a reported score/threshold object.
 - Add deleted-production-file and large-diff risk signals.
