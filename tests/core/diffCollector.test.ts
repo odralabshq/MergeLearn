@@ -54,6 +54,11 @@ describe('collectChangeContext', () => {
     expect(byPath.get('.env.example')?.isConfig).toBe(true);
     expect(context.rawDiff).toContain('TOKEN=[REDACTED]');
     expect(context.rawDiff).not.toContain('super-secret-value');
+    expect(context.riskHotspots.map((risk) => risk.category)).toEqual([
+      'config-change',
+      'prod-code-without-test',
+      'prod-code-without-test',
+    ]);
     expect(context.totals.files).toBe(3);
   });
 

@@ -39,7 +39,7 @@ Deliverables:
 - MCP smoke test or documented manual verification.
 
 ## Phase 4: Risk heuristics and blast radius
-Status: Not started
+Status: In progress
 
 Deliverables:
 - Transparent risk categories and reasons.

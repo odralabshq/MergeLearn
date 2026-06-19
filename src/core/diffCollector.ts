@@ -13,6 +13,7 @@ import { hasHeadCommit, runGit } from './gitRunner.js';
 import { applyGitMetadata, combineGitMetadata, type GitFileMetadata } from './gitMetadata.js';
 import { validateGitRef } from './refs.js';
 import { redactSecrets } from './redact.js';
+import { analyzeRiskHotspots } from './risk.js';
 import { changeContextSchema } from './schema.js';
 import { parsePorcelainStatus, type StatusEntry } from './status.js';
 import type { ChangeContext, ChangedFile, CollectChangeContextOptions, DiffHunk, FileStatus } from './types.js';
@@ -191,6 +192,7 @@ export async function collectChangeContext(options: CollectChangeContextOptions)
       headRef: options.headRef ?? 'HEAD',
       currentBranch: branch.stdout.trim() || undefined,
       files,
+      riskHotspots: analyzeRiskHotspots(files),
       totals: totals(files),
       rawDiff: options.includeRawDiff ? redactSecrets(rawDiff) : undefined,
     };
@@ -205,6 +207,7 @@ export async function collectChangeContext(options: CollectChangeContextOptions)
     mode,
     currentBranch: branch.stdout.trim() || undefined,
     files,
+    riskHotspots: analyzeRiskHotspots(files),
     totals: totals(files),
     rawDiff: options.includeRawDiff ? redactSecrets(rawDiff) : undefined,
   };

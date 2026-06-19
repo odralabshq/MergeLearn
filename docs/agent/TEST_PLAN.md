@@ -29,6 +29,7 @@
 - Untracked file detection and config/dependency/test classification.
 - Branch diff with rename metadata.
 - Unsafe ref rejection.
+- Risk heuristic unit tests for dependency/config/deleted-test/prod-code-without-test.
 - Raw diff redaction for token-like values.
 - Clean working tree returns an empty context.
 - Repository without a HEAD commit still reports added files.

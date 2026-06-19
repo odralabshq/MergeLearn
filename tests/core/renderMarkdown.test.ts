@@ -31,6 +31,22 @@ describe('renderMarkdownPacket', () => {
         changedFile('package.json', { additions: 3, deletions: 1, language: 'json', isDependency: true }),
         changedFile('src/app.ts', { additions: 4, deletions: 1 }),
       ],
+      riskHotspots: [
+        {
+          level: 'medium',
+          category: 'dependency-change',
+          evidence: 'package.json',
+          why: 'Dependency manifests can change install, build, or runtime behavior.',
+          suggestedCheck: 'Run install/build checks and inspect lockfile intent.',
+        },
+        {
+          level: 'medium',
+          category: 'prod-code-without-test',
+          evidence: 'src/app.ts',
+          why: 'Production code changed without a nearby changed test in this diff.',
+          suggestedCheck: 'Run existing nearest tests or add focused coverage for the changed behavior.',
+        },
+      ],
       totals: { files: 2, additions: 7, deletions: 2 },
     };
     const expected = await readFile(new URL('../golden/change-packet.md', import.meta.url), 'utf8');

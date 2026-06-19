@@ -15,6 +15,9 @@ MergeLearn starts as a local CLI plus MCP server over shared deterministic core 
 ## Data flow
 Developer or agent calls CLI/MCP -> core analyzer collects Git evidence -> classifier/risk engine annotates evidence -> renderer emits Markdown/JSON packet.
 
+## Core contract
+`ChangeContext` contains changed files, totals, optional redacted raw diff, and structured `riskHotspots`. Risk hotspots are advisory objects with level, category, evidence path, why-it-matters text, and suggested check.
+
 ## Privacy model
 - Local-first by default.
 - No source code is sent to an external LLM unless explicitly configured later.

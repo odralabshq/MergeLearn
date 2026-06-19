@@ -1,0 +1,72 @@
+import path from 'node:path';
+
+import type { ChangedFile, RiskHotspot } from './types.js';
+
+function isProductionSource(file: ChangedFile): boolean {
+  return !file.isTest
+    && !file.isConfig
+    && !file.isDependency
+    && !file.isGenerated
+    && !file.isBinary
+    && !['markdown', 'text', 'json', 'yaml'].includes(file.language);
+}
+
+function normalizedStem(filePath: string): string {
+  return path.basename(filePath).replace(/\.(test|spec)\.[^.]+$/, '').replace(/\.[^.]+$/, '').toLowerCase();
+}
+
+function hasNearbyChangedTest(file: ChangedFile, files: ChangedFile[]): boolean {
+  const stem = normalizedStem(file.path);
+  return files.some((candidate) => {
+    if (!candidate.isTest) return false;
+    const testStem = normalizedStem(candidate.path);
+    return testStem.includes(stem) || stem.includes(testStem);
+  });
+}
+
+function hotspot(input: RiskHotspot): RiskHotspot {
+  return input;
+}
+
+export function analyzeRiskHotspots(files: ChangedFile[]): RiskHotspot[] {
+  const risks: RiskHotspot[] = [];
+  for (const file of files) {
+    if (file.isDependency) {
+      risks.push(hotspot({
+        level: 'medium',
+        category: 'dependency-change',
+        evidence: file.path,
+        why: 'Dependency manifests can change install, build, or runtime behavior.',
+        suggestedCheck: 'Run install/build checks and inspect lockfile intent.',
+      }));
+    }
+    if (file.isConfig) {
+      risks.push(hotspot({
+        level: 'medium',
+        category: 'config-change',
+        evidence: file.path,
+        why: 'Configuration changes can alter environments or deployment behavior.',
+        suggestedCheck: 'Verify defaults, required variables, and environment-specific behavior.',
+      }));
+    }
+    if (file.isTest && file.status === 'deleted') {
+      risks.push(hotspot({
+        level: 'high',
+        category: 'deleted-test',
+        evidence: file.path,
+        why: 'Deleting tests can silently reduce coverage for changed behavior.',
+        suggestedCheck: 'Confirm replacement coverage or justify the removed test.',
+      }));
+    }
+    if (isProductionSource(file) && file.status !== 'deleted' && !hasNearbyChangedTest(file, files)) {
+      risks.push(hotspot({
+        level: 'medium',
+        category: 'prod-code-without-test',
+        evidence: file.path,
+        why: 'Production code changed without a nearby changed test in this diff.',
+        suggestedCheck: 'Run existing nearest tests or add focused coverage for the changed behavior.',
+      }));
+    }
+  }
+  return risks;
+}

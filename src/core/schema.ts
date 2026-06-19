@@ -35,6 +35,14 @@ export const changedFileSchema = z.object({
   hunks: z.array(diffHunkSchema),
 });
 
+export const riskHotspotSchema = z.object({
+  level: z.enum(['low', 'medium', 'high']),
+  category: z.enum(['dependency-change', 'config-change', 'deleted-test', 'prod-code-without-test']),
+  evidence: z.string().min(1),
+  why: z.string().min(1),
+  suggestedCheck: z.string().min(1),
+});
+
 export const changeContextSchema = z.object({
   repoPath: z.string().min(1),
   mode: diffModeSchema,
@@ -42,6 +50,7 @@ export const changeContextSchema = z.object({
   headRef: z.string().min(1).optional(),
   currentBranch: z.string().min(1).optional(),
   files: z.array(changedFileSchema),
+  riskHotspots: z.array(riskHotspotSchema),
   totals: z.object({
     files: z.number().int().nonnegative(),
     additions: z.number().int().nonnegative(),

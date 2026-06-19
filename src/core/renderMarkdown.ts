@@ -1,4 +1,4 @@
-import type { ChangeContext, ChangedFile } from './types.js';
+import type { ChangeContext, ChangedFile, RiskHotspot } from './types.js';
 
 function flags(file: ChangedFile): string {
   const values = [
@@ -20,6 +20,10 @@ function reviewReason(file: ChangedFile): string {
   return 'test/supporting change; verify it matches the intended behavior';
 }
 
+function renderRiskLevel(level: RiskHotspot['level']): string {
+  return level[0].toUpperCase() + level.slice(1);
+}
+
 export function renderMarkdownPacket(context: ChangeContext): string {
   const lines: string[] = [];
   lines.push('# Change Understanding Packet');
@@ -38,12 +42,12 @@ export function renderMarkdownPacket(context: ChangeContext): string {
   lines.push('## 3. Risk hotspots');
   lines.push('| Risk | Evidence | Why it matters | Suggested check |');
   lines.push('|---|---|---|---|');
-  const hotspots = context.files.filter((file) => file.isConfig || file.isDependency || file.status === 'deleted');
+  const hotspots = context.riskHotspots;
   if (hotspots.length === 0) {
     lines.push('| Low/Unknown | No deterministic hotspot rule fired | Only basic diff rules have run | Inspect changed source and run relevant tests |');
   } else {
-    for (const file of hotspots) {
-      lines.push(`| Medium | ${file.path} (${flags(file)}) | ${reviewReason(file)} | Inspect diff hunks and run targeted tests |`);
+    for (const risk of hotspots) {
+      lines.push(`| ${renderRiskLevel(risk.level)} | ${risk.evidence} (${risk.category}) | ${risk.why} | ${risk.suggestedCheck} |`);
     }
   }
   lines.push('');
