@@ -1,4 +1,4 @@
-import { readFile } from 'node:fs/promises';
+import { readFile, realpath } from 'node:fs/promises';
 import path from 'node:path';
 
 import { redactSecrets } from './redact.js';
@@ -17,13 +17,21 @@ function snippetBounds(file: ChangedFile, totalLines: number): { startLine: numb
   return { startLine, endLine };
 }
 
+function isInside(parent: string, child: string): boolean {
+  const relative = path.relative(parent, child);
+  return relative === '' || (!relative.startsWith('..') && !path.isAbsolute(relative));
+}
+
 export async function extractSourceSnippets(repoPath: string, files: ChangedFile[]): Promise<SourceSnippet[]> {
   const snippets: SourceSnippet[] = [];
+  const realRepoPath = await realpath(repoPath);
   for (const file of files) {
     if (snippets.length >= 8 || !shouldSnippet(file)) continue;
     try {
       const fullPath = path.join(repoPath, file.path);
-      const content = await readFile(fullPath, 'utf8');
+      const realFilePath = await realpath(fullPath);
+      if (!isInside(realRepoPath, realFilePath)) continue;
+      const content = await readFile(realFilePath, 'utf8');
       const lines = content.split(/\r?\n/);
       const bounds = snippetBounds(file, lines.length);
       if (!bounds) continue;

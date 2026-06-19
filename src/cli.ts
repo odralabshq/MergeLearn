@@ -23,12 +23,14 @@ program
   .option('-f, --format <format>', 'json or markdown', 'markdown')
   .option('-o, --output <path>', 'write output to a file instead of stdout')
   .option('--raw-diff', 'include raw diff in JSON output', false)
-  .action(async (options: { repo: string; base?: string; head?: string; format: string; output?: string; rawDiff: boolean }) => {
+  .option('--snippets', 'include bounded redacted source snippets', false)
+  .action(async (options: { repo: string; base?: string; head?: string; format: string; output?: string; rawDiff: boolean; snippets: boolean }) => {
     const context = await collectChangeContext({
       repoPath: options.repo,
       baseRef: options.base,
       headRef: options.head,
       includeRawDiff: options.rawDiff,
+      includeSnippets: options.snippets,
     });
 
     let output: string;

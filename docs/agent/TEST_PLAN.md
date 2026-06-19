@@ -32,7 +32,7 @@
 - Dependency/config/deleted-test/deleted-production/large-diff/prod-code-without-test risk signals, with severity sorting and package-manager-specific dependency review hints.
 - Import/reference blast-radius hints for changed modules with tracked callers.
 - Repo-context summaries for nearby tracked tests and sibling files.
-- Bounded source snippets around changed hunks with redaction.
+- Bounded source snippets around changed hunks with redaction; source snippets are opt-in and symlink reads outside the repo are skipped.
 - Raw diff redaction for token-like values.
 - Redaction matrix covers AWS, GitHub, Slack, Google API keys, bearer JWTs, URL userinfo credentials, generic assignments, and private keys.
 - Clean working tree returns an empty context.

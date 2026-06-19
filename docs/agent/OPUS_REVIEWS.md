@@ -166,3 +166,29 @@ Opus found the MVP slice direction sound but flagged five risks: substring-based
 
 ### First recommendation
 The first recommendation was to fix test-pairing false negatives. This was completed before further scope expansion.
+
+## Review 3: Follow-up MVP critique after context/dependency/snippet slices
+Date: 2026-06-20
+Reviewer model: claude-opus-4.8 (custom Opus/Kiro route)
+Prompt: docs/agent/opus_prompts/followup_mvp_review.md
+Raw log: docs/agent/opus_reviews_followup_mvp.log
+
+### Top reviewer concerns
+1. Source snippets were default-on despite the privacy model; make them opt-in like raw diff and guard symlink reads.
+2. Branch-diff snippets would read the working tree rather than the target ref; skip snippets for branch diffs until ref-aware extraction is implemented.
+3. Risk heuristics can over-fire, especially prod-code-without-test and unknown-language files.
+4. Renderer still needs output caps and Markdown escaping for tables/fences.
+5. MCP tools overlap because `analyze_current_changes` accepts `baseRef` while `analyze_branch_diff` also exists.
+
+### Actions taken immediately
+- Made source snippets opt-in through CLI `--snippets`, MCP `includeSnippets`, and core `includeSnippets`.
+- Left branch-diff source snippets disabled for now.
+- Added realpath containment before snippet file reads so symlinks outside the repo are skipped.
+- Added tests for opt-in snippet extraction, branch-diff snippet skipping, and out-of-repo symlink skipping.
+
+### Accepted but deferred
+- Tighten prod-code-without-test using existing repo tests from `repoContext`.
+- Cap/escape Markdown risk/blast/context sections more consistently.
+- Clarify or collapse overlapping MCP tool semantics.
+- Add docs-only/LICENSE negative eval.
+- Implement ref-aware branch-diff snippets using `git show` only if snippets remain valuable.

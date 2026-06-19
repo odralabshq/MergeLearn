@@ -41,6 +41,7 @@ The repository has a tested TypeScript CLI/core/MCP slice. `collectChangeContext
 - Fixture/eval authoring docs added at `docs/EVAL_AUTHORING.md`.
 - Package-manager-specific dependency review hints added.
 - Bounded source snippets added with redaction before Markdown/JSON exposure.
+- Follow-up Opus/Kiro critique processed: snippets are opt-in and symlink-contained; branch-diff snippets are skipped until ref-aware extraction exists.
 - Severity sorting added for risk hotspots and review path ordering.
 
 ## What to read first after reset
@@ -52,7 +53,7 @@ The repository has a tested TypeScript CLI/core/MCP slice. `collectChangeContext
 6. `long_running_agent_manual_mergelearn.md`
 
 ## Immediate next action
-Process Opus/Kiro follow-up critique when ready, then add optional snippet toggles/limits to CLI/MCP.
+Tighten prod-code-without-test using existing nearby tests from `repoContext`, then add a docs-only/LICENSE negative eval.
 
 ## Human input needed
 None right now.

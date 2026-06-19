@@ -18,7 +18,7 @@ Both tools return:
 - human-readable Markdown in `content` by default,
 - structured `ChangeContext` in `structuredContent`,
 - basename-only `repoPath` to avoid exposing absolute filesystem layout,
-- no raw diff unless `includeRawDiff: true` is passed. Raw diff is best-effort redacted.
+- No raw diff or source snippets unless explicitly requested. Raw diff and snippets are best-effort redacted.
 
 ## Example stdio config
 
@@ -67,7 +67,8 @@ Working tree:
 ```json
 {
   "repoPath": "/home/adam/KnowMerge",
-  "format": "markdown"
+  "format": "markdown",
+  "includeSnippets": false
 }
 ```
 
@@ -78,6 +79,7 @@ Branch diff:
   "repoPath": "/home/adam/KnowMerge",
   "baseRef": "main",
   "headRef": "HEAD",
-  "format": "json"
+  "format": "json",
+  "includeSnippets": false
 }
 ```

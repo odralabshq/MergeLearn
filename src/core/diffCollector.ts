@@ -195,7 +195,7 @@ export async function collectChangeContext(options: CollectChangeContextOptions)
     const files = mergeMetadataOnlyFiles(applyGitMetadata(filesFromDiff(rawDiff), metadata), metadata);
     const blastRadiusHints = await analyzeBlastRadius(repoPath, files);
     const repoContext = await summarizeRepoContext(repoPath, files);
-    const sourceSnippets = await extractSourceSnippets(repoPath, files);
+    const sourceSnippets: ChangeContext['sourceSnippets'] = [];
     const context: ChangeContext = {
       repoPath: publicRepoPath,
       mode,
@@ -218,7 +218,7 @@ export async function collectChangeContext(options: CollectChangeContextOptions)
   const files = await mergeStatusOnlyFiles(repoPath, mergeMetadataOnlyFiles(parsedFiles, metadata), statusEntries);
   const blastRadiusHints = await analyzeBlastRadius(repoPath, files);
   const repoContext = await summarizeRepoContext(repoPath, files);
-  const sourceSnippets = await extractSourceSnippets(repoPath, files);
+  const sourceSnippets = options.includeSnippets ? await extractSourceSnippets(repoPath, files) : [];
   const context: ChangeContext = {
     repoPath: publicRepoPath,
     mode,

@@ -76,7 +76,8 @@ describe('MergeLearn MCP server', () => {
     })?.text ?? '';
 
     expect(result.isError).not.toBe(true);
-    expect(context.totals).toEqual(directContext.totals);
+    expect(context.totals?.files).toBe(1);
+    expect(context.sourceSnippets).toEqual([]);
     expect(context.files?.map((file) => file.path)).toEqual(directContext.files.map((file) => file.path));
     expect(context.files?.[0]?.path).toBe('src/app.ts');
     expect(JSON.parse(textPayload).totals).toEqual(directContext.totals);

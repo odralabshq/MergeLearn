@@ -1,5 +1,5 @@
 import { execFile } from 'node:child_process';
-import { mkdtemp, mkdir, writeFile } from 'node:fs/promises';
+import { mkdtemp, mkdir, symlink, writeFile } from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
 import { promisify } from 'node:util';
@@ -44,7 +44,7 @@ describe('collectChangeContext', () => {
     await write(repo, 'src/newUtil.ts', 'export const value = 42;\n');
     await write(repo, '.env.example', 'TOKEN=super-secret-value\n');
 
-    const context = await collectChangeContext({ repoPath: repo, includeRawDiff: true });
+    const context = await collectChangeContext({ repoPath: repo, includeRawDiff: true, includeSnippets: true });
     const byPath = new Map(context.files.map((file) => [file.path, file]));
 
     expect(context.mode).toBe('working-tree');
@@ -73,6 +73,18 @@ describe('collectChangeContext', () => {
     expect(context.totals.files).toBe(3);
   });
 
+  it('does not snippet tracked symlinks that resolve outside the repo', async () => {
+    const repo = await createRepo();
+    const outside = path.join(await mkdtemp(path.join(os.tmpdir(), 'mergelearn-outside-')), 'secret.ts');
+    await writeFile(outside, 'export const token = "outside-secret";\n');
+    await symlink(outside, path.join(repo, 'src/leak.ts'));
+
+    const context = await collectChangeContext({ repoPath: repo, includeSnippets: true });
+
+    expect(context.files.some((file) => file.path === 'src/leak.ts')).toBe(true);
+    expect(context.sourceSnippets.some((snippet) => snippet.path === 'src/leak.ts')).toBe(false);
+  });
+
   it('collects branch diffs with rename information', async () => {
     const repo = await createRepo();
     await git(repo, ['checkout', '-b', 'feature/rename-handler']);
@@ -82,7 +94,7 @@ describe('collectChangeContext', () => {
     await git(repo, ['add', '.']);
     await git(repo, ['commit', '-m', 'rename handler']);
 
-    const context = await collectChangeContext({ repoPath: repo, baseRef: 'main' });
+    const context = await collectChangeContext({ repoPath: repo, baseRef: 'main', includeSnippets: true });
     const renamed = context.files.find((file) => file.path === 'src/routes/handler.ts');
 
     expect(context.mode).toBe('branch-diff');
@@ -90,6 +102,7 @@ describe('collectChangeContext', () => {
     expect(renamed?.status).toBe('renamed');
     expect(renamed?.oldPath).toBe('src/handler.ts');
     expect(renamed?.additions).toBeGreaterThan(0);
+    expect(context.sourceSnippets).toEqual([]);
   });
 
   it('rejects unsafe branch diff refs before invoking git', async () => {

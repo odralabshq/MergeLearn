@@ -13,6 +13,7 @@ const analyzeInputSchema = z.object({
   headRef: z.string().min(1).optional(),
   format: z.enum(['json', 'markdown']).default('markdown'),
   includeRawDiff: z.boolean().default(false),
+  includeSnippets: z.boolean().default(false),
 });
 
 const branchInputSchema = analyzeInputSchema.extend({
@@ -27,6 +28,7 @@ async function runAnalysis(input: AnalyzeInput) {
     baseRef: input.baseRef,
     headRef: input.headRef,
     includeRawDiff: input.includeRawDiff,
+    includeSnippets: input.includeSnippets,
   });
   const text = input.format === 'json'
     ? JSON.stringify(context, null, 2)

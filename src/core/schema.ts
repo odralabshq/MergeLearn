@@ -95,4 +95,5 @@ export const collectChangeContextOptionsSchema = z.object({
   baseRef: z.string().min(1).optional(),
   headRef: z.string().min(1).optional(),
   includeRawDiff: z.boolean().optional(),
+  includeSnippets: z.boolean().optional(),
 });
