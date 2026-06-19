@@ -38,6 +38,16 @@ export function renderMarkdownPacket(context: ChangeContext): string {
     const oldPath = file.oldPath ? ` (from ${file.oldPath})` : '';
     lines.push(`- ${file.path}${oldPath}: ${file.status}, ${file.additions}+/${file.deletions}-, ${file.language}, ${flags(file)}.`);
   }
+  if (context.sourceSnippets.length > 0) {
+    lines.push('');
+    lines.push('Bounded changed snippets:');
+    for (const snippet of context.sourceSnippets.slice(0, 5)) {
+      lines.push(`- ${snippet.path}:${snippet.startLine}-${snippet.endLine} (${snippet.reason})`);
+      lines.push('```');
+      lines.push(snippet.content);
+      lines.push('```');
+    }
+  }
   lines.push('');
   lines.push('## 3. Risk hotspots');
   lines.push('| Risk | Evidence | Why it matters | Suggested check |');

@@ -63,6 +63,14 @@ export const repoContextSummarySchema = z.object({
   siblingFiles: z.array(z.string().min(1)),
 });
 
+export const sourceSnippetSchema = z.object({
+  path: z.string().min(1),
+  startLine: z.number().int().positive(),
+  endLine: z.number().int().positive(),
+  content: z.string().min(1),
+  reason: z.string().min(1),
+});
+
 export const changeContextSchema = z.object({
   repoPath: z.string().min(1),
   mode: diffModeSchema,
@@ -73,6 +81,7 @@ export const changeContextSchema = z.object({
   riskHotspots: z.array(riskHotspotSchema),
   blastRadiusHints: z.array(blastRadiusHintSchema),
   repoContext: z.array(repoContextSummarySchema),
+  sourceSnippets: z.array(sourceSnippetSchema),
   totals: z.object({
     files: z.number().int().nonnegative(),
     additions: z.number().int().nonnegative(),

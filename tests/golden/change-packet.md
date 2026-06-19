@@ -9,6 +9,14 @@ This deterministic packet is grounded in Git diff metadata only; deeper semantic
 - package.json: modified, 3+/1-, json, dependency.
 - src/app.ts: modified, 4+/1-, typescript, source.
 
+Bounded changed snippets:
+- src/app.ts:1-2 (Bounded context around the first changed hunk.)
+```
+export function app() {
+  return true;
+}
+```
+
 ## 3. Risk hotspots
 | Risk | Evidence | Why it matters | Suggested check |
 |---|---|---|---|

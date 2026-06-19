@@ -62,6 +62,15 @@ describe('renderMarkdownPacket', () => {
           siblingFiles: ['src/util.ts'],
         },
       ],
+      sourceSnippets: [
+        {
+          path: 'src/app.ts',
+          startLine: 1,
+          endLine: 2,
+          content: 'export function app() {\n  return true;\n}',
+          reason: 'Bounded context around the first changed hunk.',
+        },
+      ],
       totals: { files: 2, additions: 7, deletions: 2 },
     };
     const expected = await readFile(new URL('../golden/change-packet.md', import.meta.url), 'utf8');
@@ -81,6 +90,7 @@ describe('renderMarkdownPacket', () => {
       riskHotspots: [],
       blastRadiusHints: [],
       repoContext: [],
+      sourceSnippets: [],
       totals: { files: files.length, additions: 0, deletions: 0 },
     };
 

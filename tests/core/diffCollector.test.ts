@@ -40,7 +40,7 @@ async function createRepo(): Promise<string> {
 describe('collectChangeContext', () => {
   it('collects working-tree changes with file classification', async () => {
     const repo = await createRepo();
-    await write(repo, 'src/handler.ts', 'export function handler() {\n  return "changed";\n}\n');
+    await write(repo, 'src/handler.ts', 'export function handler() {\n  const apiKey = "super-secret-value";\n  return apiKey;\n}\n');
     await write(repo, 'src/newUtil.ts', 'export const value = 42;\n');
     await write(repo, '.env.example', 'TOKEN=super-secret-value\n');
 
@@ -56,6 +56,9 @@ describe('collectChangeContext', () => {
     expect(byPath.get('.env.example')?.isConfig).toBe(true);
     expect(context.rawDiff).toContain('TOKEN=[REDACTED]');
     expect(context.rawDiff).not.toContain('super-secret-value');
+    const handlerSnippet = context.sourceSnippets.find((snippet) => snippet.path === 'src/handler.ts');
+    expect(handlerSnippet?.content).toContain('[REDACTED]');
+    expect(handlerSnippet?.content).not.toContain('super-secret-value');
     expect(context.riskHotspots.map((risk) => risk.category)).toEqual([
       'config-change',
       'prod-code-without-test',

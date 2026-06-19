@@ -18,6 +18,7 @@ import { validateGitRef } from './refs.js';
 import { redactSecrets } from './redact.js';
 import { summarizeRepoContext } from './repoContext.js';
 import { analyzeRiskHotspots } from './risk.js';
+import { extractSourceSnippets } from './snippets.js';
 import { validateRepoPath } from './repoPath.js';
 import { changeContextSchema } from './schema.js';
 import { parsePorcelainStatus, type StatusEntry } from './status.js';
@@ -194,6 +195,7 @@ export async function collectChangeContext(options: CollectChangeContextOptions)
     const files = mergeMetadataOnlyFiles(applyGitMetadata(filesFromDiff(rawDiff), metadata), metadata);
     const blastRadiusHints = await analyzeBlastRadius(repoPath, files);
     const repoContext = await summarizeRepoContext(repoPath, files);
+    const sourceSnippets = await extractSourceSnippets(repoPath, files);
     const context: ChangeContext = {
       repoPath: publicRepoPath,
       mode,
@@ -204,6 +206,7 @@ export async function collectChangeContext(options: CollectChangeContextOptions)
       riskHotspots: analyzeRiskHotspots(files),
       blastRadiusHints,
       repoContext,
+      sourceSnippets,
       totals: totals(files),
       rawDiff: options.includeRawDiff ? redactSecrets(rawDiff) : undefined,
     };
@@ -215,6 +218,7 @@ export async function collectChangeContext(options: CollectChangeContextOptions)
   const files = await mergeStatusOnlyFiles(repoPath, mergeMetadataOnlyFiles(parsedFiles, metadata), statusEntries);
   const blastRadiusHints = await analyzeBlastRadius(repoPath, files);
   const repoContext = await summarizeRepoContext(repoPath, files);
+  const sourceSnippets = await extractSourceSnippets(repoPath, files);
   const context: ChangeContext = {
     repoPath: publicRepoPath,
     mode,
@@ -223,6 +227,7 @@ export async function collectChangeContext(options: CollectChangeContextOptions)
     riskHotspots: analyzeRiskHotspots(files),
     blastRadiusHints,
     repoContext,
+    sourceSnippets,
     totals: totals(files),
     rawDiff: options.includeRawDiff ? redactSecrets(rawDiff) : undefined,
   };
