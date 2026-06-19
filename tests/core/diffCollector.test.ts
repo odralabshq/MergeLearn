@@ -182,4 +182,28 @@ describe('collectChangeContext', () => {
       }
     }
   });
+
+  it('reports submodule pointer changes without expanding the submodule diff', async () => {
+    const child = await mkdtemp(path.join(os.tmpdir(), 'mergelearn-submodule-child-'));
+    await git(child, ['init', '-b', 'main']);
+    await git(child, ['config', 'user.email', 'test@example.com']);
+    await git(child, ['config', 'user.name', 'MergeLearn Test']);
+    await write(child, 'README.md', 'submodule v1\n');
+    await git(child, ['add', '.']);
+    await git(child, ['commit', '-m', 'initial']);
+
+    const repo = await createRepo();
+    await git(repo, ['-c', 'protocol.file.allow=always', 'submodule', 'add', child, 'vendor/lib']);
+    await git(repo, ['add', '.']);
+    await git(repo, ['commit', '-m', 'add submodule']);
+    const checkout = path.join(repo, 'vendor/lib');
+    await write(checkout, 'README.md', 'submodule v2\n');
+    await git(checkout, ['commit', '-am', 'update submodule']);
+
+    const context = await collectChangeContext({ repoPath: repo });
+    const submodule = context.files.find((file) => file.path === 'vendor/lib');
+
+    expect(submodule?.status).toBe('modified');
+    expect(submodule?.language).toBe('unknown');
+  });
 });

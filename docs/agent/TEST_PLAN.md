@@ -36,7 +36,7 @@
 - Repository allowlist rejection via `MERGELEARN_ALLOWED_ROOTS`.
 - Repository without a HEAD commit still reports added files.
 - Binary file modifications preserve binary flag and zero line counts.
-- CRLF edits and detached HEAD checkouts are handled deterministically.
+- CRLF edits, submodule pointer changes, and detached HEAD checkouts are handled deterministically.
 - Golden Markdown renderer test with compactness/no-hallucinated-file assertions.
 
 ## Evaluation rubric
@@ -45,5 +45,5 @@ A packet is useful when it is compact, grounded in file evidence, honest about u
 ## Known gaps
 - MCP stdio smoke tests exist for `analyze_current_changes` and `analyze_branch_diff`.
 - Golden Markdown renderer test exists; add more fixture-based semantic evals next.
-- Failure-mode cases still needed: submodules.
+- Failure-mode cases still needed: recursive submodule internals if that becomes product scope.
 - Scored fixture eval for required facts, config risk, self-check presence, compactness, and no invented missing file.

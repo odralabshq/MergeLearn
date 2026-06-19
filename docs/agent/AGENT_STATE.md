@@ -1,6 +1,6 @@
 # AGENT_STATE
 
-Updated: 2026-06-20T00:45:50+02:00
+Updated: 2026-06-20T00:50:12+02:00
 
 ## Current mission
 Build MergeLearn / MergeGate / Code Understanding Assistant: a local-first, Git-first, MCP-first tool that helps AI-heavy engineering teams understand AI-generated code changes before trusting them.
@@ -44,11 +44,12 @@ Build MergeLearn / MergeGate / Code Understanding Assistant: a local-first, Git-
 - Added repoPath validation and optional `MERGELEARN_ALLOWED_ROOTS` confinement.
 - Converted fixture usefulness eval into an explicit report with total/passed/score/failed fields.
 - Added deleted-production-file and large-diff risk signals.
+- Added submodule pointer-change coverage and documented the MVP decision not to expand submodule internals.
 - Added a TypeScript API fixture example.
 
 ## Verification
 - `npm run check` passes.
-- `npm test` passes: 27 tests, including MCP stdio contract, branch-diff MCP alias, renderer golden, risk heuristics, fixture eval, redaction matrix, repo allowlist, binary/CRLF/detached HEAD, clean tree, no-HEAD, and robust untracked coverage.
+- `npm test` passes: 28 tests, including MCP stdio contract, branch-diff MCP alias, renderer golden, risk heuristics, fixture eval, redaction matrix, repo allowlist, submodule pointer, binary/CRLF/detached HEAD, clean tree, no-HEAD, and robust untracked coverage.
 - `npm run build` passes.
 - CLI smoke passes with `npm run --silent cli -- analyze --repo . --format json`.
 
@@ -56,7 +57,7 @@ Build MergeLearn / MergeGate / Code Understanding Assistant: a local-first, Git-
 - MCP protocol currently exposes `analyze_current_changes` and `analyze_branch_diff`.
 - Structured `riskHotspots` contract populated with dependency/config/deleted-test/prod-code-without-test categories.
 - Golden Markdown renderer test exists; more semantic/eval checks still needed.
-- Binary/CRLF/detached HEAD tests exist; submodule handling still needs explicit coverage.
+- Binary/CRLF/detached HEAD tests exist; submodule pointer changes are covered but not recursively expanded.
 - `parse-git-diff` is now secondary for hunks, but still installed.
 
 ## Open design questions
@@ -65,8 +66,8 @@ Build MergeLearn / MergeGate / Code Understanding Assistant: a local-first, Git-
 - Whether to replace custom redaction with Secretlint in the next privacy slice.
 
 ## Next 5 concrete actions
-1. Add submodule handling test/decision.
-2. Consider minimizing absolute repoPath in structured output.
-3. Add more fixture evals for deleted-test and dependency scenarios.
-4. Add import/reference blast-radius hints.
-5. Consider Secretlint integration if custom best-effort redaction remains insufficient.
+1. Consider minimizing absolute repoPath in structured output.
+2. Add more fixture evals for deleted-test and dependency scenarios.
+3. Add import/reference blast-radius hints.
+4. Consider Secretlint integration if custom best-effort redaction remains insufficient.
+5. Add report output path support (`--output`) and ignore default output artifact.
