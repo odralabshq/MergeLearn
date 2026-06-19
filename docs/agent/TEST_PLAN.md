@@ -22,6 +22,7 @@
 - `npm test`
 - `npm run build`
 - `npm run --silent cli -- analyze --repo . --format json`
+- MCP stdio smoke via `tests/mcp/mcpServer.test.ts`
 
 ## Current automated coverage
 - Temp Git repository with committed base plus working-tree modifications.
@@ -34,7 +35,7 @@
 A packet is useful when it is compact, grounded in file evidence, honest about uncertainty, and suggests a concrete review path.
 
 ## Known gaps
-- MCP tool smoke test is not implemented yet.
+- MCP stdio smoke test exists for `analyze_current_changes`.
 - Golden Markdown snapshot tests are not implemented yet.
 - Failure-mode cases still needed: no commits, detached HEAD, empty diff, binary files, CRLF, and submodules.
 - Scored fixture eval rubric needs to be automated.

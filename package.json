@@ -4,7 +4,8 @@
   "description": "Local Git/MCP assistant for understanding AI-assisted code changes.",
   "type": "module",
   "bin": {
-    "mergelearn": "./dist/cli.js"
+    "mergelearn": "./dist/cli.js",
+    "mergelearn-mcp": "./dist/mcp.js"
   },
   "files": [
     "dist"
@@ -14,7 +15,8 @@
     "check": "tsc -p tsconfig.json --noEmit",
     "test": "vitest run",
     "test:watch": "vitest",
-    "cli": "tsx src/cli.ts"
+    "cli": "tsx src/cli.ts",
+    "mcp": "tsx src/mcp.ts"
   },
   "keywords": [
     "git",

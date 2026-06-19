@@ -1,11 +1,11 @@
 # HANDOFF
 
 ## Current state
-The repository has a tested TypeScript CLI/core slice. `collectChangeContext()` analyzes working-tree or branch diffs using read-only Git commands, validates the Zod ChangeContext contract, redacts raw diff secrets, and renders JSON/Markdown packets.
+The repository has a tested TypeScript CLI/core/MCP slice. `collectChangeContext()` analyzes working-tree or branch diffs using read-only Git commands, validates the Zod ChangeContext contract, redacts raw diff secrets, renders JSON/Markdown packets, and is exposed through MCP stdio as `analyze_current_changes`.
 
 ## What works
 - `npm run check`
-- `npm test` currently passes 3 tests.
+- `npm test` currently passes 4 tests.
 - `npm run build`
 - `npm run --silent cli -- analyze --repo . --format json`
 - `node dist/cli.js analyze --repo . --format markdown`
@@ -15,6 +15,8 @@ The repository has a tested TypeScript CLI/core slice. `collectChangeContext()` 
 - Opus/Kiro architecture review completed and logged.
 - Opus recommendations 1-6 were mostly implemented.
 - TypeScript API fixture example added under `fixtures/typescript-api/`.
+- MCP stdio server added at `src/mcp.ts`.
+- MCP smoke/contract test added at `tests/mcp/mcpServer.test.ts`.
 
 ## What to read first after reset
 1. `docs/agent/AGENT_STATE.md`
@@ -25,7 +27,7 @@ The repository has a tested TypeScript CLI/core slice. `collectChangeContext()` 
 6. `long_running_agent_manual_mergelearn.md`
 
 ## Immediate next action
-Implement MCP server skeleton exposing `analyze_current_changes`, then add a smoke/contract test proving CLI/MCP share the same `ChangeContext` core.
+Add golden Markdown renderer tests and no-HEAD/empty-diff failure-mode tests, then dogfood the CLI on the MCP slice.
 
 ## Human input needed
 None right now.

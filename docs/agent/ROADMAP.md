@@ -31,7 +31,7 @@ Deliverables:
 - Early dogfood on this repository after first local commit.
 
 ## Phase 3: MCP server skeleton
-Status: Not started
+Status: Tested
 
 Deliverables:
 - MCP tool `analyze_current_changes`.

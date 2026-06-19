@@ -1,0 +1,65 @@
+#!/usr/bin/env node
+import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
+import { StdioServerTransport } from '@modelcontextprotocol/sdk/server/stdio.js';
+import { z } from 'zod';
+
+import { collectChangeContext } from './core/diffCollector.js';
+import { changeContextSchema } from './core/schema.js';
+import { renderMarkdownPacket } from './core/renderMarkdown.js';
+
+const analyzeInputSchema = z.object({
+  repoPath: z.string().min(1),
+  baseRef: z.string().min(1).optional(),
+  headRef: z.string().min(1).optional(),
+  format: z.enum(['json', 'markdown']).default('markdown'),
+  includeRawDiff: z.boolean().default(false),
+});
+
+export function createMergeLearnMcpServer(): McpServer {
+  const server = new McpServer({
+    name: 'mergelearn',
+    version: '0.1.0',
+  });
+
+  server.registerTool(
+    'analyze_current_changes',
+    {
+      title: 'Analyze current Git changes',
+      description: 'Analyze a local repository working tree or branch diff and return a grounded change understanding packet.',
+      inputSchema: analyzeInputSchema,
+      outputSchema: changeContextSchema,
+    },
+    async (input) => {
+      const context = await collectChangeContext({
+        repoPath: input.repoPath,
+        baseRef: input.baseRef,
+        headRef: input.headRef,
+        includeRawDiff: input.includeRawDiff,
+      });
+      const text = input.format === 'json'
+        ? JSON.stringify(context, null, 2)
+        : renderMarkdownPacket(context);
+
+      return {
+        content: [{ type: 'text', text }],
+        structuredContent: context,
+      };
+    },
+  );
+
+  return server;
+}
+
+export async function runStdioServer(): Promise<void> {
+  const server = createMergeLearnMcpServer();
+  const transport = new StdioServerTransport();
+  await server.connect(transport);
+}
+
+if (import.meta.url === `file://${process.argv[1]}`) {
+  runStdioServer().catch((error: unknown) => {
+    const message = error instanceof Error ? error.message : String(error);
+    process.stderr.write(`mergelearn-mcp: ${message}\n`);
+    process.exitCode = 1;
+  });
+}

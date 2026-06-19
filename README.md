@@ -9,6 +9,7 @@ Current status: early MVP construction. The first implemented slice is the CLI G
 ```bash
 npm run cli -- analyze --repo . --format json
 npm run cli -- analyze --repo . --base main --format markdown
+npm run mcp
 ```
 
 ## Project memory
