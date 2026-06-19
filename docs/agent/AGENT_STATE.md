@@ -1,6 +1,6 @@
 # AGENT_STATE
 
-Updated: 2026-06-20T00:53:31+02:00
+Updated: 2026-06-20T00:56:09+02:00
 
 ## Current mission
 Build MergeLearn / MergeGate / Code Understanding Assistant: a local-first, Git-first, MCP-first tool that helps AI-heavy engineering teams understand AI-generated code changes before trusting them.
@@ -46,11 +46,12 @@ Build MergeLearn / MergeGate / Code Understanding Assistant: a local-first, Git-
 - Added deleted-production-file and large-diff risk signals.
 - Added submodule pointer-change coverage and documented the MVP decision not to expand submodule internals.
 - Minimized structured `repoPath` exposure to repository basename only.
+- Added fixture evals for deleted-test and dependency-change scenarios.
 - Added a TypeScript API fixture example.
 
 ## Verification
 - `npm run check` passes.
-- `npm test` passes: 28 tests, including MCP stdio contract, branch-diff MCP alias, renderer golden, risk heuristics, fixture eval, redaction matrix, repo allowlist, submodule pointer, binary/CRLF/detached HEAD, clean tree, no-HEAD, and robust untracked coverage.
+- `npm test` passes: 30 tests, including MCP stdio contract, branch-diff MCP alias, renderer golden, risk heuristics, fixture evals, redaction matrix, repo allowlist, submodule pointer, binary/CRLF/detached HEAD, clean tree, no-HEAD, and robust untracked coverage.
 - `npm run build` passes.
 - CLI smoke passes with `npm run --silent cli -- analyze --repo . --format json`.
 
@@ -67,8 +68,8 @@ Build MergeLearn / MergeGate / Code Understanding Assistant: a local-first, Git-
 - Whether to replace custom redaction with Secretlint in the next privacy slice.
 
 ## Next 5 concrete actions
-1. Add more fixture evals for deleted-test and dependency scenarios.
-2. Add import/reference blast-radius hints.
-3. Consider Secretlint integration if custom best-effort redaction remains insufficient.
-4. Add report output path support (`--output`) and ignore default output artifact.
-5. Revisit whether to collapse overlapping MCP tools after more dogfood.
+1. Add import/reference blast-radius hints.
+2. Consider Secretlint integration if custom best-effort redaction remains insufficient.
+3. Add report output path support (`--output`) and ignore default output artifact.
+4. Revisit whether to collapse overlapping MCP tools after more dogfood.
+5. Add package-lock/dependency fixture eval coverage.

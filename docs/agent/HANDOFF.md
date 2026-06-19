@@ -5,7 +5,7 @@ The repository has a tested TypeScript CLI/core/MCP slice. `collectChangeContext
 
 ## What works
 - `npm run check`
-- `npm test` currently passes 28 tests.
+- `npm test` currently passes 30 tests.
 - `npm run build`
 - `npm run --silent cli -- analyze --repo . --format json`
 - `node dist/cli.js analyze --repo . --format markdown`
@@ -30,6 +30,7 @@ The repository has a tested TypeScript CLI/core/MCP slice. `collectChangeContext
 - Deleted-production-file and large-diff risk signals added.
 - Submodule pointer-change coverage added; recursive submodule internals are intentionally out of MVP scope for now.
 - Structured `repoPath` now exposes only the repo basename.
+- Fixture eval coverage added for deleted-test and dependency-change scenarios.
 
 ## What to read first after reset
 1. `docs/agent/AGENT_STATE.md`
@@ -40,7 +41,7 @@ The repository has a tested TypeScript CLI/core/MCP slice. `collectChangeContext
 6. `long_running_agent_manual_mergelearn.md`
 
 ## Immediate next action
-Add more fixture evals for deleted-test/dependency scenarios, then add import/reference blast-radius hints.
+Add import/reference blast-radius hints, then consider Secretlint integration.
 
 ## Human input needed
 None right now.
