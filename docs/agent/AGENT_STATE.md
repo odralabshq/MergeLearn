@@ -1,6 +1,6 @@
 # AGENT_STATE
 
-Updated: 2026-06-20T00:18:01+02:00
+Updated: 2026-06-20T00:21:23+02:00
 
 ## Current mission
 Build MergeLearn / MergeGate / Code Understanding Assistant: a local-first, Git-first, MCP-first tool that helps AI-heavy engineering teams understand AI-generated code changes before trusting them.
@@ -35,11 +35,12 @@ Build MergeLearn / MergeGate / Code Understanding Assistant: a local-first, Git-
 - Added clean working tree and no-HEAD repository tests.
 - Added structured `riskHotspots` to `ChangeContext` with high-precision starter categories.
 - Added risk unit tests for dependency/config/deleted-test/prod-code-without-test.
+- Added binary, CRLF, and detached HEAD diff collector tests.
 - Added a TypeScript API fixture example.
 
 ## Verification
 - `npm run check` passes.
-- `npm test` passes: 9 tests, including MCP stdio contract, renderer golden, risk heuristics, clean tree, and no-HEAD coverage.
+- `npm test` passes: 12 tests, including MCP stdio contract, renderer golden, risk heuristics, binary/CRLF/detached HEAD, clean tree, and no-HEAD coverage.
 - `npm run build` passes.
 - CLI smoke passes with `npm run --silent cli -- analyze --repo . --format json`.
 
@@ -47,7 +48,7 @@ Build MergeLearn / MergeGate / Code Understanding Assistant: a local-first, Git-
 - MCP protocol currently exposes only `analyze_current_changes`; branch-diff behavior is available through optional `baseRef` but not a separate named tool.
 - Structured `riskHotspots` contract populated with dependency/config/deleted-test/prod-code-without-test categories.
 - Golden Markdown renderer test exists; more semantic/eval checks still needed.
-- No binary, CRLF, or detached HEAD tests yet.
+- Binary/CRLF/detached HEAD tests exist; submodule handling still needs explicit coverage.
 - `parse-git-diff` is now secondary for hunks, but still installed.
 
 ## Open design questions
@@ -56,8 +57,8 @@ Build MergeLearn / MergeGate / Code Understanding Assistant: a local-first, Git-
 - Whether to replace custom redaction with Secretlint in the next privacy slice.
 
 ## Next 5 concrete actions
-1. Dogfood the CLI on this repo after the risk heuristic commit.
-2. Add explicit `analyze_branch_diff` MCP alias or document baseRef behavior.
-3. Add binary, CRLF, and detached HEAD tests.
-4. Define a scored fixture eval rubric.
+1. Define a scored fixture eval rubric.
+2. Dogfood the CLI on this repo after the edge-case test commit.
+3. Add explicit `analyze_branch_diff` MCP alias or document baseRef behavior.
+4. Add submodule handling test/decision.
 5. Consider Secretlint integration to replace custom redaction regexes.

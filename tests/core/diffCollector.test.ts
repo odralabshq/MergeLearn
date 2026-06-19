@@ -110,4 +110,47 @@ describe('collectChangeContext', () => {
     expect(context.totals.files).toBe(1);
     expect(context.totals.additions).toBe(1);
   });
+
+  it('detects modified binary files without line-count noise', async () => {
+    const repo = await createRepo();
+    await mkdir(path.join(repo, 'assets'), { recursive: true });
+    await writeFile(path.join(repo, 'assets/blob.bin'), Buffer.from([0, 1, 2]));
+    await git(repo, ['add', '.']);
+    await git(repo, ['commit', '-m', 'add binary']);
+    await writeFile(path.join(repo, 'assets/blob.bin'), Buffer.from([0, 1, 3]));
+
+    const context = await collectChangeContext({ repoPath: repo });
+    const binary = context.files.find((file) => file.path === 'assets/blob.bin');
+
+    expect(binary?.isBinary).toBe(true);
+    expect(binary?.additions).toBe(0);
+    expect(binary?.deletions).toBe(0);
+  });
+
+  it('handles CRLF-only edits deterministically', async () => {
+    const repo = await createRepo();
+    await write(repo, 'src/windows.ts', 'export const value = 1;\n');
+    await git(repo, ['add', '.']);
+    await git(repo, ['commit', '-m', 'add windows file']);
+    await write(repo, 'src/windows.ts', 'export const value = 1;\r\nexport const crlf = true;\r\n');
+
+    const context = await collectChangeContext({ repoPath: repo });
+    const file = context.files.find((item) => item.path === 'src/windows.ts');
+
+    expect(file?.status).toBe('modified');
+    expect(file?.language).toBe('typescript');
+    expect(file?.additions).toBeGreaterThan(0);
+  });
+
+  it('works from a detached HEAD checkout', async () => {
+    const repo = await createRepo();
+    await git(repo, ['checkout', '--detach']);
+    await write(repo, 'src/handler.ts', 'export function handler() {\n  return "detached";\n}\n');
+
+    const context = await collectChangeContext({ repoPath: repo });
+
+    expect(context.currentBranch).toBeUndefined();
+    expect(context.files[0]?.path).toBe('src/handler.ts');
+    expect(context.files[0]?.status).toBe('modified');
+  });
 });
