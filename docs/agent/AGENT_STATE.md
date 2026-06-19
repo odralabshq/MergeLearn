@@ -1,6 +1,6 @@
 # AGENT_STATE
 
-Updated: 2026-06-20T00:23:34+02:00
+Updated: 2026-06-20T00:28:29+02:00
 
 ## Current mission
 Build MergeLearn / MergeGate / Code Understanding Assistant: a local-first, Git-first, MCP-first tool that helps AI-heavy engineering teams understand AI-generated code changes before trusting them.
@@ -37,16 +37,17 @@ Build MergeLearn / MergeGate / Code Understanding Assistant: a local-first, Git-
 - Added risk unit tests for dependency/config/deleted-test/prod-code-without-test.
 - Added binary, CRLF, and detached HEAD diff collector tests.
 - Added scored fixture usefulness eval for the TypeScript API fixture.
+- Added explicit MCP `analyze_branch_diff` tool and smoke test.
 - Added a TypeScript API fixture example.
 
 ## Verification
 - `npm run check` passes.
-- `npm test` passes: 13 tests, including MCP stdio contract, renderer golden, risk heuristics, fixture eval, binary/CRLF/detached HEAD, clean tree, and no-HEAD coverage.
+- `npm test` passes: 14 tests, including MCP stdio contract, branch-diff MCP alias, renderer golden, risk heuristics, fixture eval, binary/CRLF/detached HEAD, clean tree, and no-HEAD coverage.
 - `npm run build` passes.
 - CLI smoke passes with `npm run --silent cli -- analyze --repo . --format json`.
 
 ## Known gaps
-- MCP protocol currently exposes only `analyze_current_changes`; branch-diff behavior is available through optional `baseRef` but not a separate named tool.
+- MCP protocol currently exposes `analyze_current_changes` and `analyze_branch_diff`.
 - Structured `riskHotspots` contract populated with dependency/config/deleted-test/prod-code-without-test categories.
 - Golden Markdown renderer test exists; more semantic/eval checks still needed.
 - Binary/CRLF/detached HEAD tests exist; submodule handling still needs explicit coverage.
@@ -58,8 +59,8 @@ Build MergeLearn / MergeGate / Code Understanding Assistant: a local-first, Git-
 - Whether to replace custom redaction with Secretlint in the next privacy slice.
 
 ## Next 5 concrete actions
-1. Dogfood the CLI on this repo after the fixture eval commit.
-2. Add explicit `analyze_branch_diff` MCP alias or document baseRef behavior.
-3. Add submodule handling test/decision.
-4. Consider Secretlint integration to replace custom redaction regexes.
-5. Ask Opus/Kiro for a post-MVP-slice critique before expanding scope.
+1. Dogfood the CLI on this repo after the MCP branch alias commit.
+2. Add submodule handling test/decision.
+3. Consider Secretlint integration to replace custom redaction regexes.
+4. Ask Opus/Kiro for a post-MVP-slice critique before expanding scope.
+5. Add more fixture evals for deleted-test and dependency scenarios.

@@ -5,7 +5,7 @@ The repository has a tested TypeScript CLI/core/MCP slice. `collectChangeContext
 
 ## What works
 - `npm run check`
-- `npm test` currently passes 13 tests.
+- `npm test` currently passes 14 tests.
 - `npm run build`
 - `npm run --silent cli -- analyze --repo . --format json`
 - `node dist/cli.js analyze --repo . --format markdown`
@@ -15,7 +15,7 @@ The repository has a tested TypeScript CLI/core/MCP slice. `collectChangeContext
 - Opus/Kiro architecture review completed and logged.
 - Opus recommendations 1-6 were mostly implemented.
 - TypeScript API fixture example added under `fixtures/typescript-api/`.
-- MCP stdio server added at `src/mcp.ts`.
+- MCP stdio server added at `src/mcp.ts` with `analyze_current_changes` and `analyze_branch_diff` tools.
 - MCP smoke/contract test added at `tests/mcp/mcpServer.test.ts`.
 - Renderer golden test added at `tests/core/renderMarkdown.test.ts` with golden output in `tests/golden/change-packet.md`.
 - Clean working tree and no-HEAD diff collector tests added.
@@ -32,7 +32,7 @@ The repository has a tested TypeScript CLI/core/MCP slice. `collectChangeContext
 6. `long_running_agent_manual_mergelearn.md`
 
 ## Immediate next action
-Dogfood the CLI on this repo after the fixture eval commit, then request an Opus/Kiro critique of the MVP slice before expanding scope.
+Dogfood the CLI on this repo after the MCP branch alias commit, then process the pending Opus/Kiro critique.
 
 ## Human input needed
 None right now.

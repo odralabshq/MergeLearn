@@ -15,6 +15,25 @@ const analyzeInputSchema = z.object({
   includeRawDiff: z.boolean().default(false),
 });
 
+const branchInputSchema = analyzeInputSchema.extend({
+  baseRef: z.string().min(1),
+});
+
+type AnalyzeInput = z.infer<typeof analyzeInputSchema>;
+
+async function runAnalysis(input: AnalyzeInput) {
+  const context = await collectChangeContext({
+    repoPath: input.repoPath,
+    baseRef: input.baseRef,
+    headRef: input.headRef,
+    includeRawDiff: input.includeRawDiff,
+  });
+  const text = input.format === 'json'
+    ? JSON.stringify(context, null, 2)
+    : renderMarkdownPacket(context);
+  return { content: [{ type: 'text' as const, text }], structuredContent: context };
+}
+
 export function createMergeLearnMcpServer(): McpServer {
   const server = new McpServer({
     name: 'mergelearn',
@@ -29,22 +48,18 @@ export function createMergeLearnMcpServer(): McpServer {
       inputSchema: analyzeInputSchema,
       outputSchema: changeContextSchema,
     },
-    async (input) => {
-      const context = await collectChangeContext({
-        repoPath: input.repoPath,
-        baseRef: input.baseRef,
-        headRef: input.headRef,
-        includeRawDiff: input.includeRawDiff,
-      });
-      const text = input.format === 'json'
-        ? JSON.stringify(context, null, 2)
-        : renderMarkdownPacket(context);
+    runAnalysis,
+  );
 
-      return {
-        content: [{ type: 'text', text }],
-        structuredContent: context,
-      };
+  server.registerTool(
+    'analyze_branch_diff',
+    {
+      title: 'Analyze Git branch diff',
+      description: 'Analyze a local repository branch diff from baseRef to headRef/HEAD and return a grounded packet.',
+      inputSchema: branchInputSchema,
+      outputSchema: changeContextSchema,
     },
+    runAnalysis,
   );
 
   return server;

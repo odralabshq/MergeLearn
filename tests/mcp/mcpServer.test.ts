@@ -39,23 +39,27 @@ afterEach(async () => {
   await Promise.all(transports.splice(0).map((transport) => transport.close()));
 });
 
+async function connectClient(): Promise<Client> {
+  const env = Object.fromEntries(
+    Object.entries(process.env).filter((entry): entry is [string, string] => typeof entry[1] === 'string'),
+  );
+  const transport = new StdioClientTransport({
+    command: path.join(process.cwd(), 'node_modules/.bin/tsx'),
+    args: ['src/mcp.ts'],
+    cwd: process.cwd(),
+    env,
+    stderr: 'pipe',
+  });
+  transports.push(transport);
+  const client = new Client({ name: 'mergelearn-test', version: '0.1.0' });
+  await client.connect(transport);
+  return client;
+}
+
 describe('MergeLearn MCP server', () => {
   it('exposes analyze_current_changes over stdio', async () => {
     const repo = await createChangedRepo();
-    const env = Object.fromEntries(
-      Object.entries(process.env).filter((entry): entry is [string, string] => typeof entry[1] === 'string'),
-    );
-    const transport = new StdioClientTransport({
-      command: path.join(process.cwd(), 'node_modules/.bin/tsx'),
-      args: ['src/mcp.ts'],
-      cwd: process.cwd(),
-      env,
-      stderr: 'pipe',
-    });
-    transports.push(transport);
-
-    const client = new Client({ name: 'mergelearn-test', version: '0.1.0' });
-    await client.connect(transport);
+    const client = await connectClient();
 
     const tools = await client.listTools();
     expect(tools.tools.map((tool) => tool.name)).toContain('analyze_current_changes');
@@ -66,12 +70,37 @@ describe('MergeLearn MCP server', () => {
     });
     const context = result.structuredContent as { totals?: { files?: number }; files?: Array<{ path: string }> };
     const directContext = await collectChangeContext({ repoPath: repo });
-    const textPayload = result.content.find((item) => item.type === 'text')?.text ?? '';
+    const content = Array.isArray(result.content) ? result.content : [];
+    const textPayload = content.find((item): item is { type: 'text'; text: string } => {
+      return typeof item === 'object' && item !== null && (item as { type?: unknown }).type === 'text';
+    })?.text ?? '';
 
     expect(result.isError).not.toBe(true);
     expect(context.totals).toEqual(directContext.totals);
     expect(context.files?.map((file) => file.path)).toEqual(directContext.files.map((file) => file.path));
     expect(context.files?.[0]?.path).toBe('src/app.ts');
     expect(JSON.parse(textPayload).totals).toEqual(directContext.totals);
+  });
+
+  it('exposes analyze_branch_diff with required baseRef', async () => {
+    const repo = await createChangedRepo();
+    await git(repo, ['checkout', '-b', 'feature/change-value']);
+    await git(repo, ['add', '.']);
+    await git(repo, ['commit', '-m', 'change value']);
+    const client = await connectClient();
+
+    const tools = await client.listTools();
+    expect(tools.tools.map((tool) => tool.name)).toContain('analyze_branch_diff');
+
+    const result = await client.callTool({
+      name: 'analyze_branch_diff',
+      arguments: { repoPath: repo, baseRef: 'main', format: 'json' },
+    });
+    const context = result.structuredContent as { mode?: string; baseRef?: string; files?: Array<{ path: string }> };
+
+    expect(result.isError).not.toBe(true);
+    expect(context.mode).toBe('branch-diff');
+    expect(context.baseRef).toBe('main');
+    expect(context.files?.[0]?.path).toBe('src/app.ts');
   });
 });

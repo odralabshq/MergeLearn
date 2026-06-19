@@ -10,6 +10,7 @@ Current status: early MVP construction. The first implemented slice is the CLI G
 npm run cli -- analyze --repo . --format json
 npm run cli -- analyze --repo . --base main --format markdown
 npm run mcp
+# MCP tools: analyze_current_changes, analyze_branch_diff
 ```
 
 ## Project memory
