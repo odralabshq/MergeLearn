@@ -1,0 +1,72 @@
+import type { ChangeContext, ChangedFile } from './types.js';
+
+function flags(file: ChangedFile): string {
+  const values = [
+    file.isTest ? 'test' : undefined,
+    file.isConfig ? 'config' : undefined,
+    file.isDependency ? 'dependency' : undefined,
+    file.isGenerated ? 'generated' : undefined,
+    file.isBinary ? 'binary' : undefined,
+  ].filter(Boolean);
+  return values.length ? values.join(', ') : 'source';
+}
+
+function reviewReason(file: ChangedFile): string {
+  if (file.isDependency) return 'dependency changes can affect install/runtime behavior';
+  if (file.isConfig) return 'configuration changes can alter environments or deployment behavior';
+  if (file.language === 'markdown') return 'documentation/supporting context changed';
+  if (!file.isTest && file.status !== 'deleted') return 'production code changed; verify behavior and tests';
+  if (file.status === 'deleted') return 'deleted files may remove expected behavior or coverage';
+  return 'test/supporting change; verify it matches the intended behavior';
+}
+
+export function renderMarkdownPacket(context: ChangeContext): string {
+  const lines: string[] = [];
+  lines.push('# Change Understanding Packet');
+  lines.push('');
+  lines.push('## 1. Executive summary');
+  lines.push(`Analyzed ${context.totals.files} changed file(s) with ${context.totals.additions} addition(s) and ${context.totals.deletions} deletion(s).`);
+  lines.push(`Mode: ${context.mode}${context.baseRef ? ` from ${context.baseRef} to ${context.headRef}` : ''}.`);
+  lines.push('This deterministic packet is grounded in Git diff metadata only; deeper semantic analysis is not enabled yet.');
+  lines.push('');
+  lines.push('## 2. What changed');
+  for (const file of context.files) {
+    const oldPath = file.oldPath ? ` (from ${file.oldPath})` : '';
+    lines.push(`- ${file.path}${oldPath}: ${file.status}, ${file.additions}+/${file.deletions}-, ${file.language}, ${flags(file)}.`);
+  }
+  lines.push('');
+  lines.push('## 3. Risk hotspots');
+  lines.push('| Risk | Evidence | Why it matters | Suggested check |');
+  lines.push('|---|---|---|---|');
+  const hotspots = context.files.filter((file) => file.isConfig || file.isDependency || file.status === 'deleted');
+  if (hotspots.length === 0) {
+    lines.push('| Low/Unknown | No deterministic hotspot rule fired | Only basic diff rules have run | Inspect changed source and run relevant tests |');
+  } else {
+    for (const file of hotspots) {
+      lines.push(`| Medium | ${file.path} (${flags(file)}) | ${reviewReason(file)} | Inspect diff hunks and run targeted tests |`);
+    }
+  }
+  lines.push('');
+  lines.push('## 4. Review path');
+  context.files.slice(0, 8).forEach((file, index) => {
+    lines.push(`${index + 1}. Inspect ${file.path} because ${reviewReason(file)}.`);
+  });
+  lines.push('');
+  lines.push('## 5. Learning self-check');
+  lines.push('1. What behavior could change based on the non-test files in this diff?');
+  lines.push('   Answer: Start from the files listed above; deterministic semantic inference is not implemented yet.');
+  lines.push('2. Which changed file is most likely to affect configuration, dependencies, or runtime setup?');
+  lines.push('   Answer: Check any file flagged as config or dependency in the table.');
+  lines.push('3. What targeted test or manual check would increase confidence in this change?');
+  lines.push('   Answer: Run tests nearest to the changed production files, plus install/build checks for dependency or config changes.');
+  lines.push('');
+  lines.push('## 6. What I am uncertain about');
+  lines.push('- No AST, call graph, or runtime test result has been incorporated yet.');
+  lines.push('- Risk levels are transparent heuristics, not a safety proof.');
+  lines.push('');
+  lines.push('## 7. Suggested next actions');
+  lines.push('- Review the ordered files above.');
+  lines.push('- Run targeted tests for changed production code.');
+  lines.push('- Add missing tests when production code changed without nearby test changes.');
+  return `${lines.join('\n')}\n`;
+}

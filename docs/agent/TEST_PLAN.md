@@ -1,0 +1,40 @@
+# TEST_PLAN
+
+## Initial test layers
+- Unit tests for Git diff collection.
+- Unit tests for file classification.
+- Unit tests for risk heuristics.
+- Renderer snapshot/golden tests.
+- Integration tests using fixture repositories.
+- MCP tool smoke tests.
+- CLI smoke tests.
+
+## Fixture repository plan
+1. TypeScript API with source and test changes.
+2. Config/env change.
+3. Dependency change.
+4. Docs-only change.
+5. Auth/permission-like path change.
+6. Database migration-like path change.
+
+## Manual verification commands
+- `npm run check`
+- `npm test`
+- `npm run build`
+- `npm run --silent cli -- analyze --repo . --format json`
+
+## Current automated coverage
+- Temp Git repository with committed base plus working-tree modifications.
+- Untracked file detection and config/dependency/test classification.
+- Branch diff with rename metadata.
+- Unsafe ref rejection.
+- Raw diff redaction for token-like values.
+
+## Evaluation rubric
+A packet is useful when it is compact, grounded in file evidence, honest about uncertainty, and suggests a concrete review path.
+
+## Known gaps
+- MCP tool smoke test is not implemented yet.
+- Golden Markdown snapshot tests are not implemented yet.
+- Failure-mode cases still needed: no commits, detached HEAD, empty diff, binary files, CRLF, and submodules.
+- Scored fixture eval rubric needs to be automated.

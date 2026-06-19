@@ -1,0 +1,136 @@
+# OPUS_REVIEWS
+
+## Review 1: Phase 0 architecture critique
+Date: 2026-06-19
+Reviewer model: claude-opus-4.8 (custom Opus/Kiro route)
+Checkpoint: after repo inspection, OSS research, and smallest-MVP architecture proposal.
+Prompt: docs/agent/opus_prompts/phase0_architecture_review.md
+
+Inputs reviewed: ARCHITECTURE.md, DECISIONS.md (ADR-0001..0004), ROADMAP.md,
+TEST_PLAN.md, RESEARCH_NOTES.md, AGENT_STATE.md, HANDOFF.md, package.json,
+long_running_agent_manual_mergelearn.md.
+
+### Summary judgment
+The direction is sound: local-first, deterministic-before-LLM, CLI-before-MCP,
+advisory-not-gate. The docs are thorough. The main weaknesses are (a) the core
+data contract is undefined, (b) the diff-collection design leans on the wrong
+primary source, (c) security of git invocation and report redaction is
+under-specified for an MCP tool taking agent-controlled input, and (d) the build
+order proves the commodity part first and the differentiator last.
+
+### Ranked recommendations
+
+1. Define the ChangeContext schema now (highest leverage).
+   Everything (classifier, risk engine, renderer, CLI, MCP) depends on this type
+   and it does not exist yet. It is the real Phase 0 deliverable. Author it as a
+   Zod schema (zod is already a dependency) so CLI and MCP share one validated
+   contract and parallel work can proceed against a stable interface. Include:
+   per-file status, old/new path (rename), binary flag, additions/deletions,
+   detected language/category, hunks (optional), and a top-level diff-scope
+   descriptor. Decide and document exactly what "current changes" means:
+   staged vs unstaged vs untracked vs working-tree-vs-HEAD vs ref range. This
+   ambiguity is a correctness landmine; pick explicit modes and name them.
+
+2. Invert the diff-collection design (ADR-0004 is backwards).
+   Git plumbing is authoritative for the metadata that matters; diff-text parsing
+   is not. Use `git diff --name-status -M --numstat` (plus `-z` for safe path
+   handling) as the primary source for file status, renames, binary flags, and
+   line counts. Use parse-git-diff only for hunk bodies, and only when a feature
+   actually needs them (symbol mapping, Phase 4). parse-git-diff is a pre-1.0
+   0.0.20 package on the critical path; demote it to optional/secondary or drop
+   it from the first slice entirely. This removes a fragile dependency and gives
+   correct renames/binaries for free.
+
+3. Lock down git invocation security before MCP exists.
+   The MCP server takes agent-controlled repo path, refs, and focus paths. Decide
+   now: spawn git via execFile/spawn with argument arrays (never shell:true),
+   separate refs from paths with `--`, validate refs against an allowlist pattern
+   to block argument injection (e.g. `--upload-pack=...`), whitelist read-only git
+   subcommands so no mutation is reachable, and confine repo path to prevent
+   traversal outside an allowed root. Add `-c core.quotepath=false` for stable
+   path output. These are cheap now and expensive to retrofit.
+
+4. Redact secrets in the deterministic report, not just LLM prompts.
+   Privacy rules currently scope redaction to "future LLM prompts," but a diff
+   that adds an API key gets rendered into the Markdown packet and written to disk
+   today. Apply secret scanning/redaction to the deterministic render path. Adopt
+   a Secretlint-style scan (Repomix already demonstrates this) rather than rolling
+   regexes. Define the default report output location and recommend gitignoring it.
+
+5. Reorder so the differentiator is testable before the commodity is polished.
+   The deterministic MVP (changed files, risk flags, review order) is exactly what
+   every diff tool produces; the actual wedge (learning self-check, understanding)
+   is deferred to Phase 6/LLM. As planned, you prove the undifferentiated part
+   first. Pull a thin, deterministic/templated slice of the self-check and
+   "why it matters" framing forward into Phase 2 so the unique value is exercised
+   early. Also move dogfooding (currently Phase 8) much earlier; run the tool on
+   its own changes as soon as the deterministic packet renders. Note the bootstrap
+   trap: this repo has zero commits, so the very first `analyze` run hits the
+   no-HEAD path. Handle empty-repo/no-HEAD explicitly.
+
+6. Restructure the test strategy to avoid brittleness.
+   Separate concerns: assert exact values on the structured ChangeContext (data
+   layer), and snapshot only the final Markdown render. Snapshotting packets as a
+   whole will break on every wording tweak. Build fixtures as programmatically
+   initialized temp repos (init + commits in a tmpdir via a test helper) or git
+   bundles, not nested git repos checked into the project (the outer repo will
+   fight them). Add explicit git failure-mode tests: no commits, detached HEAD,
+   empty diff, binary files, renames, CRLF/line-ending differences (relevant on
+   WSL/Windows), and submodules. Add one contract test asserting CLI and MCP
+   return identical ChangeContext for the same input, since "shared core" is the
+   central claim and is otherwise untested. Pin locale/ordering for determinism.
+
+7. Cut the risk taxonomy from 15 categories to ~5 high-precision ones.
+   Path-based heuristics for auth/payments/migrations will be noisy and
+   repo-specific. An advisory tool that over-flags loses trust fast, and trust is
+   the whole product. Start precision-over-recall with a small set (e.g. auth
+   paths, dependency manifest changes, prod-code-without-test, deleted tests,
+   migration/schema files), make every flag cite evidence, and make categories
+   configurable per repo. Expand only when fixtures show a category earns its keep.
+
+8. Define a measurable usefulness bar.
+   The TEST_PLAN rubric ("compact, grounded, honest, concrete") is qualitative.
+   Without a measurable target you cannot tell whether you built the differentiated
+   thing or another summarizer. Define a small scored eval over the fixtures
+   (e.g. required summary facts present, expected risk categories hit, no
+   hallucinated files, length under a cap) and gate milestones on it.
+
+### Things judged correctly / keep as-is
+- Local-first, no-LLM-capable baseline (ADR-0002): correct and the right risk posture.
+- CLI before MCP (ADR-0003 + ROADMAP): correct; MCP is a thin wrapper over core.
+- Deferring tree-sitter/ast-grep/Semgrep/SCIP/LSIF: correct, well-justified in
+  RESEARCH_NOTES; keep them as documented extension points only.
+- Advisory framing and precise copy (ADR-0001): correct; protects against
+  overclaiming bug-finding guarantees.
+
+### Overbuilt / watch
+- Eight process docs + ADRs before any product code is heavy. It matches the
+  manual's Phase 0, but keep the doc-to-code ratio from inverting. The operating
+  manual is scaffolding, not the product.
+- ARCHITECTURE.md presents 7 components as co-equal; only ~4 are MVP (collector,
+  classifier, renderer, CLI). Mark the rest explicitly as deferred so they don't
+  pull scope forward.
+
+### Accepted / rejected
+Accepted:
+- Item 1: implemented `src/core/schema.ts` Zod schemas and made `ChangeContext` types infer from them.
+- Item 2: updated ADR-0004 and code so Git `name-status`/`numstat` metadata is primary; `parse-git-diff` is secondary for hunks.
+- Item 3: implemented read-only Git command whitelist, `execFile` argument arrays, `core.quotepath=false`, `--` separators, and safe ref validation.
+- Item 4: added deterministic raw-diff redaction and documented privacy model update.
+- Item 5: accepted; ROADMAP now pulls deterministic self-check/dogfood earlier.
+- Item 6: accepted; TEST_PLAN updated and first temp-repo tests exist.
+- Item 7: accepted as guidance; risk engine remains intentionally small/high precision.
+- Item 8: accepted; eval rubric automation remains a follow-up.
+
+Rejected: none. Deferred portions are listed as follow-up tasks below.
+
+### Follow-up tasks created
+- [x] Author ChangeContext Zod schema + diff-scope mode enum (item 1).
+- [x] Update ADR-0004 to plumbing-primary, parse-git-diff-secondary (item 2).
+- [x] Add ADR for git-invocation security model (item 3).
+- [x] Add redaction requirement to ARCHITECTURE.md privacy model (item 4).
+- [x] Update ROADMAP to pull a deterministic self-check slice into Phase 2 and dogfooding earlier (item 5).
+- [x] Rewrite TEST_PLAN test layering and add first git failure/security cases (item 6 partial).
+- [ ] Add no-HEAD, empty diff, binary, CRLF, detached HEAD, and submodule tests.
+- [ ] Add CLI/MCP shared-contract test after MCP server exists.
+- [ ] Define and automate scored eval rubric over fixtures (item 8).

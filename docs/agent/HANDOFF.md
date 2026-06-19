@@ -1,0 +1,34 @@
+# HANDOFF
+
+## Current state
+The repository has a tested TypeScript CLI/core slice. `collectChangeContext()` analyzes working-tree or branch diffs using read-only Git commands, validates the Zod ChangeContext contract, redacts raw diff secrets, and renders JSON/Markdown packets.
+
+## What works
+- `npm run check`
+- `npm test` currently passes 3 tests.
+- `npm run build`
+- `npm run --silent cli -- analyze --repo . --format json`
+- `node dist/cli.js analyze --repo . --format markdown`
+
+## What changed most recently
+- Phase 0 docs and OSS research completed.
+- Opus/Kiro architecture review completed and logged.
+- Opus recommendations 1-6 were mostly implemented.
+- TypeScript API fixture example added under `fixtures/typescript-api/`.
+
+## What to read first after reset
+1. `docs/agent/AGENT_STATE.md`
+2. `docs/agent/OPUS_REVIEWS.md`
+3. `docs/agent/ROADMAP.md`
+4. `docs/agent/ARCHITECTURE.md`
+5. `docs/agent/TEST_PLAN.md`
+6. `long_running_agent_manual_mergelearn.md`
+
+## Immediate next action
+Implement MCP server skeleton exposing `analyze_current_changes`, then add a smoke/contract test proving CLI/MCP share the same `ChangeContext` core.
+
+## Human input needed
+None right now.
+
+## Safety boundaries
+Do not send private source code to external LLMs by default. Keep Git analyzer read-only. Ask before any remote push, production deployment, credentials, or paid/cost-incurring service use.
