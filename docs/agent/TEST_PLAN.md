@@ -33,6 +33,7 @@
 - Raw diff redaction for token-like values.
 - Redaction matrix covers AWS, GitHub, Slack, Google API keys, bearer JWTs, URL userinfo credentials, generic assignments, and private keys.
 - Clean working tree returns an empty context.
+- Repository allowlist rejection via `MERGELEARN_ALLOWED_ROOTS`.
 - Repository without a HEAD commit still reports added files.
 - Binary file modifications preserve binary flag and zero line counts.
 - CRLF edits and detached HEAD checkouts are handled deterministically.

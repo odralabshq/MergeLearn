@@ -15,6 +15,7 @@ import { applyGitMetadata, combineGitMetadata, type GitFileMetadata } from './gi
 import { validateGitRef } from './refs.js';
 import { redactSecrets } from './redact.js';
 import { analyzeRiskHotspots } from './risk.js';
+import { validateRepoPath } from './repoPath.js';
 import { changeContextSchema } from './schema.js';
 import { parsePorcelainStatus, type StatusEntry } from './status.js';
 import type { ChangeContext, ChangedFile, CollectChangeContextOptions, DiffHunk, FileStatus } from './types.js';
@@ -178,7 +179,8 @@ function totals(files: ChangedFile[]): ChangeContext['totals'] {
 }
 
 export async function collectChangeContext(options: CollectChangeContextOptions): Promise<ChangeContext> {
-  const topLevel = await runGit(options.repoPath, ['rev-parse', '--show-toplevel']);
+  const requestedRepoPath = await validateRepoPath(options.repoPath);
+  const topLevel = await runGit(requestedRepoPath, ['rev-parse', '--show-toplevel']);
   const repoPath = topLevel.stdout.trim();
   const branch = await runGit(repoPath, ['branch', '--show-current']);
   const mode = options.baseRef ? 'branch-diff' : 'working-tree';

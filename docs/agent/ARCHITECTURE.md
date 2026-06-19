@@ -22,6 +22,7 @@ Developer or agent calls CLI/MCP -> core analyzer collects Git evidence -> class
 - Local-first by default.
 - No source code is sent to an external LLM unless explicitly configured later.
 - Reports are written or printed locally.
+- Repo path access can be confined with `MERGELEARN_ALLOWED_ROOTS` (path-delimited allowlist).
 - Raw diff output is redacted before deterministic JSON output.
 - Secrets must be redacted before any future LLM prompts.
 - Default output files should be ignored by Git.

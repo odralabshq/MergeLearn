@@ -5,7 +5,7 @@ The repository has a tested TypeScript CLI/core/MCP slice. `collectChangeContext
 
 ## What works
 - `npm run check`
-- `npm test` currently passes 25 tests.
+- `npm test` currently passes 26 tests.
 - `npm run build`
 - `npm run --silent cli -- analyze --repo . --format json`
 - `node dist/cli.js analyze --repo . --format markdown`
@@ -25,6 +25,7 @@ The repository has a tested TypeScript CLI/core/MCP slice. `collectChangeContext
 - Opus/Kiro post-MVP critique logged; top risk pairing recommendation fixed.
 - Untracked detection now uses porcelain `isUntracked` and `os.devNull` for synthetic diffs.
 - Best-effort redaction patterns broadened with a token/credential test matrix.
+- RepoPath allowlist validation added via `MERGELEARN_ALLOWED_ROOTS`.
 
 ## What to read first after reset
 1. `docs/agent/AGENT_STATE.md`
@@ -35,7 +36,7 @@ The repository has a tested TypeScript CLI/core/MCP slice. `collectChangeContext
 6. `long_running_agent_manual_mergelearn.md`
 
 ## Immediate next action
-Broadened best-effort redaction patterns; next add repoPath validation/confinement and consider minimizing absolute repoPath in structured output.
+Convert fixture eval into a reported score/threshold object, then add deleted-production-file and large-diff risk signals.
 
 ## Human input needed
 None right now.

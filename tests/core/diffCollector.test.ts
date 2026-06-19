@@ -165,4 +165,21 @@ describe('collectChangeContext', () => {
     expect(context.files[0]?.path).toBe('src/handler.ts');
     expect(context.files[0]?.status).toBe('modified');
   });
+
+  it('rejects repo paths outside configured allowed roots', async () => {
+    const repo = await createRepo();
+    const previous = process.env.MERGELEARN_ALLOWED_ROOTS;
+    const allowedRoot = path.join(repo, 'allowed-only');
+    await mkdir(allowedRoot, { recursive: true });
+    process.env.MERGELEARN_ALLOWED_ROOTS = allowedRoot;
+    try {
+      await expect(collectChangeContext({ repoPath: repo })).rejects.toThrow(/outside allowed roots/);
+    } finally {
+      if (previous === undefined) {
+        delete process.env.MERGELEARN_ALLOWED_ROOTS;
+      } else {
+        process.env.MERGELEARN_ALLOWED_ROOTS = previous;
+      }
+    }
+  });
 });

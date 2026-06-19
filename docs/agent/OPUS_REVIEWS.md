@@ -152,8 +152,10 @@ Opus found the MVP slice direction sound but flagged five risks: substring-based
 - Added coverage for an untracked file whose path appears in another diff body.
 - Broadened best-effort redaction patterns and added a redaction matrix before LLM enhancement ships diffs upstream.
 
+- Added repoPath validation and optional `MERGELEARN_ALLOWED_ROOTS` confinement.
+
 ### Accepted but deferred
-- Add repoPath validation/confinement and consider minimizing absolute repoPath in structured output.
+- Consider minimizing absolute repoPath in structured output.
 - Convert fixture eval from all-or-nothing checks to a reported score/threshold object.
 - Add deleted-production-file and large-diff risk signals.
 - Add submodule handling test/decision.
