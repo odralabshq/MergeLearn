@@ -1,6 +1,6 @@
 # AGENT_STATE
 
-Updated: 2026-06-20T00:28:29+02:00
+Updated: 2026-06-20T00:32:16+02:00
 
 ## Current mission
 Build MergeLearn / MergeGate / Code Understanding Assistant: a local-first, Git-first, MCP-first tool that helps AI-heavy engineering teams understand AI-generated code changes before trusting them.
@@ -38,11 +38,13 @@ Build MergeLearn / MergeGate / Code Understanding Assistant: a local-first, Git-
 - Added binary, CRLF, and detached HEAD diff collector tests.
 - Added scored fixture usefulness eval for the TypeScript API fixture.
 - Added explicit MCP `analyze_branch_diff` tool and smoke test.
+- Ran Opus/Kiro post-MVP critique and fixed its top test-pairing recommendation.
+- Replaced brittle untracked detection and POSIX-only `/dev/null` with porcelain `isUntracked` + `os.devNull`.
 - Added a TypeScript API fixture example.
 
 ## Verification
 - `npm run check` passes.
-- `npm test` passes: 14 tests, including MCP stdio contract, branch-diff MCP alias, renderer golden, risk heuristics, fixture eval, binary/CRLF/detached HEAD, clean tree, and no-HEAD coverage.
+- `npm test` passes: 16 tests, including MCP stdio contract, branch-diff MCP alias, renderer golden, risk heuristics, fixture eval, binary/CRLF/detached HEAD, clean tree, no-HEAD, and robust untracked coverage.
 - `npm run build` passes.
 - CLI smoke passes with `npm run --silent cli -- analyze --repo . --format json`.
 
@@ -59,8 +61,8 @@ Build MergeLearn / MergeGate / Code Understanding Assistant: a local-first, Git-
 - Whether to replace custom redaction with Secretlint in the next privacy slice.
 
 ## Next 5 concrete actions
-1. Dogfood the CLI on this repo after the MCP branch alias commit.
-2. Add submodule handling test/decision.
-3. Consider Secretlint integration to replace custom redaction regexes.
-4. Ask Opus/Kiro for a post-MVP-slice critique before expanding scope.
-5. Add more fixture evals for deleted-test and dependency scenarios.
+1. Broaden best-effort redaction patterns before any LLM enhancement.
+2. Add repoPath validation/confinement and consider minimizing absolute repoPath in structured output.
+3. Convert fixture eval into a reported score/threshold object.
+4. Add submodule handling test/decision.
+5. Add deleted-production-file and large-diff risk signals.

@@ -5,7 +5,7 @@ The repository has a tested TypeScript CLI/core/MCP slice. `collectChangeContext
 
 ## What works
 - `npm run check`
-- `npm test` currently passes 14 tests.
+- `npm test` currently passes 16 tests.
 - `npm run build`
 - `npm run --silent cli -- analyze --repo . --format json`
 - `node dist/cli.js analyze --repo . --format markdown`
@@ -22,6 +22,8 @@ The repository has a tested TypeScript CLI/core/MCP slice. `collectChangeContext
 - Structured risk hotspot engine added at `src/core/risk.ts` with focused unit tests.
 - Binary, CRLF, and detached HEAD diff collector tests added.
 - Scored fixture eval added at `tests/eval/fixtureEval.test.ts`.
+- Opus/Kiro post-MVP critique logged; top risk pairing recommendation fixed.
+- Untracked detection now uses porcelain `isUntracked` and `os.devNull` for synthetic diffs.
 
 ## What to read first after reset
 1. `docs/agent/AGENT_STATE.md`
@@ -32,7 +34,7 @@ The repository has a tested TypeScript CLI/core/MCP slice. `collectChangeContext
 6. `long_running_agent_manual_mergelearn.md`
 
 ## Immediate next action
-Dogfood the CLI on this repo after the MCP branch alias commit, then process the pending Opus/Kiro critique.
+Broaden best-effort redaction patterns and add a test matrix before any LLM enhancement work.
 
 ## Human input needed
 None right now.

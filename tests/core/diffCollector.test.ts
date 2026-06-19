@@ -142,6 +142,18 @@ describe('collectChangeContext', () => {
     expect(file?.additions).toBeGreaterThan(0);
   });
 
+  it('keeps untracked files even when their path appears in another diff body', async () => {
+    const repo = await createRepo();
+    await write(repo, 'src/handler.ts', 'export const note = "src/newUtil.ts";\n');
+    await write(repo, 'src/newUtil.ts', 'export const value = 1;\n');
+
+    const context = await collectChangeContext({ repoPath: repo });
+    const paths = context.files.map((file) => file.path);
+
+    expect(paths).toContain('src/handler.ts');
+    expect(paths).toContain('src/newUtil.ts');
+  });
+
   it('works from a detached HEAD checkout', async () => {
     const repo = await createRepo();
     await git(repo, ['checkout', '--detach']);

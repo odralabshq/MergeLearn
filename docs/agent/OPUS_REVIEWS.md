@@ -134,3 +134,33 @@ Rejected: none. Deferred portions are listed as follow-up tasks below.
 - [ ] Add no-HEAD, empty diff, binary, CRLF, detached HEAD, and submodule tests.
 - [ ] Add CLI/MCP shared-contract test after MCP server exists.
 - [ ] Define and automate scored eval rubric over fixtures (item 8).
+
+## Review 2: Post-MVP slice critique
+Date: 2026-06-20
+Reviewer model: claude-opus-4.8 (custom Opus/Kiro route)
+Prompt: docs/agent/opus_prompts/post_mvp_slice_review.md
+Raw log: docs/agent/opus_reviews_post_mvp.log
+
+### Summary judgment
+Opus found the MVP slice direction sound but flagged five risks: substring-based test pairing false negatives, shallow redaction guarantees, brittle untracked diff handling and `/dev/null`, missing repoPath confinement, and binary rather than scored eval reporting.
+
+### Accepted and acted now
+- Fixed substring-based test pairing in `src/core/risk.ts` by using same-directory exact stem matching.
+- Added regression coverage for short/common stem collisions in `tests/core/risk.test.ts`.
+- Replaced `/dev/null` with `os.devNull` in untracked-file synthetic diffs.
+- Stopped using `tracked.stdout.includes()` to infer untracked files; porcelain status now marks `isUntracked`.
+- Added coverage for an untracked file whose path appears in another diff body.
+
+### Accepted but deferred
+- Broaden best-effort redaction patterns before any LLM enhancement ships diffs upstream.
+- Add repoPath validation/confinement and consider minimizing absolute repoPath in structured output.
+- Convert fixture eval from all-or-nothing checks to a reported score/threshold object.
+- Add deleted-production-file and large-diff risk signals.
+- Add submodule handling test/decision.
+
+### Explicitly not changed now
+- Kept `analyze_branch_diff` despite Opus calling it overlapping with `analyze_current_changes`. Rationale: MCP tool discovery benefits from a separately named branch-diff affordance with required `baseRef`, and the tool still shares the same core handler. Revisit if tool surface grows noisy.
+- Kept hunk fields in the contract for now. Rationale: upcoming LLM/context work is expected to use hunk evidence; remove later if still unused.
+
+### First recommendation
+The first recommendation was to fix test-pairing false negatives. This was completed before further scope expansion.

@@ -12,15 +12,19 @@ function isProductionSource(file: ChangedFile): boolean {
 }
 
 function normalizedStem(filePath: string): string {
-  return path.basename(filePath).replace(/\.(test|spec)\.[^.]+$/, '').replace(/\.[^.]+$/, '').toLowerCase();
+  return path.posix.basename(filePath).replace(/\.(test|spec)\.[^.]+$/, '').replace(/\.[^.]+$/, '').toLowerCase();
+}
+
+function normalizedDir(filePath: string): string {
+  return path.posix.dirname(filePath).toLowerCase();
 }
 
 function hasNearbyChangedTest(file: ChangedFile, files: ChangedFile[]): boolean {
   const stem = normalizedStem(file.path);
+  const dir = normalizedDir(file.path);
   return files.some((candidate) => {
     if (!candidate.isTest) return false;
-    const testStem = normalizedStem(candidate.path);
-    return testStem.includes(stem) || stem.includes(testStem);
+    return normalizedStem(candidate.path) === stem && normalizedDir(candidate.path) === dir;
   });
 }
 

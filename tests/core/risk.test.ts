@@ -46,4 +46,15 @@ describe('analyzeRiskHotspots', () => {
 
     expect(risks.map((risk) => risk.category)).not.toContain('prod-code-without-test');
   });
+
+  it('does not suppress prod-code risk for unrelated substring test names', () => {
+    const risks = analyzeRiskHotspots([
+      file('src/u.ts'),
+      file('src/utils.test.ts', { isTest: true }),
+      file('src/a.ts'),
+      file('src/payments.test.ts', { isTest: true }),
+    ]);
+
+    expect(risks.filter((risk) => risk.category === 'prod-code-without-test')).toHaveLength(2);
+  });
 });

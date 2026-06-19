@@ -4,6 +4,7 @@ export interface StatusEntry {
   path: string;
   oldPath?: string;
   status: FileStatus;
+  isUntracked?: boolean;
 }
 
 function mapCode(code: string): FileStatus {
@@ -35,7 +36,7 @@ export function parsePorcelainStatus(output: string): StatusEntry[] {
       continue;
     }
 
-    entries.push({ path: firstPath, status });
+    entries.push({ path: firstPath, status, isUntracked: code === '??' });
   }
 
   return entries;

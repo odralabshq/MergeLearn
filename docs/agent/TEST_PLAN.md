@@ -26,7 +26,7 @@
 
 ## Current automated coverage
 - Temp Git repository with committed base plus working-tree modifications.
-- Untracked file detection and config/dependency/test classification.
+- Untracked file detection including path-substring collision case.
 - Branch diff with rename metadata.
 - Unsafe ref rejection.
 - Risk heuristic unit tests for dependency/config/deleted-test/prod-code-without-test.

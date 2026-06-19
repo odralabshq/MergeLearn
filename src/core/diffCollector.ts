@@ -1,4 +1,5 @@
 import { readFile } from 'node:fs/promises';
+import os from 'node:os';
 
 import parseGitDiff, { type AnyFileChange, type AnyChunk } from 'parse-git-diff';
 
@@ -142,10 +143,10 @@ async function workingTreeDiff(repoPath: string): Promise<{
   const tracked = await runGit(repoPath, trackedArgs);
   const nameStatus = await runGit(repoPath, ['diff', '--name-status', '-M', '-z', ...baseArgs]);
   const numstat = await runGit(repoPath, ['diff', '--numstat', '-z', ...baseArgs]);
-  const untracked = statusEntries.filter((entry) => entry.status === 'added' && !tracked.stdout.includes(`b/${entry.path}`));
+  const untracked = statusEntries.filter((entry) => entry.status === 'added' && entry.isUntracked);
   const untrackedDiffs = await Promise.all(
     untracked.map(async (entry) => {
-      const result = await runGit(repoPath, ['diff', '--no-index', '--', '/dev/null', entry.path], {
+      const result = await runGit(repoPath, ['diff', '--no-index', '--', os.devNull, entry.path], {
         allowExitCodeOne: true,
       });
       return result.stdout;
