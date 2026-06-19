@@ -64,4 +64,21 @@ describe('renderMarkdownPacket', () => {
     expect(packet.length).toBeLessThan(2_500);
     expect(packet).not.toContain('src/missing.ts');
   });
+
+  it('notes when the compact review path omits additional files', () => {
+    const files = Array.from({ length: 10 }, (_, index) => changedFile(`src/file${index}.ts`, {}));
+    const context: ChangeContext = {
+      repoPath: 'repo',
+      mode: 'working-tree',
+      files,
+      riskHotspots: [],
+      blastRadiusHints: [],
+      totals: { files: files.length, additions: 0, deletions: 0 },
+    };
+
+    const packet = renderMarkdownPacket(context);
+
+    expect(packet).toContain('2 additional changed file(s) omitted');
+    expect(packet).toContain('src/file9.ts');
+  });
 });

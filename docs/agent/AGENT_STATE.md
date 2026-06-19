@@ -1,6 +1,6 @@
 # AGENT_STATE
 
-Updated: 2026-06-20T01:06:29+02:00
+Updated: 2026-06-20T01:09:15+02:00
 
 ## Current mission
 Build MergeLearn / MergeGate / Code Understanding Assistant: a local-first, Git-first, MCP-first tool that helps AI-heavy engineering teams understand AI-generated code changes before trusting them.
@@ -49,11 +49,12 @@ Build MergeLearn / MergeGate / Code Understanding Assistant: a local-first, Git-
 - Added fixture evals for deleted-test and dependency-change scenarios.
 - Added first import/reference blast-radius hints to `ChangeContext` and Markdown output.
 - Added CLI `--output` support and ignored `mergelearn-output.md`.
+- Added +N truncation note when compact review path omits files.
 - Added a TypeScript API fixture example.
 
 ## Verification
 - `npm run check` passes.
-- `npm test` passes: 31 tests, including CLI output, MCP stdio contract, branch-diff MCP alias, renderer golden, risk heuristics, blast-radius hints, fixture evals, redaction matrix, repo allowlist, submodule pointer, binary/CRLF/detached HEAD, clean tree, no-HEAD, and robust untracked coverage.
+- `npm test` passes: 32 tests, including CLI output, MCP stdio contract, branch-diff MCP alias, renderer golden/truncation, risk heuristics, blast-radius hints, fixture evals, redaction matrix, repo allowlist, submodule pointer, binary/CRLF/detached HEAD, clean tree, no-HEAD, and robust untracked coverage.
 - `npm run build` passes.
 - CLI smoke passes with `npm run --silent cli -- analyze --repo . --format json`.
 
@@ -73,5 +74,5 @@ Build MergeLearn / MergeGate / Code Understanding Assistant: a local-first, Git-
 1. Consider Secretlint integration if custom best-effort redaction remains insufficient.
 2. Revisit whether to collapse overlapping MCP tools after more dogfood.
 3. Add package-lock/dependency fixture eval coverage.
-4. Add +N truncation note when review path displays only first eight files.
-5. Add targeted docs for configuring MCP clients.
+4. Add targeted docs for configuring MCP clients.
+5. Add repo-context summarization for changed files.

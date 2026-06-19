@@ -5,7 +5,7 @@ The repository has a tested TypeScript CLI/core/MCP slice. `collectChangeContext
 
 ## What works
 - `npm run check`
-- `npm test` currently passes 31 tests.
+- `npm test` currently passes 32 tests.
 - `npm run build`
 - `npm run --silent cli -- analyze --repo . --format json`
 - `node dist/cli.js analyze --repo . --format markdown`
@@ -33,6 +33,7 @@ The repository has a tested TypeScript CLI/core/MCP slice. `collectChangeContext
 - Fixture eval coverage added for deleted-test and dependency-change scenarios.
 - Initial import/reference blast-radius hints added to `ChangeContext` and Markdown output.
 - CLI `--output` support added; `mergelearn-output.md` is gitignored.
+- Compact review path now notes +N omitted files when more than eight files changed.
 
 ## What to read first after reset
 1. `docs/agent/AGENT_STATE.md`

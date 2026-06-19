@@ -38,7 +38,7 @@
 - Repository without a HEAD commit still reports added files.
 - Binary file modifications preserve binary flag and zero line counts.
 - CRLF edits, submodule pointer changes, and detached HEAD checkouts are handled deterministically.
-- Golden Markdown renderer test with compactness/no-hallucinated-file assertions.
+- Golden Markdown renderer test with compactness/no-hallucinated-file assertions and +N review-path truncation coverage.
 - CLI output-file behavior via `--output`.
 
 ## Evaluation rubric

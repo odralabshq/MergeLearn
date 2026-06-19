@@ -65,6 +65,9 @@ export function renderMarkdownPacket(context: ChangeContext): string {
   context.files.slice(0, 8).forEach((file, index) => {
     lines.push(`${index + 1}. Inspect ${file.path} because ${reviewReason(file)}.`);
   });
+  if (context.files.length > 8) {
+    lines.push(`- ${context.files.length - 8} additional changed file(s) omitted from this compact review path; inspect the full changed-file list above.`);
+  }
   lines.push('');
   lines.push('## 6. Learning self-check');
   lines.push('1. What behavior could change based on the non-test files in this diff?');
