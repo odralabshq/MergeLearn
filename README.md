@@ -18,3 +18,4 @@ npm run mcp
 
 - Agent state and handoff files live under `docs/agent/`.
 - MCP client setup lives at `docs/MCP_SETUP.md`.
+- Fixture/eval authoring notes live at `docs/EVAL_AUTHORING.md`.

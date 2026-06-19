@@ -38,6 +38,7 @@ The repository has a tested TypeScript CLI/core/MCP slice. `collectChangeContext
 - Secretlint integration decision documented: defer until Node target is 22+ or optional external scanner is needed.
 - Dependency fixture eval now includes package-lock evidence.
 - Repo-context summaries added for nearby tests and sibling files.
+- Fixture/eval authoring docs added at `docs/EVAL_AUTHORING.md`.
 
 ## What to read first after reset
 1. `docs/agent/AGENT_STATE.md`
@@ -48,7 +49,7 @@ The repository has a tested TypeScript CLI/core/MCP slice. `collectChangeContext
 6. `long_running_agent_manual_mergelearn.md`
 
 ## Immediate next action
-Add fixture/eval authoring docs, then package-manager-specific dependency review hints.
+Add package-manager-specific dependency review hints, then consider bounded source-snippet extraction.
 
 ## Human input needed
 None right now.
