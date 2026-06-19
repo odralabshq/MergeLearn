@@ -36,14 +36,21 @@ describe('fixture usefulness eval', () => {
     const paths = context.files.map((file) => file.path);
     const riskCategories = context.riskHotspots.map((risk) => risk.category);
     const checks = [
-      paths.includes('src/auth.ts') && paths.includes('src/auth.test.ts'),
-      paths.includes('.env.example'),
-      riskCategories.includes('config-change'),
-      !context.riskHotspots.some((risk) => risk.evidence === 'src/auth.ts'),
-      packet.includes('## 5. Learning self-check'),
-      packet.length < 4_000 && !packet.includes('src/missing.ts'),
+      { name: 'expected source/test files', passed: paths.includes('src/auth.ts') && paths.includes('src/auth.test.ts') },
+      { name: 'expected config file', passed: paths.includes('.env.example') },
+      { name: 'config risk detected', passed: riskCategories.includes('config-change') },
+      { name: 'nearby auth test suppresses prod risk', passed: !context.riskHotspots.some((risk) => risk.evidence === 'src/auth.ts') },
+      { name: 'self-check present', passed: packet.includes('## 5. Learning self-check') },
+      { name: 'compact and grounded', passed: packet.length < 4_000 && !packet.includes('src/missing.ts') },
     ];
+    const passed = checks.filter((check) => check.passed).length;
+    const report = {
+      total: checks.length,
+      passed,
+      score: passed / checks.length,
+      failed: checks.filter((check) => !check.passed).map((check) => check.name),
+    };
 
-    expect(checks.filter(Boolean).length).toBe(checks.length);
+    expect(report).toEqual({ total: 6, passed: 6, score: 1, failed: [] });
   });
 });

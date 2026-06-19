@@ -40,7 +40,7 @@
 - Golden Markdown renderer test with compactness/no-hallucinated-file assertions.
 
 ## Evaluation rubric
-A packet is useful when it is compact, grounded in file evidence, honest about uncertainty, and suggests a concrete review path. The first automated rubric scores the TypeScript API fixture for expected changed files, config risk detection, no false prod-code risk when a nearby test changes, self-check presence, compactness, and no invented file names.
+A packet is useful when it is compact, grounded in file evidence, honest about uncertainty, and suggests a concrete review path. The first automated rubric reports total, passed, score, and failed checks for the TypeScript API fixture: expected changed files, config risk detection, no false prod-code risk when a nearby test changes, self-check presence, compactness, and no invented file names.
 
 ## Known gaps
 - MCP stdio smoke tests exist for `analyze_current_changes` and `analyze_branch_diff`.

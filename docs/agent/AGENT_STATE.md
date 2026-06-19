@@ -1,6 +1,6 @@
 # AGENT_STATE
 
-Updated: 2026-06-20T00:40:26+02:00
+Updated: 2026-06-20T00:42:32+02:00
 
 ## Current mission
 Build MergeLearn / MergeGate / Code Understanding Assistant: a local-first, Git-first, MCP-first tool that helps AI-heavy engineering teams understand AI-generated code changes before trusting them.
@@ -42,6 +42,7 @@ Build MergeLearn / MergeGate / Code Understanding Assistant: a local-first, Git-
 - Replaced brittle untracked detection and POSIX-only `/dev/null` with porcelain `isUntracked` + `os.devNull`.
 - Broadened best-effort redaction patterns and added a redaction test matrix.
 - Added repoPath validation and optional `MERGELEARN_ALLOWED_ROOTS` confinement.
+- Converted fixture usefulness eval into an explicit report with total/passed/score/failed fields.
 - Added a TypeScript API fixture example.
 
 ## Verification
@@ -63,8 +64,8 @@ Build MergeLearn / MergeGate / Code Understanding Assistant: a local-first, Git-
 - Whether to replace custom redaction with Secretlint in the next privacy slice.
 
 ## Next 5 concrete actions
-1. Convert fixture eval into a reported score/threshold object.
-2. Add submodule handling test/decision.
-3. Add deleted-production-file and large-diff risk signals.
-4. Consider minimizing absolute repoPath in structured output.
+1. Add submodule handling test/decision.
+2. Add deleted-production-file and large-diff risk signals.
+3. Consider minimizing absolute repoPath in structured output.
+4. Add more fixture evals for deleted-test and dependency scenarios.
 5. Consider Secretlint integration if custom best-effort redaction remains insufficient.
