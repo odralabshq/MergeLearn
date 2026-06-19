@@ -1,6 +1,6 @@
 # AGENT_STATE
 
-Updated: 2026-06-20T00:42:32+02:00
+Updated: 2026-06-20T00:45:50+02:00
 
 ## Current mission
 Build MergeLearn / MergeGate / Code Understanding Assistant: a local-first, Git-first, MCP-first tool that helps AI-heavy engineering teams understand AI-generated code changes before trusting them.
@@ -43,11 +43,12 @@ Build MergeLearn / MergeGate / Code Understanding Assistant: a local-first, Git-
 - Broadened best-effort redaction patterns and added a redaction test matrix.
 - Added repoPath validation and optional `MERGELEARN_ALLOWED_ROOTS` confinement.
 - Converted fixture usefulness eval into an explicit report with total/passed/score/failed fields.
+- Added deleted-production-file and large-diff risk signals.
 - Added a TypeScript API fixture example.
 
 ## Verification
 - `npm run check` passes.
-- `npm test` passes: 26 tests, including MCP stdio contract, branch-diff MCP alias, renderer golden, risk heuristics, fixture eval, redaction matrix, repo allowlist, binary/CRLF/detached HEAD, clean tree, no-HEAD, and robust untracked coverage.
+- `npm test` passes: 27 tests, including MCP stdio contract, branch-diff MCP alias, renderer golden, risk heuristics, fixture eval, redaction matrix, repo allowlist, binary/CRLF/detached HEAD, clean tree, no-HEAD, and robust untracked coverage.
 - `npm run build` passes.
 - CLI smoke passes with `npm run --silent cli -- analyze --repo . --format json`.
 
@@ -65,7 +66,7 @@ Build MergeLearn / MergeGate / Code Understanding Assistant: a local-first, Git-
 
 ## Next 5 concrete actions
 1. Add submodule handling test/decision.
-2. Add deleted-production-file and large-diff risk signals.
-3. Consider minimizing absolute repoPath in structured output.
-4. Add more fixture evals for deleted-test and dependency scenarios.
+2. Consider minimizing absolute repoPath in structured output.
+3. Add more fixture evals for deleted-test and dependency scenarios.
+4. Add import/reference blast-radius hints.
 5. Consider Secretlint integration if custom best-effort redaction remains insufficient.

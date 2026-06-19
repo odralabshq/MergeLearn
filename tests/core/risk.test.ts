@@ -26,6 +26,7 @@ describe('analyzeRiskHotspots', () => {
       file('package.json', { language: 'json', isDependency: true }),
       file('.env.example', { language: 'text', isConfig: true }),
       file('src/auth.test.ts', { isTest: true, status: 'deleted' }),
+      file('src/legacy.ts', { status: 'deleted' }),
       file('src/payments.ts'),
     ]);
 
@@ -33,6 +34,7 @@ describe('analyzeRiskHotspots', () => {
       'dependency-change',
       'config-change',
       'deleted-test',
+      'deleted-production-file',
       'prod-code-without-test',
     ]);
     expect(risks.every((risk) => risk.evidence && risk.suggestedCheck)).toBe(true);
@@ -56,5 +58,13 @@ describe('analyzeRiskHotspots', () => {
     ]);
 
     expect(risks.filter((risk) => risk.category === 'prod-code-without-test')).toHaveLength(2);
+  });
+
+  it('flags large diffs from line or file volume', () => {
+    const lineRisks = analyzeRiskHotspots([file('src/big.ts', { additions: 501 })]);
+    const fileRisks = analyzeRiskHotspots(Array.from({ length: 20 }, (_, index) => file(`src/file${index}.ts`)));
+
+    expect(lineRisks.map((risk) => risk.category)).toContain('large-diff');
+    expect(fileRisks.map((risk) => risk.category)).toContain('large-diff');
   });
 });

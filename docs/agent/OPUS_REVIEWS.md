@@ -154,10 +154,10 @@ Opus found the MVP slice direction sound but flagged five risks: substring-based
 
 - Added repoPath validation and optional `MERGELEARN_ALLOWED_ROOTS` confinement.
 - Converted fixture eval from all-or-nothing checks to a reported total/passed/score/failed object.
+- Added deleted-production-file and large-diff risk signals.
 
 ### Accepted but deferred
 - Consider minimizing absolute repoPath in structured output.
-- Add deleted-production-file and large-diff risk signals.
 - Add submodule handling test/decision.
 
 ### Explicitly not changed now

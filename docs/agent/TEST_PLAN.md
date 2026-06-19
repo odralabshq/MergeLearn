@@ -29,7 +29,7 @@
 - Untracked file detection including path-substring collision case.
 - Branch diff with rename metadata.
 - Unsafe ref rejection.
-- Risk heuristic unit tests for dependency/config/deleted-test/prod-code-without-test.
+- Dependency/config/deleted-test/deleted-production/large-diff/prod-code-without-test risk signals.
 - Raw diff redaction for token-like values.
 - Redaction matrix covers AWS, GitHub, Slack, Google API keys, bearer JWTs, URL userinfo credentials, generic assignments, and private keys.
 - Clean working tree returns an empty context.

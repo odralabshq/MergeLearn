@@ -37,7 +37,14 @@ export const changedFileSchema = z.object({
 
 export const riskHotspotSchema = z.object({
   level: z.enum(['low', 'medium', 'high']),
-  category: z.enum(['dependency-change', 'config-change', 'deleted-test', 'prod-code-without-test']),
+  category: z.enum([
+    'dependency-change',
+    'config-change',
+    'deleted-test',
+    'prod-code-without-test',
+    'deleted-production-file',
+    'large-diff',
+  ]),
   evidence: z.string().min(1),
   why: z.string().min(1),
   suggestedCheck: z.string().min(1),

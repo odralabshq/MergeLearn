@@ -34,6 +34,16 @@ function hotspot(input: RiskHotspot): RiskHotspot {
 
 export function analyzeRiskHotspots(files: ChangedFile[]): RiskHotspot[] {
   const risks: RiskHotspot[] = [];
+  const totalChangedLines = files.reduce((sum, file) => sum + file.additions + file.deletions, 0);
+  if (files.length >= 20 || totalChangedLines >= 500) {
+    risks.push(hotspot({
+      level: 'medium',
+      category: 'large-diff',
+      evidence: `${files.length} files, ${totalChangedLines} changed lines`,
+      why: 'Large diffs are harder to review completely and can hide unrelated concerns.',
+      suggestedCheck: 'Split if possible, or review by subsystem with targeted tests for each area.',
+    }));
+  }
   for (const file of files) {
     if (file.isDependency) {
       risks.push(hotspot({
@@ -60,6 +70,15 @@ export function analyzeRiskHotspots(files: ChangedFile[]): RiskHotspot[] {
         evidence: file.path,
         why: 'Deleting tests can silently reduce coverage for changed behavior.',
         suggestedCheck: 'Confirm replacement coverage or justify the removed test.',
+      }));
+    }
+    if (isProductionSource(file) && file.status === 'deleted') {
+      risks.push(hotspot({
+        level: 'high',
+        category: 'deleted-production-file',
+        evidence: file.path,
+        why: 'Deleting production files can remove expected runtime behavior.',
+        suggestedCheck: 'Confirm callers were removed or migrated and coverage still exists.',
       }));
     }
     if (isProductionSource(file) && file.status !== 'deleted' && !hasNearbyChangedTest(file, files)) {
