@@ -99,4 +99,32 @@ describe('renderMarkdownPacket', () => {
     expect(packet).toContain('2 additional changed file(s) omitted');
     expect(packet).toContain('src/file9.ts');
   });
+
+  it('prioritizes high-risk files in the review path', () => {
+    const context: ChangeContext = {
+      repoPath: 'repo',
+      mode: 'working-tree',
+      files: [
+        changedFile('src/normal.ts', {}),
+        changedFile('src/removed.ts', { status: 'deleted' }),
+      ],
+      riskHotspots: [
+        {
+          level: 'high',
+          category: 'deleted-production-file',
+          evidence: 'src/removed.ts',
+          why: 'Deleting production files can remove expected runtime behavior.',
+          suggestedCheck: 'Confirm callers were removed or migrated and coverage still exists.',
+        },
+      ],
+      blastRadiusHints: [],
+      repoContext: [],
+      sourceSnippets: [],
+      totals: { files: 2, additions: 0, deletions: 1 },
+    };
+
+    const packet = renderMarkdownPacket(context);
+
+    expect(packet).toContain('1. Inspect src/removed.ts');
+  });
 });

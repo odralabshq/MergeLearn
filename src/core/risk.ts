@@ -45,6 +45,20 @@ function hotspot(input: RiskHotspot): RiskHotspot {
   return input;
 }
 
+function riskRank(risk: RiskHotspot): number {
+  if (risk.level === 'high') return 0;
+  if (risk.level === 'medium') return 1;
+  return 2;
+}
+
+function sortRisks(risks: RiskHotspot[]): RiskHotspot[] {
+  return [...risks].sort((a, b) => {
+    return riskRank(a) - riskRank(b)
+      || a.evidence.localeCompare(b.evidence)
+      || a.category.localeCompare(b.category);
+  });
+}
+
 export function analyzeRiskHotspots(files: ChangedFile[]): RiskHotspot[] {
   const risks: RiskHotspot[] = [];
   const totalChangedLines = files.reduce((sum, file) => sum + file.additions + file.deletions, 0);
@@ -104,5 +118,5 @@ export function analyzeRiskHotspots(files: ChangedFile[]): RiskHotspot[] {
       }));
     }
   }
-  return risks;
+  return sortRisks(risks);
 }

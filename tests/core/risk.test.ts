@@ -31,10 +31,10 @@ describe('analyzeRiskHotspots', () => {
     ]);
 
     expect(risks.map((risk) => risk.category)).toEqual([
-      'dependency-change',
-      'config-change',
       'deleted-test',
       'deleted-production-file',
+      'config-change',
+      'dependency-change',
       'prod-code-without-test',
     ]);
     expect(risks.every((risk) => risk.evidence && risk.suggestedCheck)).toBe(true);
@@ -76,9 +76,9 @@ describe('analyzeRiskHotspots', () => {
     ]);
 
     expect(risks.map((risk) => risk.suggestedCheck)).toEqual([
+      expect.stringContaining('go test'),
       expect.stringContaining('npm'),
       expect.stringContaining('pnpm'),
-      expect.stringContaining('go test'),
     ]);
   });
 });

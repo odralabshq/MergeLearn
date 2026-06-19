@@ -41,6 +41,7 @@ The repository has a tested TypeScript CLI/core/MCP slice. `collectChangeContext
 - Fixture/eval authoring docs added at `docs/EVAL_AUTHORING.md`.
 - Package-manager-specific dependency review hints added.
 - Bounded source snippets added with redaction before Markdown/JSON exposure.
+- Severity sorting added for risk hotspots and review path ordering.
 
 ## What to read first after reset
 1. `docs/agent/AGENT_STATE.md`
@@ -51,7 +52,7 @@ The repository has a tested TypeScript CLI/core/MCP slice. `collectChangeContext
 6. `long_running_agent_manual_mergelearn.md`
 
 ## Immediate next action
-Request another Opus/Kiro critique of the expanded MVP slice, then add severity sorting for risk hotspots/review paths.
+Process Opus/Kiro follow-up critique when ready, then add optional snippet toggles/limits to CLI/MCP.
 
 ## Human input needed
 None right now.

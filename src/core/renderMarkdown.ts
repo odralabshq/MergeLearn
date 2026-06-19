@@ -24,6 +24,15 @@ function renderRiskLevel(level: RiskHotspot['level']): string {
   return level[0].toUpperCase() + level.slice(1);
 }
 
+function fileReviewRank(file: ChangedFile, context: ChangeContext): number {
+  const matching = context.riskHotspots.find((risk) => risk.evidence === file.path);
+  if (matching?.level === 'high') return 0;
+  if (file.isDependency || file.isConfig) return 1;
+  if (matching?.level === 'medium') return 2;
+  if (file.status === 'deleted') return 3;
+  return 4;
+}
+
 export function renderMarkdownPacket(context: ChangeContext): string {
   const lines: string[] = [];
   lines.push('# Change Understanding Packet');
@@ -83,7 +92,8 @@ export function renderMarkdownPacket(context: ChangeContext): string {
   }
   lines.push('');
   lines.push('## 6. Review path');
-  context.files.slice(0, 8).forEach((file, index) => {
+  const reviewFiles = [...context.files].sort((a, b) => fileReviewRank(a, context) - fileReviewRank(b, context) || a.path.localeCompare(b.path));
+  reviewFiles.slice(0, 8).forEach((file, index) => {
     lines.push(`${index + 1}. Inspect ${file.path} because ${reviewReason(file)}.`);
   });
   if (context.files.length > 8) {
