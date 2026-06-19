@@ -47,6 +47,14 @@ describe('renderMarkdownPacket', () => {
           suggestedCheck: 'Run existing nearest tests or add focused coverage for the changed behavior.',
         },
       ],
+      blastRadiusHints: [
+        {
+          sourcePath: 'src/app.ts',
+          relatedPaths: ['src/app.test.ts'],
+          reason: 'Tracked files appear to import or reference this changed module path.',
+          suggestedCheck: 'Review callers for behavior assumptions and run targeted tests around the related paths.',
+        },
+      ],
       totals: { files: 2, additions: 7, deletions: 2 },
     };
     const expected = await readFile(new URL('../golden/change-packet.md', import.meta.url), 'utf8');

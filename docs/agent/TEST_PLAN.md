@@ -30,6 +30,7 @@
 - Branch diff with rename metadata.
 - Unsafe ref rejection.
 - Dependency/config/deleted-test/deleted-production/large-diff/prod-code-without-test risk signals.
+- Import/reference blast-radius hints for changed modules with tracked callers.
 - Raw diff redaction for token-like values.
 - Redaction matrix covers AWS, GitHub, Slack, Google API keys, bearer JWTs, URL userinfo credentials, generic assignments, and private keys.
 - Clean working tree returns an empty context.

@@ -31,6 +31,7 @@ The repository has a tested TypeScript CLI/core/MCP slice. `collectChangeContext
 - Submodule pointer-change coverage added; recursive submodule internals are intentionally out of MVP scope for now.
 - Structured `repoPath` now exposes only the repo basename.
 - Fixture eval coverage added for deleted-test and dependency-change scenarios.
+- Initial import/reference blast-radius hints added to `ChangeContext` and Markdown output.
 
 ## What to read first after reset
 1. `docs/agent/AGENT_STATE.md`
@@ -41,7 +42,7 @@ The repository has a tested TypeScript CLI/core/MCP slice. `collectChangeContext
 6. `long_running_agent_manual_mergelearn.md`
 
 ## Immediate next action
-Add import/reference blast-radius hints, then consider Secretlint integration.
+Consider Secretlint integration, or add CLI report output support if staying dependency-light.
 
 ## Human input needed
 None right now.

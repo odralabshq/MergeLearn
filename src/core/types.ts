@@ -1,6 +1,7 @@
 import type { z } from 'zod';
 
 import type {
+  blastRadiusHintSchema,
   changeContextSchema,
   changedFileSchema,
   collectChangeContextOptionsSchema,
@@ -15,5 +16,6 @@ export type FileStatus = z.infer<typeof fileStatusSchema>;
 export type DiffHunk = z.infer<typeof diffHunkSchema>;
 export type ChangedFile = z.infer<typeof changedFileSchema>;
 export type RiskHotspot = z.infer<typeof riskHotspotSchema>;
+export type BlastRadiusHint = z.infer<typeof blastRadiusHintSchema>;
 export type ChangeContext = z.infer<typeof changeContextSchema>;
 export type CollectChangeContextOptions = z.infer<typeof collectChangeContextOptionsSchema>;

@@ -61,6 +61,9 @@ describe('collectChangeContext', () => {
       'prod-code-without-test',
       'prod-code-without-test',
     ]);
+    expect(context.blastRadiusHints.some((hint) => {
+      return hint.sourcePath === 'src/handler.ts' && hint.relatedPaths.includes('src/handler.test.ts');
+    })).toBe(true);
     expect(context.totals.files).toBe(3);
   });
 

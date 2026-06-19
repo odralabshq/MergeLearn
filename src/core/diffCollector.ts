@@ -4,6 +4,7 @@ import path from 'node:path';
 
 import parseGitDiff, { type AnyFileChange, type AnyChunk } from 'parse-git-diff';
 
+import { analyzeBlastRadius } from './blastRadius.js';
 import {
   detectLanguage,
   isDependencyFile,
@@ -190,6 +191,7 @@ export async function collectChangeContext(options: CollectChangeContextOptions)
   if (mode === 'branch-diff') {
     const { rawDiff, metadata } = await branchDiff({ ...options, repoPath });
     const files = mergeMetadataOnlyFiles(applyGitMetadata(filesFromDiff(rawDiff), metadata), metadata);
+    const blastRadiusHints = await analyzeBlastRadius(repoPath, files);
     const context: ChangeContext = {
       repoPath: publicRepoPath,
       mode,
@@ -198,6 +200,7 @@ export async function collectChangeContext(options: CollectChangeContextOptions)
       currentBranch: branch.stdout.trim() || undefined,
       files,
       riskHotspots: analyzeRiskHotspots(files),
+      blastRadiusHints,
       totals: totals(files),
       rawDiff: options.includeRawDiff ? redactSecrets(rawDiff) : undefined,
     };
@@ -207,12 +210,14 @@ export async function collectChangeContext(options: CollectChangeContextOptions)
   const { rawDiff, statusEntries, metadata } = await workingTreeDiff(repoPath);
   const parsedFiles = applyGitMetadata(filesFromDiff(rawDiff), metadata);
   const files = await mergeStatusOnlyFiles(repoPath, mergeMetadataOnlyFiles(parsedFiles, metadata), statusEntries);
+  const blastRadiusHints = await analyzeBlastRadius(repoPath, files);
   const context: ChangeContext = {
     repoPath: publicRepoPath,
     mode,
     currentBranch: branch.stdout.trim() || undefined,
     files,
     riskHotspots: analyzeRiskHotspots(files),
+    blastRadiusHints,
     totals: totals(files),
     rawDiff: options.includeRawDiff ? redactSecrets(rawDiff) : undefined,
   };
