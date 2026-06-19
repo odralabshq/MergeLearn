@@ -1,6 +1,6 @@
 # AGENT_STATE
 
-Updated: 2026-06-20T01:09:15+02:00
+Updated: 2026-06-20T01:11:12+02:00
 
 ## Current mission
 Build MergeLearn / MergeGate / Code Understanding Assistant: a local-first, Git-first, MCP-first tool that helps AI-heavy engineering teams understand AI-generated code changes before trusting them.
@@ -50,6 +50,7 @@ Build MergeLearn / MergeGate / Code Understanding Assistant: a local-first, Git-
 - Added first import/reference blast-radius hints to `ChangeContext` and Markdown output.
 - Added CLI `--output` support and ignored `mergelearn-output.md`.
 - Added +N truncation note when compact review path omits files.
+- Added MCP client setup documentation with allowed-roots guidance.
 - Added a TypeScript API fixture example.
 
 ## Verification
@@ -74,5 +75,5 @@ Build MergeLearn / MergeGate / Code Understanding Assistant: a local-first, Git-
 1. Consider Secretlint integration if custom best-effort redaction remains insufficient.
 2. Revisit whether to collapse overlapping MCP tools after more dogfood.
 3. Add package-lock/dependency fixture eval coverage.
-4. Add targeted docs for configuring MCP clients.
-5. Add repo-context summarization for changed files.
+4. Add repo-context summarization for changed files.
+5. Add docs for fixture/eval authoring.

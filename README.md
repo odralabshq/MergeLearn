@@ -16,4 +16,5 @@ npm run mcp
 
 ## Project memory
 
-Long-running agent state lives in `docs/agent/`.
+- Agent state and handoff files live under `docs/agent/`.
+- MCP client setup lives at `docs/MCP_SETUP.md`.

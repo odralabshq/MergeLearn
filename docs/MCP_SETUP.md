@@ -1,0 +1,83 @@
+# MCP setup
+
+MergeLearn exposes a local stdio MCP server. The server is read-only with respect to Git state: it runs read-only Git commands and does not mutate the repository.
+
+## Build first
+
+```bash
+npm install
+npm run build
+```
+
+## Tools exposed
+
+- `analyze_current_changes`: analyze the working tree by default. Optional `baseRef` turns it into a branch diff.
+- `analyze_branch_diff`: explicit branch-diff alias that requires `baseRef` and defaults `headRef` to `HEAD`.
+
+Both tools return:
+- human-readable Markdown in `content` by default,
+- structured `ChangeContext` in `structuredContent`,
+- basename-only `repoPath` to avoid exposing absolute filesystem layout,
+- no raw diff unless `includeRawDiff: true` is passed. Raw diff is best-effort redacted.
+
+## Example stdio config
+
+Use the built output for stable client configuration:
+
+```json
+{
+  "mcpServers": {
+    "mergelearn": {
+      "command": "node",
+      "args": ["/home/adam/KnowMerge/dist/mcp.js"],
+      "env": {
+        "MERGELEARN_ALLOWED_ROOTS": "/home/adam/KnowMerge"
+      }
+    }
+  }
+}
+```
+
+For development, use `tsx` directly:
+
+```json
+{
+  "mcpServers": {
+    "mergelearn-dev": {
+      "command": "/home/adam/KnowMerge/node_modules/.bin/tsx",
+      "args": ["/home/adam/KnowMerge/src/mcp.ts"],
+      "env": {
+        "MERGELEARN_ALLOWED_ROOTS": "/home/adam/KnowMerge"
+      }
+    }
+  }
+}
+```
+
+## Security posture
+
+Set `MERGELEARN_ALLOWED_ROOTS` to a path-delimited allowlist of repository roots that the MCP client may analyze. On Linux/macOS, separate multiple roots with `:`. On Windows, separate with `;`.
+
+If the variable is unset, MergeLearn accepts any Git repository the local user can access. That is useful for CLI dogfood but too broad for LLM-driven MCP clients.
+
+## Example tool arguments
+
+Working tree:
+
+```json
+{
+  "repoPath": "/home/adam/KnowMerge",
+  "format": "markdown"
+}
+```
+
+Branch diff:
+
+```json
+{
+  "repoPath": "/home/adam/KnowMerge",
+  "baseRef": "main",
+  "headRef": "HEAD",
+  "format": "json"
+}
+```
