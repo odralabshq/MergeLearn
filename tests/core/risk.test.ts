@@ -49,6 +49,16 @@ describe('analyzeRiskHotspots', () => {
     expect(risks.map((risk) => risk.category)).not.toContain('prod-code-without-test');
   });
 
+  it('does not flag production code when repo context has an existing nearby test', () => {
+    const risks = analyzeRiskHotspots([
+      file('src/billing.ts'),
+    ], [
+      { path: 'src/billing.ts', nearestTests: ['src/billing.test.ts'], siblingFiles: [] },
+    ]);
+
+    expect(risks.map((risk) => risk.category)).not.toContain('prod-code-without-test');
+  });
+
   it('does not suppress prod-code risk for unrelated substring test names', () => {
     const risks = analyzeRiskHotspots([
       file('src/u.ts'),

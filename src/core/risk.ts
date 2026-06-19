@@ -1,14 +1,15 @@
 import path from 'node:path';
 
-import type { ChangedFile, RiskHotspot } from './types.js';
+import type { ChangedFile, RepoContextSummary, RiskHotspot } from './types.js';
 
 function isProductionSource(file: ChangedFile): boolean {
+  const codeLanguages = new Set(['go', 'java', 'javascript', 'python', 'ruby', 'rust', 'typescript']);
   return !file.isTest
     && !file.isConfig
     && !file.isDependency
     && !file.isGenerated
     && !file.isBinary
-    && !['markdown', 'text', 'json', 'yaml'].includes(file.language);
+    && codeLanguages.has(file.language);
 }
 
 function normalizedStem(filePath: string): string {
@@ -26,6 +27,10 @@ function hasNearbyChangedTest(file: ChangedFile, files: ChangedFile[]): boolean 
     if (!candidate.isTest) return false;
     return normalizedStem(candidate.path) === stem && normalizedDir(candidate.path) === dir;
   });
+}
+
+function hasExistingNearbyTest(file: ChangedFile, repoContext: RepoContextSummary[]): boolean {
+  return repoContext.some((summary) => summary.path === file.path && summary.nearestTests.length > 0);
 }
 
 function dependencyReviewCheck(filePath: string): string {
@@ -59,7 +64,7 @@ function sortRisks(risks: RiskHotspot[]): RiskHotspot[] {
   });
 }
 
-export function analyzeRiskHotspots(files: ChangedFile[]): RiskHotspot[] {
+export function analyzeRiskHotspots(files: ChangedFile[], repoContext: RepoContextSummary[] = []): RiskHotspot[] {
   const risks: RiskHotspot[] = [];
   const totalChangedLines = files.reduce((sum, file) => sum + file.additions + file.deletions, 0);
   if (files.length >= 20 || totalChangedLines >= 500) {
@@ -108,7 +113,7 @@ export function analyzeRiskHotspots(files: ChangedFile[]): RiskHotspot[] {
         suggestedCheck: 'Confirm callers were removed or migrated and coverage still exists.',
       }));
     }
-    if (isProductionSource(file) && file.status !== 'deleted' && !hasNearbyChangedTest(file, files)) {
+    if (isProductionSource(file) && file.status !== 'deleted' && !hasNearbyChangedTest(file, files) && !hasExistingNearbyTest(file, repoContext)) {
       risks.push(hotspot({
         level: 'medium',
         category: 'prod-code-without-test',

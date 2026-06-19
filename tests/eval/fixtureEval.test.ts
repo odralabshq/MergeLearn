@@ -103,4 +103,15 @@ describe('fixture usefulness eval', () => {
     expect({ evidence, packetMentions: packet.includes('dependency-change') })
       .toEqual({ evidence: ['package-lock.json', 'package.json'], packetMentions: true });
   });
+
+  it('keeps docs-only changes low-noise', async () => {
+    const repo = await createEmptyRepo('mergelearn-eval-docs-');
+    await write(repo, 'LICENSE', 'MIT\n');
+    await commitAll(repo, 'initial');
+    await write(repo, 'LICENSE', 'MIT License\nCopyright Example\n');
+
+    const context = await collectChangeContext({ repoPath: repo });
+
+    expect(context.riskHotspots).toEqual([]);
+  });
 });

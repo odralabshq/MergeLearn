@@ -62,7 +62,6 @@ describe('collectChangeContext', () => {
     expect(context.riskHotspots.map((risk) => risk.category)).toEqual([
       'config-change',
       'prod-code-without-test',
-      'prod-code-without-test',
     ]);
     expect(context.blastRadiusHints.some((hint) => {
       return hint.sourcePath === 'src/handler.ts' && hint.relatedPaths.includes('src/handler.test.ts');

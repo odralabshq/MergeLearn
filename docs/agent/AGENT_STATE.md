@@ -1,6 +1,6 @@
 # AGENT_STATE
 
-Updated: 2026-06-20T01:50:44+02:00
+Updated: 2026-06-20T01:56:57+02:00
 
 ## Current mission
 Build MergeLearn / MergeGate / Code Understanding Assistant: a local-first, Git-first, MCP-first tool that helps AI-heavy engineering teams understand AI-generated code changes before trusting them.
@@ -59,11 +59,12 @@ Build MergeLearn / MergeGate / Code Understanding Assistant: a local-first, Git-
 - Added bounded, redacted source snippets around first changed hunks.
 - Added severity sorting for risk hotspots and review paths.
 - Processed Opus/Kiro follow-up critique: snippets are now opt-in, branch snippets skipped, symlink snippet reads contained.
+- Tightened prod-code-without-test using existing nearby tests from `repoContext` and added docs-only negative eval.
 - Added a TypeScript API fixture example.
 
 ## Verification
 - `npm run check` passes.
-- `npm test` passes: 35 tests, including CLI output, MCP stdio contract, branch-diff MCP alias, renderer golden/truncation, opt-in bounded source snippets, snippet symlink containment, risk heuristics, severity sorting, package-manager-specific dependency hints, blast-radius hints, repo-context summaries, fixture evals, redaction matrix, repo allowlist, submodule pointer, binary/CRLF/detached HEAD, clean tree, no-HEAD, and robust untracked coverage.
+- `npm test` passes: 37 tests, including CLI output, MCP stdio contract, branch-diff MCP alias, renderer golden/truncation, opt-in bounded source snippets, snippet symlink containment, risk heuristics, severity sorting, docs-only low-noise eval, package-manager-specific dependency hints, blast-radius hints, repo-context summaries, fixture evals, redaction matrix, repo allowlist, submodule pointer, binary/CRLF/detached HEAD, clean tree, no-HEAD, and robust untracked coverage.
 - `npm run build` passes.
 - CLI smoke passes with `npm run --silent cli -- analyze --repo . --format json`.
 
@@ -80,8 +81,8 @@ Build MergeLearn / MergeGate / Code Understanding Assistant: a local-first, Git-
 - Whether to replace custom redaction with Secretlint in the next privacy slice.
 
 ## Next 5 concrete actions
-1. Tighten prod-code-without-test using existing nearby tests from `repoContext`.
-2. Add docs-only/LICENSE negative eval to guard against review noise.
-3. Cap/escape Markdown risk/blast/context sections.
-4. Clarify or collapse overlapping MCP tool semantics.
-5. Revisit Secretlint when Node target is raised to 22+.
+1. Cap/escape Markdown risk/blast/context sections.
+2. Clarify or collapse overlapping MCP tool semantics.
+3. Revisit Secretlint when Node target is raised to 22+.
+4. Add optional ref-aware branch-diff snippets if snippets remain useful.
+5. Add optional snippet size/section limits to CLI/MCP.

@@ -42,6 +42,7 @@ The repository has a tested TypeScript CLI/core/MCP slice. `collectChangeContext
 - Package-manager-specific dependency review hints added.
 - Bounded source snippets added with redaction before Markdown/JSON exposure.
 - Follow-up Opus/Kiro critique processed: snippets are opt-in and symlink-contained; branch-diff snippets are skipped until ref-aware extraction exists.
+- Prod-code-without-test now uses existing nearby tests from repo context; docs-only low-noise eval added.
 - Severity sorting added for risk hotspots and review path ordering.
 
 ## What to read first after reset
@@ -53,7 +54,7 @@ The repository has a tested TypeScript CLI/core/MCP slice. `collectChangeContext
 6. `long_running_agent_manual_mergelearn.md`
 
 ## Immediate next action
-Tighten prod-code-without-test using existing nearby tests from `repoContext`, then add a docs-only/LICENSE negative eval.
+Cap/escape Markdown risk/blast/context sections, then clarify overlapping MCP tool semantics.
 
 ## Human input needed
 None right now.
