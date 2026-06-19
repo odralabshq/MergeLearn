@@ -5,7 +5,7 @@ The repository has a tested TypeScript CLI/core/MCP slice. `collectChangeContext
 
 ## What works
 - `npm run check`
-- `npm test` currently passes 4 tests.
+- `npm test` currently passes 7 tests.
 - `npm run build`
 - `npm run --silent cli -- analyze --repo . --format json`
 - `node dist/cli.js analyze --repo . --format markdown`
@@ -17,6 +17,8 @@ The repository has a tested TypeScript CLI/core/MCP slice. `collectChangeContext
 - TypeScript API fixture example added under `fixtures/typescript-api/`.
 - MCP stdio server added at `src/mcp.ts`.
 - MCP smoke/contract test added at `tests/mcp/mcpServer.test.ts`.
+- Renderer golden test added at `tests/core/renderMarkdown.test.ts` with golden output in `tests/golden/change-packet.md`.
+- Clean working tree and no-HEAD diff collector tests added.
 
 ## What to read first after reset
 1. `docs/agent/AGENT_STATE.md`
@@ -27,7 +29,7 @@ The repository has a tested TypeScript CLI/core/MCP slice. `collectChangeContext
 6. `long_running_agent_manual_mergelearn.md`
 
 ## Immediate next action
-Add golden Markdown renderer tests and no-HEAD/empty-diff failure-mode tests, then dogfood the CLI on the MCP slice.
+Start first high-precision risk heuristic slice: prod-code-without-test, dependency/config, and deleted tests.
 
 ## Human input needed
 None right now.

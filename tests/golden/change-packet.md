@@ -1,0 +1,36 @@
+# Change Understanding Packet
+
+## 1. Executive summary
+Analyzed 2 changed file(s) with 7 addition(s) and 2 deletion(s).
+Mode: working-tree.
+This deterministic packet is grounded in Git diff metadata only; deeper semantic analysis is not enabled yet.
+
+## 2. What changed
+- package.json: modified, 3+/1-, json, dependency.
+- src/app.ts: modified, 4+/1-, typescript, source.
+
+## 3. Risk hotspots
+| Risk | Evidence | Why it matters | Suggested check |
+|---|---|---|---|
+| Medium | package.json (dependency) | dependency changes can affect install/runtime behavior | Inspect diff hunks and run targeted tests |
+
+## 4. Review path
+1. Inspect package.json because dependency changes can affect install/runtime behavior.
+2. Inspect src/app.ts because production code changed; verify behavior and tests.
+
+## 5. Learning self-check
+1. What behavior could change based on the non-test files in this diff?
+   Answer: Start from the files listed above; deterministic semantic inference is not implemented yet.
+2. Which changed file is most likely to affect configuration, dependencies, or runtime setup?
+   Answer: Check any file flagged as config or dependency in the table.
+3. What targeted test or manual check would increase confidence in this change?
+   Answer: Run tests nearest to the changed production files, plus install/build checks for dependency or config changes.
+
+## 6. What I am uncertain about
+- No AST, call graph, or runtime test result has been incorporated yet.
+- Risk levels are transparent heuristics, not a safety proof.
+
+## 7. Suggested next actions
+- Review the ordered files above.
+- Run targeted tests for changed production code.
+- Add missing tests when production code changed without nearby test changes.

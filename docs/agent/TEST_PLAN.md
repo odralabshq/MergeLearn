@@ -30,12 +30,15 @@
 - Branch diff with rename metadata.
 - Unsafe ref rejection.
 - Raw diff redaction for token-like values.
+- Clean working tree returns an empty context.
+- Repository without a HEAD commit still reports added files.
+- Golden Markdown renderer test with compactness/no-hallucinated-file assertions.
 
 ## Evaluation rubric
 A packet is useful when it is compact, grounded in file evidence, honest about uncertainty, and suggests a concrete review path.
 
 ## Known gaps
 - MCP stdio smoke test exists for `analyze_current_changes`.
-- Golden Markdown snapshot tests are not implemented yet.
-- Failure-mode cases still needed: no commits, detached HEAD, empty diff, binary files, CRLF, and submodules.
+- Golden Markdown renderer test exists; add more fixture-based semantic evals next.
+- Failure-mode cases still needed: detached HEAD, binary files, CRLF, and submodules.
 - Scored fixture eval rubric needs to be automated.

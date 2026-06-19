@@ -82,4 +82,27 @@ describe('collectChangeContext', () => {
       collectChangeContext({ repoPath: repo, baseRef: '--upload-pack=sh' }),
     ).rejects.toThrow(/Unsafe base ref/);
   });
+
+  it('returns an empty context for a clean working tree', async () => {
+    const repo = await createRepo();
+
+    const context = await collectChangeContext({ repoPath: repo });
+
+    expect(context.mode).toBe('working-tree');
+    expect(context.files).toEqual([]);
+    expect(context.totals).toEqual({ files: 0, additions: 0, deletions: 0 });
+  });
+
+  it('handles repositories without a HEAD commit', async () => {
+    const repo = await mkdtemp(path.join(os.tmpdir(), 'mergelearn-no-head-'));
+    await git(repo, ['init', '-b', 'main']);
+    await write(repo, 'README.md', '# No HEAD yet\n');
+
+    const context = await collectChangeContext({ repoPath: repo });
+
+    expect(context.files[0]?.path).toBe('README.md');
+    expect(context.files[0]?.status).toBe('added');
+    expect(context.totals.files).toBe(1);
+    expect(context.totals.additions).toBe(1);
+  });
 });

@@ -1,6 +1,6 @@
 # AGENT_STATE
 
-Updated: 2026-06-20T00:07:26+02:00
+Updated: 2026-06-20T00:10:34+02:00
 
 ## Current mission
 Build MergeLearn / MergeGate / Code Understanding Assistant: a local-first, Git-first, MCP-first tool that helps AI-heavy engineering teams understand AI-generated code changes before trusting them.
@@ -31,19 +31,21 @@ Build MergeLearn / MergeGate / Code Understanding Assistant: a local-first, Git-
 - Added temp-repo tests for working tree, branch rename, and unsafe ref rejection.
 - Implemented MCP stdio server with `analyze_current_changes` tool.
 - Added MCP stdio smoke test proving tool invocation returns structured `ChangeContext`.
+- Added golden Markdown renderer test with compactness/no-invented-file assertions.
+- Added clean working tree and no-HEAD repository tests.
 - Added a TypeScript API fixture example.
 
 ## Verification
 - `npm run check` passes.
-- `npm test` passes: 4 tests, including MCP stdio contract coverage.
+- `npm test` passes: 7 tests, including MCP stdio contract, renderer golden, clean tree, and no-HEAD coverage.
 - `npm run build` passes.
 - CLI smoke passes with `npm run --silent cli -- analyze --repo . --format json`.
 
 ## Known gaps
 - MCP protocol currently exposes only `analyze_current_changes`; branch-diff behavior is available through optional `baseRef` but not a separate named tool.
 - Risk heuristics are still shallow and high-precision only.
-- No golden Markdown snapshot tests yet.
-- No no-HEAD, binary, CRLF, empty diff, or detached HEAD tests yet.
+- Golden Markdown renderer test exists; more semantic/eval checks still needed.
+- No binary, CRLF, or detached HEAD tests yet.
 - `parse-git-diff` is now secondary for hunks, but still installed.
 
 ## Open design questions
@@ -52,8 +54,8 @@ Build MergeLearn / MergeGate / Code Understanding Assistant: a local-first, Git-
 - Whether to replace custom redaction with Secretlint in the next privacy slice.
 
 ## Next 5 concrete actions
-1. Add golden Markdown renderer test with length/no-hallucinated-file assertions.
-2. Add no-HEAD and empty-diff fixture tests.
-3. Dogfood the CLI on this repo after the MCP commit.
-4. Add explicit `analyze_branch_diff` MCP alias or document baseRef behavior.
-5. Start first high-precision risk heuristic slice: prod-code-without-test, dependency/config, deleted tests.
+1. Dogfood the CLI on this repo after the renderer/failure-mode commit.
+2. Add explicit `analyze_branch_diff` MCP alias or document baseRef behavior.
+3. Start first high-precision risk heuristic slice: prod-code-without-test, dependency/config, deleted tests.
+4. Add binary, CRLF, and detached HEAD tests.
+5. Define a scored fixture eval rubric.
