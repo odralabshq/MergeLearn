@@ -12,7 +12,7 @@ This deterministic packet is grounded in Git diff metadata only; deeper semantic
 ## 3. Risk hotspots
 | Risk | Evidence | Why it matters | Suggested check |
 |---|---|---|---|
-| Medium | package.json (dependency-change) | Dependency manifests can change install, build, or runtime behavior. | Run install/build checks and inspect lockfile intent. |
+| Medium | package.json (dependency-change) | Dependency manifests can change install, build, or runtime behavior. | Use npm context: inspect manifest and matching lockfile, then run npm install/build/tests. |
 | Medium | src/app.ts (prod-code-without-test) | Production code changed without a nearby changed test in this diff. | Run existing nearest tests or add focused coverage for the changed behavior. |
 
 ## 4. Blast-radius hints

@@ -1,6 +1,6 @@
 # AGENT_STATE
 
-Updated: 2026-06-20T01:25:33+02:00
+Updated: 2026-06-20T01:28:43+02:00
 
 ## Current mission
 Build MergeLearn / MergeGate / Code Understanding Assistant: a local-first, Git-first, MCP-first tool that helps AI-heavy engineering teams understand AI-generated code changes before trusting them.
@@ -55,11 +55,12 @@ Build MergeLearn / MergeGate / Code Understanding Assistant: a local-first, Git-
 - Extended dependency fixture eval to include package-lock changes.
 - Added repo-context summaries with nearby tests/sibling files for changed paths.
 - Added fixture/eval authoring documentation.
+- Added package-manager-specific dependency review hints.
 - Added a TypeScript API fixture example.
 
 ## Verification
 - `npm run check` passes.
-- `npm test` passes: 32 tests, including CLI output, MCP stdio contract, branch-diff MCP alias, renderer golden/truncation, risk heuristics, blast-radius hints, repo-context summaries, fixture evals, redaction matrix, repo allowlist, submodule pointer, binary/CRLF/detached HEAD, clean tree, no-HEAD, and robust untracked coverage.
+- `npm test` passes: 33 tests, including CLI output, MCP stdio contract, branch-diff MCP alias, renderer golden/truncation, risk heuristics, package-manager-specific dependency hints, blast-radius hints, repo-context summaries, fixture evals, redaction matrix, repo allowlist, submodule pointer, binary/CRLF/detached HEAD, clean tree, no-HEAD, and robust untracked coverage.
 - `npm run build` passes.
 - CLI smoke passes with `npm run --silent cli -- analyze --repo . --format json`.
 
@@ -78,6 +79,6 @@ Build MergeLearn / MergeGate / Code Understanding Assistant: a local-first, Git-
 ## Next 5 concrete actions
 1. Revisit whether to collapse overlapping MCP tools after more dogfood.
 2. Revisit Secretlint when Node target is raised to 22+.
-3. Add package-manager-specific dependency review hints.
-4. Add bounded source-snippet extraction for changed files with redaction.
-5. Add severity sorting for risk hotspots/review paths.
+3. Add bounded source-snippet extraction for changed files with redaction.
+4. Add severity sorting for risk hotspots/review paths.
+5. Ask Opus/Kiro for a follow-up critique after context/dependency slices.

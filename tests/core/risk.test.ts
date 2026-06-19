@@ -67,4 +67,18 @@ describe('analyzeRiskHotspots', () => {
     expect(lineRisks.map((risk) => risk.category)).toContain('large-diff');
     expect(fileRisks.map((risk) => risk.category)).toContain('large-diff');
   });
+
+  it('uses package-manager-specific dependency checks', () => {
+    const risks = analyzeRiskHotspots([
+      file('package-lock.json', { language: 'json', isDependency: true }),
+      file('pnpm-lock.yaml', { language: 'yaml', isDependency: true }),
+      file('go.mod', { language: 'unknown', isDependency: true }),
+    ]);
+
+    expect(risks.map((risk) => risk.suggestedCheck)).toEqual([
+      expect.stringContaining('npm'),
+      expect.stringContaining('pnpm'),
+      expect.stringContaining('go test'),
+    ]);
+  });
 });

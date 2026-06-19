@@ -37,7 +37,7 @@ describe('renderMarkdownPacket', () => {
           category: 'dependency-change',
           evidence: 'package.json',
           why: 'Dependency manifests can change install, build, or runtime behavior.',
-          suggestedCheck: 'Run install/build checks and inspect lockfile intent.',
+          suggestedCheck: 'Use npm context: inspect manifest and matching lockfile, then run npm install/build/tests.',
         },
         {
           level: 'medium',

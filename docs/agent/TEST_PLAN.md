@@ -29,7 +29,7 @@
 - Untracked file detection including path-substring collision case.
 - Branch diff with rename metadata.
 - Unsafe ref rejection.
-- Dependency/config/deleted-test/deleted-production/large-diff/prod-code-without-test risk signals.
+- Dependency/config/deleted-test/deleted-production/large-diff/prod-code-without-test risk signals, with package-manager-specific dependency review hints.
 - Import/reference blast-radius hints for changed modules with tracked callers.
 - Repo-context summaries for nearby tracked tests and sibling files.
 - Raw diff redaction for token-like values.

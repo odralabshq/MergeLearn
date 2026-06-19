@@ -28,6 +28,19 @@ function hasNearbyChangedTest(file: ChangedFile, files: ChangedFile[]): boolean 
   });
 }
 
+function dependencyReviewCheck(filePath: string): string {
+  const base = path.posix.basename(filePath).toLowerCase();
+  if (base === 'package-lock.json') return 'Use npm context: inspect package.json with package-lock.json, then run npm ci or npm install plus build/tests.';
+  if (base === 'package.json') return 'Use npm context: inspect manifest and matching lockfile, then run npm install/build/tests.';
+  if (base === 'pnpm-lock.yaml') return 'Use pnpm context: inspect package.json with pnpm-lock.yaml, then run pnpm install --frozen-lockfile and targeted tests.';
+  if (base === 'yarn.lock') return 'Use Yarn context: inspect package.json with yarn.lock, then run yarn install --immutable or equivalent and targeted tests.';
+  if (base === 'requirements.txt') return 'Use pip context: inspect requirements changes, recreate the environment, and run import/build tests.';
+  if (base === 'pyproject.toml' || base === 'poetry.lock') return 'Use Python project context: inspect pyproject/lock changes, refresh the environment, and run package tests.';
+  if (base === 'go.mod' || base === 'go.sum') return 'Use Go module context: run go mod tidy/download and go test ./... or targeted packages.';
+  if (base === 'cargo.toml' || base === 'cargo.lock') return 'Use Cargo context: run cargo update/check/test as appropriate and inspect lockfile intent.';
+  return 'Run install/build checks and inspect lockfile intent.';
+}
+
 function hotspot(input: RiskHotspot): RiskHotspot {
   return input;
 }
@@ -51,7 +64,7 @@ export function analyzeRiskHotspots(files: ChangedFile[]): RiskHotspot[] {
         category: 'dependency-change',
         evidence: file.path,
         why: 'Dependency manifests can change install, build, or runtime behavior.',
-        suggestedCheck: 'Run install/build checks and inspect lockfile intent.',
+        suggestedCheck: dependencyReviewCheck(file.path),
       }));
     }
     if (file.isConfig) {
