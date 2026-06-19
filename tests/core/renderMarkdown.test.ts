@@ -55,6 +55,13 @@ describe('renderMarkdownPacket', () => {
           suggestedCheck: 'Review callers for behavior assumptions and run targeted tests around the related paths.',
         },
       ],
+      repoContext: [
+        {
+          path: 'src/app.ts',
+          nearestTests: ['src/app.test.ts'],
+          siblingFiles: ['src/util.ts'],
+        },
+      ],
       totals: { files: 2, additions: 7, deletions: 2 },
     };
     const expected = await readFile(new URL('../golden/change-packet.md', import.meta.url), 'utf8');
@@ -73,6 +80,7 @@ describe('renderMarkdownPacket', () => {
       files,
       riskHotspots: [],
       blastRadiusHints: [],
+      repoContext: [],
       totals: { files: files.length, additions: 0, deletions: 0 },
     };
 

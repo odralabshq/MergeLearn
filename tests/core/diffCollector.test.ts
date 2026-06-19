@@ -64,6 +64,9 @@ describe('collectChangeContext', () => {
     expect(context.blastRadiusHints.some((hint) => {
       return hint.sourcePath === 'src/handler.ts' && hint.relatedPaths.includes('src/handler.test.ts');
     })).toBe(true);
+    expect(context.repoContext.some((summary) => {
+      return summary.path === 'src/handler.ts' && summary.nearestTests.includes('src/handler.test.ts');
+    })).toBe(true);
     expect(context.totals.files).toBe(3);
   });
 

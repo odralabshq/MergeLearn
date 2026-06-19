@@ -58,7 +58,7 @@ describe('fixture usefulness eval', () => {
       { name: 'expected config file', passed: paths.includes('.env.example') },
       { name: 'config risk detected', passed: riskCategories.includes('config-change') },
       { name: 'nearby auth test suppresses prod risk', passed: !context.riskHotspots.some((risk) => risk.evidence === 'src/auth.ts') },
-      { name: 'self-check present', passed: packet.includes('## 6. Learning self-check') },
+      { name: 'self-check present', passed: packet.includes('## 7. Learning self-check') },
       { name: 'compact and grounded', passed: packet.length < 4_000 && !packet.includes('src/missing.ts') },
     ];
     const passed = checks.filter((check) => check.passed).length;

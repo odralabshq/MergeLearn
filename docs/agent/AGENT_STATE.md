@@ -1,6 +1,6 @@
 # AGENT_STATE
 
-Updated: 2026-06-20T01:15:07+02:00
+Updated: 2026-06-20T01:23:29+02:00
 
 ## Current mission
 Build MergeLearn / MergeGate / Code Understanding Assistant: a local-first, Git-first, MCP-first tool that helps AI-heavy engineering teams understand AI-generated code changes before trusting them.
@@ -53,11 +53,12 @@ Build MergeLearn / MergeGate / Code Understanding Assistant: a local-first, Git-
 - Added MCP client setup documentation with allowed-roots guidance.
 - Documented Secretlint deferral decision because current local Node is v20 and Secretlint requires Node 22+.
 - Extended dependency fixture eval to include package-lock changes.
+- Added repo-context summaries with nearby tests/sibling files for changed paths.
 - Added a TypeScript API fixture example.
 
 ## Verification
 - `npm run check` passes.
-- `npm test` passes: 32 tests, including CLI output, MCP stdio contract, branch-diff MCP alias, renderer golden/truncation, risk heuristics, blast-radius hints, fixture evals, redaction matrix, repo allowlist, submodule pointer, binary/CRLF/detached HEAD, clean tree, no-HEAD, and robust untracked coverage.
+- `npm test` passes: 32 tests, including CLI output, MCP stdio contract, branch-diff MCP alias, renderer golden/truncation, risk heuristics, blast-radius hints, repo-context summaries, fixture evals, redaction matrix, repo allowlist, submodule pointer, binary/CRLF/detached HEAD, clean tree, no-HEAD, and robust untracked coverage.
 - `npm run build` passes.
 - CLI smoke passes with `npm run --silent cli -- analyze --repo . --format json`.
 
@@ -75,7 +76,7 @@ Build MergeLearn / MergeGate / Code Understanding Assistant: a local-first, Git-
 
 ## Next 5 concrete actions
 1. Revisit whether to collapse overlapping MCP tools after more dogfood.
-2. Add repo-context summarization for changed files.
-3. Add docs for fixture/eval authoring.
-4. Revisit Secretlint when Node target is raised to 22+.
-5. Add package-manager-specific dependency review hints.
+2. Add docs for fixture/eval authoring.
+3. Revisit Secretlint when Node target is raised to 22+.
+4. Add package-manager-specific dependency review hints.
+5. Add bounded source-snippet extraction for changed files with redaction.

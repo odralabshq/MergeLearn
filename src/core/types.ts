@@ -9,6 +9,7 @@ import type {
   diffModeSchema,
   fileStatusSchema,
   riskHotspotSchema,
+  repoContextSummarySchema,
 } from './schema.js';
 
 export type DiffMode = z.infer<typeof diffModeSchema>;
@@ -17,5 +18,6 @@ export type DiffHunk = z.infer<typeof diffHunkSchema>;
 export type ChangedFile = z.infer<typeof changedFileSchema>;
 export type RiskHotspot = z.infer<typeof riskHotspotSchema>;
 export type BlastRadiusHint = z.infer<typeof blastRadiusHintSchema>;
+export type RepoContextSummary = z.infer<typeof repoContextSummarySchema>;
 export type ChangeContext = z.infer<typeof changeContextSchema>;
 export type CollectChangeContextOptions = z.infer<typeof collectChangeContextOptionsSchema>;

@@ -61,7 +61,18 @@ export function renderMarkdownPacket(context: ChangeContext): string {
     }
   }
   lines.push('');
-  lines.push('## 5. Review path');
+  lines.push('## 5. Nearby repo context');
+  if (context.repoContext.length === 0) {
+    lines.push('- No nearby tracked files or tests found for changed files.');
+  } else {
+    for (const summary of context.repoContext.slice(0, 8)) {
+      const tests = summary.nearestTests.length ? ` tests: ${summary.nearestTests.join(', ')}` : '';
+      const siblings = summary.siblingFiles.length ? ` siblings: ${summary.siblingFiles.join(', ')}` : '';
+      lines.push(`- ${summary.path}.${tests}${siblings}`);
+    }
+  }
+  lines.push('');
+  lines.push('## 6. Review path');
   context.files.slice(0, 8).forEach((file, index) => {
     lines.push(`${index + 1}. Inspect ${file.path} because ${reviewReason(file)}.`);
   });
@@ -69,7 +80,7 @@ export function renderMarkdownPacket(context: ChangeContext): string {
     lines.push(`- ${context.files.length - 8} additional changed file(s) omitted from this compact review path; inspect the full changed-file list above.`);
   }
   lines.push('');
-  lines.push('## 6. Learning self-check');
+  lines.push('## 7. Learning self-check');
   lines.push('1. What behavior could change based on the non-test files in this diff?');
   lines.push('   Answer: Start from the files listed above; deterministic semantic inference is not implemented yet.');
   lines.push('2. Which changed file is most likely to affect configuration, dependencies, or runtime setup?');
@@ -77,11 +88,11 @@ export function renderMarkdownPacket(context: ChangeContext): string {
   lines.push('3. What targeted test or manual check would increase confidence in this change?');
   lines.push('   Answer: Run tests nearest to the changed production files, plus install/build checks for dependency or config changes.');
   lines.push('');
-  lines.push('## 7. What I am uncertain about');
+  lines.push('## 8. What I am uncertain about');
   lines.push('- No AST, call graph, or runtime test result has been incorporated yet.');
   lines.push('- Risk levels are transparent heuristics, not a safety proof.');
   lines.push('');
-  lines.push('## 8. Suggested next actions');
+  lines.push('## 9. Suggested next actions');
   lines.push('- Review the ordered files above.');
   lines.push('- Run targeted tests for changed production code.');
   lines.push('- Add missing tests when production code changed without nearby test changes.');

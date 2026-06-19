@@ -18,11 +18,14 @@ This deterministic packet is grounded in Git diff metadata only; deeper semantic
 ## 4. Blast-radius hints
 - src/app.ts may affect src/app.test.ts. Review callers for behavior assumptions and run targeted tests around the related paths.
 
-## 5. Review path
+## 5. Nearby repo context
+- src/app.ts. tests: src/app.test.ts siblings: src/util.ts
+
+## 6. Review path
 1. Inspect package.json because dependency changes can affect install/runtime behavior.
 2. Inspect src/app.ts because production code changed; verify behavior and tests.
 
-## 6. Learning self-check
+## 7. Learning self-check
 1. What behavior could change based on the non-test files in this diff?
    Answer: Start from the files listed above; deterministic semantic inference is not implemented yet.
 2. Which changed file is most likely to affect configuration, dependencies, or runtime setup?
@@ -30,11 +33,11 @@ This deterministic packet is grounded in Git diff metadata only; deeper semantic
 3. What targeted test or manual check would increase confidence in this change?
    Answer: Run tests nearest to the changed production files, plus install/build checks for dependency or config changes.
 
-## 7. What I am uncertain about
+## 8. What I am uncertain about
 - No AST, call graph, or runtime test result has been incorporated yet.
 - Risk levels are transparent heuristics, not a safety proof.
 
-## 8. Suggested next actions
+## 9. Suggested next actions
 - Review the ordered files above.
 - Run targeted tests for changed production code.
 - Add missing tests when production code changed without nearby test changes.

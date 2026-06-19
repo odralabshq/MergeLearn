@@ -16,6 +16,7 @@ import { hasHeadCommit, runGit } from './gitRunner.js';
 import { applyGitMetadata, combineGitMetadata, type GitFileMetadata } from './gitMetadata.js';
 import { validateGitRef } from './refs.js';
 import { redactSecrets } from './redact.js';
+import { summarizeRepoContext } from './repoContext.js';
 import { analyzeRiskHotspots } from './risk.js';
 import { validateRepoPath } from './repoPath.js';
 import { changeContextSchema } from './schema.js';
@@ -192,6 +193,7 @@ export async function collectChangeContext(options: CollectChangeContextOptions)
     const { rawDiff, metadata } = await branchDiff({ ...options, repoPath });
     const files = mergeMetadataOnlyFiles(applyGitMetadata(filesFromDiff(rawDiff), metadata), metadata);
     const blastRadiusHints = await analyzeBlastRadius(repoPath, files);
+    const repoContext = await summarizeRepoContext(repoPath, files);
     const context: ChangeContext = {
       repoPath: publicRepoPath,
       mode,
@@ -201,6 +203,7 @@ export async function collectChangeContext(options: CollectChangeContextOptions)
       files,
       riskHotspots: analyzeRiskHotspots(files),
       blastRadiusHints,
+      repoContext,
       totals: totals(files),
       rawDiff: options.includeRawDiff ? redactSecrets(rawDiff) : undefined,
     };
@@ -211,6 +214,7 @@ export async function collectChangeContext(options: CollectChangeContextOptions)
   const parsedFiles = applyGitMetadata(filesFromDiff(rawDiff), metadata);
   const files = await mergeStatusOnlyFiles(repoPath, mergeMetadataOnlyFiles(parsedFiles, metadata), statusEntries);
   const blastRadiusHints = await analyzeBlastRadius(repoPath, files);
+  const repoContext = await summarizeRepoContext(repoPath, files);
   const context: ChangeContext = {
     repoPath: publicRepoPath,
     mode,
@@ -218,6 +222,7 @@ export async function collectChangeContext(options: CollectChangeContextOptions)
     files,
     riskHotspots: analyzeRiskHotspots(files),
     blastRadiusHints,
+    repoContext,
     totals: totals(files),
     rawDiff: options.includeRawDiff ? redactSecrets(rawDiff) : undefined,
   };

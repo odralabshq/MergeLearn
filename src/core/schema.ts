@@ -57,6 +57,12 @@ export const blastRadiusHintSchema = z.object({
   suggestedCheck: z.string().min(1),
 });
 
+export const repoContextSummarySchema = z.object({
+  path: z.string().min(1),
+  nearestTests: z.array(z.string().min(1)),
+  siblingFiles: z.array(z.string().min(1)),
+});
+
 export const changeContextSchema = z.object({
   repoPath: z.string().min(1),
   mode: diffModeSchema,
@@ -66,6 +72,7 @@ export const changeContextSchema = z.object({
   files: z.array(changedFileSchema),
   riskHotspots: z.array(riskHotspotSchema),
   blastRadiusHints: z.array(blastRadiusHintSchema),
+  repoContext: z.array(repoContextSummarySchema),
   totals: z.object({
     files: z.number().int().nonnegative(),
     additions: z.number().int().nonnegative(),
