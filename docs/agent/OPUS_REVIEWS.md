@@ -157,7 +157,7 @@ Opus found the MVP slice direction sound but flagged five risks: substring-based
 - Added deleted-production-file and large-diff risk signals.
 
 ### Accepted but deferred
-- Consider minimizing absolute repoPath in structured output.
+- Consider minimizing absolute repoPath in structured output. (Implemented by returning basename-only `repoPath`; internal operations still use validated absolute path.)
 - Add submodule handling test/decision.
 
 ### Explicitly not changed now

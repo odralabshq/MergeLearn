@@ -48,6 +48,8 @@ describe('collectChangeContext', () => {
     const byPath = new Map(context.files.map((file) => [file.path, file]));
 
     expect(context.mode).toBe('working-tree');
+    expect(context.repoPath).toBe(path.basename(repo));
+    expect(path.isAbsolute(context.repoPath)).toBe(false);
     expect(byPath.get('src/handler.ts')?.status).toBe('modified');
     expect(byPath.get('src/handler.ts')?.language).toBe('typescript');
     expect(byPath.get('src/newUtil.ts')?.status).toBe('added');

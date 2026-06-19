@@ -1,5 +1,6 @@
 import { readFile } from 'node:fs/promises';
 import os from 'node:os';
+import path from 'node:path';
 
 import parseGitDiff, { type AnyFileChange, type AnyChunk } from 'parse-git-diff';
 
@@ -184,12 +185,13 @@ export async function collectChangeContext(options: CollectChangeContextOptions)
   const repoPath = topLevel.stdout.trim();
   const branch = await runGit(repoPath, ['branch', '--show-current']);
   const mode = options.baseRef ? 'branch-diff' : 'working-tree';
+  const publicRepoPath = path.basename(repoPath);
 
   if (mode === 'branch-diff') {
     const { rawDiff, metadata } = await branchDiff({ ...options, repoPath });
     const files = mergeMetadataOnlyFiles(applyGitMetadata(filesFromDiff(rawDiff), metadata), metadata);
     const context: ChangeContext = {
-      repoPath,
+      repoPath: publicRepoPath,
       mode,
       baseRef: options.baseRef,
       headRef: options.headRef ?? 'HEAD',
@@ -206,7 +208,7 @@ export async function collectChangeContext(options: CollectChangeContextOptions)
   const parsedFiles = applyGitMetadata(filesFromDiff(rawDiff), metadata);
   const files = await mergeStatusOnlyFiles(repoPath, mergeMetadataOnlyFiles(parsedFiles, metadata), statusEntries);
   const context: ChangeContext = {
-    repoPath,
+    repoPath: publicRepoPath,
     mode,
     currentBranch: branch.stdout.trim() || undefined,
     files,

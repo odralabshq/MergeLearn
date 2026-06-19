@@ -29,6 +29,7 @@ The repository has a tested TypeScript CLI/core/MCP slice. `collectChangeContext
 - Fixture eval now reports total/passed/score/failed fields.
 - Deleted-production-file and large-diff risk signals added.
 - Submodule pointer-change coverage added; recursive submodule internals are intentionally out of MVP scope for now.
+- Structured `repoPath` now exposes only the repo basename.
 
 ## What to read first after reset
 1. `docs/agent/AGENT_STATE.md`
@@ -39,7 +40,7 @@ The repository has a tested TypeScript CLI/core/MCP slice. `collectChangeContext
 6. `long_running_agent_manual_mergelearn.md`
 
 ## Immediate next action
-Consider minimizing absolute repoPath in structured output, then add more fixture evals for deleted-test/dependency scenarios.
+Add more fixture evals for deleted-test/dependency scenarios, then add import/reference blast-radius hints.
 
 ## Human input needed
 None right now.

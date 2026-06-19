@@ -1,6 +1,6 @@
 # AGENT_STATE
 
-Updated: 2026-06-20T00:50:12+02:00
+Updated: 2026-06-20T00:53:31+02:00
 
 ## Current mission
 Build MergeLearn / MergeGate / Code Understanding Assistant: a local-first, Git-first, MCP-first tool that helps AI-heavy engineering teams understand AI-generated code changes before trusting them.
@@ -45,6 +45,7 @@ Build MergeLearn / MergeGate / Code Understanding Assistant: a local-first, Git-
 - Converted fixture usefulness eval into an explicit report with total/passed/score/failed fields.
 - Added deleted-production-file and large-diff risk signals.
 - Added submodule pointer-change coverage and documented the MVP decision not to expand submodule internals.
+- Minimized structured `repoPath` exposure to repository basename only.
 - Added a TypeScript API fixture example.
 
 ## Verification
@@ -66,8 +67,8 @@ Build MergeLearn / MergeGate / Code Understanding Assistant: a local-first, Git-
 - Whether to replace custom redaction with Secretlint in the next privacy slice.
 
 ## Next 5 concrete actions
-1. Consider minimizing absolute repoPath in structured output.
-2. Add more fixture evals for deleted-test and dependency scenarios.
-3. Add import/reference blast-radius hints.
-4. Consider Secretlint integration if custom best-effort redaction remains insufficient.
-5. Add report output path support (`--output`) and ignore default output artifact.
+1. Add more fixture evals for deleted-test and dependency scenarios.
+2. Add import/reference blast-radius hints.
+3. Consider Secretlint integration if custom best-effort redaction remains insufficient.
+4. Add report output path support (`--output`) and ignore default output artifact.
+5. Revisit whether to collapse overlapping MCP tools after more dogfood.
