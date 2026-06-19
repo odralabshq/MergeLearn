@@ -35,6 +35,7 @@ The repository has a tested TypeScript CLI/core/MCP slice. `collectChangeContext
 - CLI `--output` support added; `mergelearn-output.md` is gitignored.
 - Compact review path now notes +N omitted files when more than eight files changed.
 - MCP setup documentation added at `docs/MCP_SETUP.md`.
+- Secretlint integration decision documented: defer until Node target is 22+ or optional external scanner is needed.
 
 ## What to read first after reset
 1. `docs/agent/AGENT_STATE.md`
@@ -45,7 +46,7 @@ The repository has a tested TypeScript CLI/core/MCP slice. `collectChangeContext
 6. `long_running_agent_manual_mergelearn.md`
 
 ## Immediate next action
-Consider Secretlint integration, or add package-lock/dependency fixture eval coverage if staying dependency-light.
+Add package-lock/dependency fixture eval coverage, then add repo-context summarization for changed files.
 
 ## Human input needed
 None right now.

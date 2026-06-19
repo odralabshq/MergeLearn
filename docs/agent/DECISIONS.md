@@ -86,3 +86,21 @@ Why chosen: The security boundary is cheap to enforce before MCP exists and expe
 Risks: The initial ref allowlist may reject some valid but unusual Git ref names.
 
 Reversal conditions: Expand the allowlist only with tests for the specific safe ref shape needed.
+
+## ADR-0006: Defer Secretlint runtime integration until Node target is raised
+Date: 2026-06-20
+
+Decision: Keep the current best-effort in-process redaction for the MVP and defer direct Secretlint integration.
+
+Context: Secretlint and its recommended preset are MIT-licensed and strong candidates for a future privacy/security layer. Current Secretlint installation guidance requires Node.js 22+, while this repository is currently running under Node v20.20.0. Pulling it into the hot path now would either break the current environment or force a runtime upgrade before the core product loop needs it.
+
+Alternatives considered:
+- Add `secretlint` and `@secretlint/secretlint-rule-preset-recommend` as dev/runtime dependencies now.
+- Shell out to Docker or a downloaded Secretlint binary.
+- Keep custom regex redaction forever.
+
+Why chosen: The current redaction matrix covers common token classes and is tested locally. Secretlint should be added deliberately when the Node target is updated or when LLM prompt construction starts sending larger text contexts.
+
+Risks: Custom regex redaction remains incomplete and must be described as best-effort, not a guarantee.
+
+Reversal conditions: Integrate Secretlint once the project targets Node 22+, or add it as an optional external scanner if stronger redaction is needed before then.
