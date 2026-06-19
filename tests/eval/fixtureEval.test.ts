@@ -90,14 +90,17 @@ describe('fixture usefulness eval', () => {
   it('scores dependency scenario for install/runtime review signal', async () => {
     const repo = await createEmptyRepo('mergelearn-eval-dependency-');
     await write(repo, 'package.json', '{"dependencies":{"left-pad":"1.3.0"}}\n');
+    await write(repo, 'package-lock.json', '{"lockfileVersion":3,"packages":{"":{"dependencies":{"left-pad":"1.3.0"}}}}\n');
     await commitAll(repo, 'initial');
     await write(repo, 'package.json', '{"dependencies":{"left-pad":"1.3.0","tiny-glob":"0.2.9"}}\n');
+    await write(repo, 'package-lock.json', '{"lockfileVersion":3,"packages":{"":{"dependencies":{"left-pad":"1.3.0","tiny-glob":"0.2.9"}}}}\n');
 
     const context = await collectChangeContext({ repoPath: repo });
     const packet = renderMarkdownPacket(context);
-    const risk = context.riskHotspots.find((item) => item.category === 'dependency-change');
+    const dependencyRisks = context.riskHotspots.filter((item) => item.category === 'dependency-change');
+    const evidence = dependencyRisks.map((risk) => risk.evidence).sort();
 
-    expect({ detected: Boolean(risk), evidence: risk?.evidence, packetMentions: packet.includes('dependency-change') })
-      .toEqual({ detected: true, evidence: 'package.json', packetMentions: true });
+    expect({ evidence, packetMentions: packet.includes('dependency-change') })
+      .toEqual({ evidence: ['package-lock.json', 'package.json'], packetMentions: true });
   });
 });

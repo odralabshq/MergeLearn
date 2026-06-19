@@ -42,7 +42,7 @@
 - CLI output-file behavior via `--output`.
 
 ## Evaluation rubric
-A packet is useful when it is compact, grounded in file evidence, honest about uncertainty, and suggests a concrete review path. The first automated rubric reports total, passed, score, and failed checks for the TypeScript API fixture: expected changed files, config risk detection, no false prod-code risk when a nearby test changes, self-check presence, compactness, and no invented file names. Additional fixture evals cover deleted-test and dependency-change packets.
+A packet is useful when it is compact, grounded in file evidence, honest about uncertainty, and suggests a concrete review path. The first automated rubric reports total, passed, score, and failed checks for the TypeScript API fixture: expected changed files, config risk detection, no false prod-code risk when a nearby test changes, self-check presence, compactness, and no invented file names. Additional fixture evals cover deleted-test and dependency-change packets, including package-lock evidence.
 
 ## Known gaps
 - MCP stdio smoke tests exist for `analyze_current_changes` and `analyze_branch_diff`.
