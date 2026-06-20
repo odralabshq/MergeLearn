@@ -7,6 +7,8 @@ The repository has a tested TypeScript CLI/core/MCP slice. `collectChangeContext
 - `npm run check`
 - `npm test` currently passes 42 tests.
 - `npm run build`
+- `npm run smoke:bin`
+- `npm pack --dry-run`
 - `npm run --silent cli -- analyze --repo . --format json`
 - `node dist/cli.js analyze --repo . --format markdown`
 
@@ -49,6 +51,7 @@ The repository has a tested TypeScript CLI/core/MCP slice. `collectChangeContext
 - Larger-diff packet eval added to guard compactness and omission notices.
 - Snippet count/line limits added to core, CLI, and MCP.
 - Opt-in branch-diff snippets now read bounded redacted snippets from `headRef`/`HEAD`.
+- CLI usage docs, npm-link guidance, package exports/engine metadata, and `smoke:bin` were added.
 - Severity sorting added for risk hotspots and review path ordering.
 
 ## What to read first after reset
@@ -60,7 +63,7 @@ The repository has a tested TypeScript CLI/core/MCP slice. `collectChangeContext
 6. `long_running_agent_manual_mergelearn.md`
 
 ## Immediate next action
-Add packaged CLI smoke docs for npm-link/bin usage, then package metadata polish for first local install.
+Revisit Secretlint when Node target is raised to 22+, or add confidence/precision labels to more heuristic sections.
 
 ## Human input needed
 None right now.

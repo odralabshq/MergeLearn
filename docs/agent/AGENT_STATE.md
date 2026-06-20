@@ -1,6 +1,6 @@
 # AGENT_STATE
 
-Updated: 2026-06-20T02:32:54+02:00
+Updated: 2026-06-20T02:36:58+02:00
 
 ## Current mission
 Build MergeLearn / MergeGate / Code Understanding Assistant: a local-first, Git-first, MCP-first tool that helps AI-heavy engineering teams understand AI-generated code changes before trusting them.
@@ -66,12 +66,15 @@ Build MergeLearn / MergeGate / Code Understanding Assistant: a local-first, Git-
 - Added larger-diff packet eval for compactness/omission notices.
 - Added optional snippet count/line limits to core, CLI, and MCP.
 - Added opt-in ref-aware branch-diff snippets from `headRef`/`HEAD`.
+- Added CLI install/link usage docs and package metadata/smoke script.
 - Added a TypeScript API fixture example.
 
 ## Verification
 - `npm run check` passes.
 - `npm test` passes: 42 tests, including CLI output/snippet limits, MCP stdio contract, branch-diff MCP alias, renderer golden/truncation/capping/escaping, larger-diff compactness eval, opt-in bounded source snippets, snippet symlink containment, risk heuristics, severity sorting, docs-only low-noise eval, package-manager-specific dependency hints, low-confidence blast-radius hints, repo-context summaries, fixture evals, redaction matrix, repo allowlist, submodule pointer, binary/CRLF/detached HEAD, clean tree, no-HEAD, and robust untracked coverage.
 - `npm run build` passes.
+- `npm run smoke:bin` passes.
+- `npm pack --dry-run` passes with dist plus public docs only.
 - CLI smoke passes with `npm run --silent cli -- analyze --repo . --format json`.
 
 ## Known gaps
@@ -89,5 +92,5 @@ Build MergeLearn / MergeGate / Code Understanding Assistant: a local-first, Git-
 1. Revisit Secretlint when Node target is raised to 22+.
 2. Add confidence/precision labels to more heuristic sections if needed.
 3. Prepare another checkpoint review once next feature slice lands.
-4. Add packaged CLI smoke docs for npm-link/bin usage.
-5. Add package metadata polish for first local install.
+4. Add package metadata polish for first local install.
+5. Add a release checklist once npm publish is in scope.

@@ -3,16 +3,27 @@
   "version": "0.1.0",
   "description": "Local Git/MCP assistant for understanding AI-assisted code changes.",
   "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "exports": {
+    ".": "./dist/index.js"
+  },
   "bin": {
     "mergelearn": "./dist/cli.js",
     "mergelearn-mcp": "./dist/mcp.js"
   },
   "files": [
-    "dist"
+    "dist",
+    "docs/CLI_USAGE.md",
+    "docs/EVAL_AUTHORING.md",
+    "docs/MCP_SETUP.md",
+    "README.md"
   ],
   "scripts": {
     "build": "tsc -p tsconfig.json",
     "check": "tsc -p tsconfig.json --noEmit",
+    "smoke:bin": "npm run build && node dist/cli.js analyze --repo . --format json > /tmp/mergelearn-smoke.json",
     "test": "vitest run",
     "test:watch": "vitest",
     "cli": "tsx src/cli.ts",
