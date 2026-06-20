@@ -55,6 +55,7 @@ The repository has a tested TypeScript CLI/core/MCP slice. `collectChangeContext
 - Structured risk hotspots and Markdown risk rows now include confidence labels.
 - Private dogfood release checklist added at `docs/RELEASE_CHECKLIST.md`.
 - Packaging checkpoint Opus/Kiro review processed; hunk-context leak closed; security/default/error-path tests added; MCP root warning added.
+- `smoke:bin` now exercises CLI JSON, Markdown snippets, branch diff, and MCP tool listing.
 - Severity sorting added for risk hotspots and review path ordering.
 
 ## What to read first after reset
@@ -66,7 +67,7 @@ The repository has a tested TypeScript CLI/core/MCP slice. `collectChangeContext
 6. `long_running_agent_manual_mergelearn.md`
 
 ## Immediate next action
-Add thicker MCP handshake smoke to `smoke:bin`, then centralize package version usage across CLI/MCP/package metadata.
+Centralize package version usage across CLI/MCP/package metadata, then add blast-radius search cost cap and tracked-only documentation.
 
 ## Human input needed
 None right now.

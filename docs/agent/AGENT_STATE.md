@@ -1,6 +1,6 @@
 # AGENT_STATE
 
-Updated: 2026-06-20T02:58:05+02:00
+Updated: 2026-06-20T03:01:58+02:00
 
 ## Current mission
 Build MergeLearn / MergeGate / Code Understanding Assistant: a local-first, Git-first, MCP-first tool that helps AI-heavy engineering teams understand AI-generated code changes before trusting them.
@@ -70,6 +70,7 @@ Build MergeLearn / MergeGate / Code Understanding Assistant: a local-first, Git-
 - Added confidence labels to structured risk hotspots and Markdown risk rows.
 - Added private dogfood release checklist.
 - Processed Opus/Kiro packaging checkpoint review and fixed must-fix privacy/security issues.
+- Thickened `smoke:bin` to exercise CLI JSON, Markdown snippets, branch diff, and MCP tool listing.
 - Added a TypeScript API fixture example.
 
 ## Verification
@@ -92,8 +93,8 @@ Build MergeLearn / MergeGate / Code Understanding Assistant: a local-first, Git-
 - Whether source snippets stay useful enough to justify ref-aware branch-diff extraction.
 
 ## Next 5 concrete actions
-1. Add thicker MCP handshake smoke to `smoke:bin`.
-2. Centralize package version usage across CLI/MCP/package metadata.
-3. Add blast-radius search cost cap and document tracked-only limitations in packet.
-4. Revisit Secretlint when Node target is raised to 22+.
-5. Prepare another checkpoint review once next feature slice lands.
+1. Centralize package version usage across CLI/MCP/package metadata.
+2. Add blast-radius search cost cap and document tracked-only limitations in packet.
+3. Revisit Secretlint when Node target is raised to 22+.
+4. Prepare another checkpoint review once next feature slice lands.
+5. Add release checklist automation if npm publish becomes in scope.
