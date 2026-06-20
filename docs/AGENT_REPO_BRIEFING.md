@@ -376,10 +376,11 @@ Start here when resuming work:
 6. `docs/agent/DECISIONS.md`: ADR-style product and technical decisions.
 7. `docs/agent/TEST_PLAN.md`: testing plan and coverage areas.
 8. `docs/agent/OPUS_REVIEWS.md`: external reviewer findings and dispositions.
-9. `docs/MCP_SETUP.md`: MCP client setup details.
-10. `docs/CLI_USAGE.md`: CLI install/link usage.
-11. `docs/RELEASE_CHECKLIST.md`: private dogfood release checklist.
-12. `docs/EVAL_AUTHORING.md`: fixture/eval authoring instructions.
+9. `docs/agent/DESIGN_REVIEW_EDUCATION.md`: review of the education/revision core with the planned structured `selfCheck` refactor, repo tips, and puzzle features.
+10. `docs/MCP_SETUP.md`: MCP client setup details.
+11. `docs/CLI_USAGE.md`: CLI install/link usage.
+12. `docs/RELEASE_CHECKLIST.md`: private dogfood release checklist.
+13. `docs/EVAL_AUTHORING.md`: fixture/eval authoring instructions.
 
 The `docs/agent/opus_reviews_*.log` files are raw Opus/Kiro review logs.
 They are useful for understanding why specific privacy/security changes were

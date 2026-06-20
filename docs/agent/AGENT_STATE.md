@@ -1,6 +1,6 @@
 # AGENT_STATE
 
-Updated: 2026-06-20T23:39:04+02:00
+Updated: 2026-06-21T00:10:40+02:00
 
 ## Current mission
 Build MergeLearn / MergeGate / Code Understanding Assistant: a local-first, Git-first, MCP-first tool that helps AI-heavy engineering teams understand AI-generated code changes before trusting them.
@@ -76,6 +76,7 @@ Build MergeLearn / MergeGate / Code Understanding Assistant: a local-first, Git-
 - Added README setup instructions for CLI, MCP server use, and advisory CI/GitHub Actions.
 - Added MergeLearn to Hermes MCP config and verified it on `/home/adam/startup/hermes-app`.
 - Added standalone repo/product briefing at `docs/AGENT_REPO_BRIEFING.md` for future agents.
+- Added education-core design review at `docs/agent/DESIGN_REVIEW_EDUCATION.md` (static self-check gap, structured `selfCheck` refactor, repo tips, fill-in-the-blank puzzles, MCP quiz angle).
 - Added a TypeScript API fixture example.
 
 ## Verification
@@ -95,12 +96,13 @@ Build MergeLearn / MergeGate / Code Understanding Assistant: a local-first, Git-
 - `parse-git-diff` is now secondary for hunks, but still installed.
 
 ## Open design questions
+- Education/revision core is currently static (hardcoded self-check in `renderMarkdown.ts`); see `docs/agent/DESIGN_REVIEW_EDUCATION.md` for the proposed structured `selfCheck` refactor, repo tips, and fill-in-the-blank puzzles.
 - Whether to replace custom redaction with Secretlint after raising Node target to 22+.
 - Whether source snippets stay useful enough to justify ref-aware branch-diff extraction.
 
 ## Next 5 concrete actions
-1. Revisit Secretlint when Node target is raised to 22+.
-2. Prepare another checkpoint review once next feature slice lands.
-3. Add release checklist automation if npm publish becomes in scope.
+1. Promote `selfCheck` to a structured `ChangeContext` field and generate it from the diff (see `docs/agent/DESIGN_REVIEW_EDUCATION.md` section 2); this closes the static-education honesty gap.
+2. Add evidence-backed repo tips as a default-safe packet section.
+3. Add diff-grounded cloze/MCQ puzzles behind the snippet opt-in gate, redaction-safe.
 4. Add broader real-repo dogfood fixtures before public release.
-5. Consider posting CI packets as PR comments after artifact-only dogfood is stable.
+5. Revisit Secretlint when Node target is raised to 22+.
