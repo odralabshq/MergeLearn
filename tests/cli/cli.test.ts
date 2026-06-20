@@ -62,9 +62,11 @@ describe('mergelearn CLI', () => {
       ],
       { cwd: process.cwd(), encoding: 'utf8' },
     );
-    const context = JSON.parse(stdout) as { sourceSnippets: Array<{ content: string }> };
+    const context = JSON.parse(stdout) as { sourceSnippets: Array<{ content: string }>; selfCheck: Array<{ prompt: string }>; repoTips: unknown[] };
 
     expect(context.sourceSnippets).toHaveLength(1);
     expect(context.sourceSnippets[0]?.content.split('\n').length).toBeLessThanOrEqual(2);
+    expect(context.selfCheck.some((question) => question.prompt.includes('____'))).toBe(true);
+    expect(Array.isArray(context.repoTips)).toBe(true);
   });
 });

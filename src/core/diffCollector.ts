@@ -16,8 +16,10 @@ import { hasHeadCommit, runGit } from './gitRunner.js';
 import { applyGitMetadata, combineGitMetadata, type GitFileMetadata } from './gitMetadata.js';
 import { validateGitRef } from './refs.js';
 import { redactSecrets } from './redact.js';
+import { generateRepoTips } from './repoTips.js';
 import { summarizeRepoContext } from './repoContext.js';
 import { analyzeRiskHotspots } from './risk.js';
+import { generateSelfCheck } from './selfCheck.js';
 import { extractSourceSnippets, extractSourceSnippetsFromGit } from './snippets.js';
 import { validateRepoPath } from './repoPath.js';
 import { changeContextSchema } from './schema.js';
@@ -181,6 +183,36 @@ function totals(files: ChangedFile[]): ChangeContext['totals'] {
   };
 }
 
+type FinalizeContextInput = Omit<ChangeContext, 'riskHotspots' | 'selfCheck' | 'repoTips' | 'totals'> & {
+  rawDiffSource?: string;
+  includeRawDiff?: boolean;
+};
+
+function finalizeContext(input: FinalizeContextInput): ChangeContext {
+  const riskHotspots = analyzeRiskHotspots(input.files, input.repoContext);
+  const repoTips = generateRepoTips({
+    files: input.files,
+    blastRadiusHints: input.blastRadiusHints,
+    repoContext: input.repoContext,
+  });
+  const selfCheck = generateSelfCheck({
+    files: input.files,
+    riskHotspots,
+    blastRadiusHints: input.blastRadiusHints,
+    repoContext: input.repoContext,
+    sourceSnippets: input.sourceSnippets,
+    repoTips,
+  });
+  return changeContextSchema.parse({
+    ...input,
+    riskHotspots,
+    repoTips,
+    selfCheck,
+    totals: totals(input.files),
+    rawDiff: input.includeRawDiff && input.rawDiffSource ? redactSecrets(input.rawDiffSource) : undefined,
+  });
+}
+
 export async function collectChangeContext(options: CollectChangeContextOptions): Promise<ChangeContext> {
   const requestedRepoPath = await validateRepoPath(options.repoPath);
   const topLevel = await runGit(requestedRepoPath, ['rev-parse', '--show-toplevel']);
@@ -198,21 +230,19 @@ export async function collectChangeContext(options: CollectChangeContextOptions)
       maxSnippets: options.maxSnippets,
       maxSnippetLines: options.maxSnippetLines,
     }) : [];
-    const context: ChangeContext = {
+    return finalizeContext({
       repoPath: publicRepoPath,
       mode,
       baseRef: options.baseRef,
       headRef: options.headRef ?? 'HEAD',
       currentBranch: branch.stdout.trim() || undefined,
       files,
-      riskHotspots: analyzeRiskHotspots(files, repoContext),
       blastRadiusHints,
       repoContext,
       sourceSnippets,
-      totals: totals(files),
-      rawDiff: options.includeRawDiff ? redactSecrets(rawDiff) : undefined,
-    };
-    return changeContextSchema.parse(context);
+      rawDiffSource: rawDiff,
+      includeRawDiff: options.includeRawDiff,
+    });
   }
 
   const { rawDiff, statusEntries, metadata } = await workingTreeDiff(repoPath);
@@ -224,17 +254,15 @@ export async function collectChangeContext(options: CollectChangeContextOptions)
     maxSnippets: options.maxSnippets,
     maxSnippetLines: options.maxSnippetLines,
   }) : [];
-  const context: ChangeContext = {
+  return finalizeContext({
     repoPath: publicRepoPath,
     mode,
     currentBranch: branch.stdout.trim() || undefined,
     files,
-    riskHotspots: analyzeRiskHotspots(files, repoContext),
     blastRadiusHints,
     repoContext,
     sourceSnippets,
-    totals: totals(files),
-    rawDiff: options.includeRawDiff ? redactSecrets(rawDiff) : undefined,
-  };
-  return changeContextSchema.parse(context);
+    rawDiffSource: rawDiff,
+    includeRawDiff: options.includeRawDiff,
+  });
 }

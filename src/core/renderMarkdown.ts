@@ -45,7 +45,14 @@ function fileReviewRank(file: ChangedFile, context: ChangeContext): number {
   return 4;
 }
 
+function evidenceLabel(value: { path?: string; label?: string; startLine?: number; endLine?: number }): string {
+  const lineRange = value.startLine ? `:${value.startLine}${value.endLine && value.endLine !== value.startLine ? `-${value.endLine}` : ''}` : '';
+  return [value.path ? `${value.path}${lineRange}` : undefined, value.label].filter(Boolean).join(' — ');
+}
+
 export function renderMarkdownPacket(context: ChangeContext): string {
+  const selfCheck = context.selfCheck ?? [];
+  const repoTips = context.repoTips ?? [];
   const lines: string[] = [];
   lines.push('# Change Understanding Packet');
   lines.push('');
@@ -62,12 +69,20 @@ export function renderMarkdownPacket(context: ChangeContext): string {
   if (context.sourceSnippets.length > 0) {
     lines.push('');
     lines.push('Bounded changed snippets:');
-    for (const snippet of context.sourceSnippets.slice(0, 5)) {
-      const fence = fenceFor(snippet.content);
-      lines.push(`- ${snippet.path}:${snippet.startLine}-${snippet.endLine} (${snippet.reason})`);
-      lines.push(fence);
-      lines.push(snippet.content);
-      lines.push(fence);
+    const hasSnippetSelfCheck = selfCheck.some((question) => question.privacy.requiresSnippetsOptIn);
+    if (hasSnippetSelfCheck) {
+      lines.push('- Snippet bodies are hidden in this Markdown packet because source-derived self-check questions use them; inspect the source or JSON after attempting the questions.');
+      for (const snippet of context.sourceSnippets.slice(0, 5)) {
+        lines.push(`- ${snippet.path}:${snippet.startLine}-${snippet.endLine} (${snippet.reason})`);
+      }
+    } else {
+      for (const snippet of context.sourceSnippets.slice(0, 5)) {
+        const fence = fenceFor(snippet.content);
+        lines.push(`- ${snippet.path}:${snippet.startLine}-${snippet.endLine} (${snippet.reason})`);
+        lines.push(fence);
+        lines.push(snippet.content);
+        lines.push(fence);
+      }
     }
     if (context.sourceSnippets.length > 5) {
       lines.push(`- ${context.sourceSnippets.length - 5} additional snippet(s) omitted.`);
@@ -127,19 +142,47 @@ export function renderMarkdownPacket(context: ChangeContext): string {
     lines.push(`- ${context.files.length - 8} additional changed file(s) omitted from this compact review path; inspect the full changed-file list above.`);
   }
   lines.push('');
-  lines.push('## 7. Learning self-check');
-  lines.push('1. What behavior could change based on the non-test files in this diff?');
-  lines.push('   Answer: Start from the files listed above; deterministic semantic inference is not implemented yet.');
-  lines.push('2. Which changed file is most likely to affect configuration, dependencies, or runtime setup?');
-  lines.push('   Answer: Check any file flagged as config or dependency in the table.');
-  lines.push('3. What targeted test or manual check would increase confidence in this change?');
-  lines.push('   Answer: Run tests nearest to the changed production files, plus install/build checks for dependency or config changes.');
+  lines.push('## 7. Repo tips');
+  if (repoTips.length === 0) {
+    lines.push('- No evidence-backed repo tips generated for this change.');
+  } else {
+    for (const tip of repoTips.slice(0, 6)) {
+      lines.push(`- ${tip.message} Evidence: ${evidenceLabel(tip.evidence)}.`);
+    }
+    if (repoTips.length > 6) {
+      lines.push(`- ${repoTips.length - 6} additional repo tip(s) omitted.`);
+    }
+  }
   lines.push('');
-  lines.push('## 8. What I am uncertain about');
+  lines.push('## 8. Learning self-check');
+  if (selfCheck.length === 0) {
+    lines.push('- No structured self-check questions generated for this change.');
+  } else {
+    for (const [index, question] of selfCheck.slice(0, 7).entries()) {
+      lines.push(`${index + 1}. [${question.difficulty}] ${question.prompt}`);
+      if (question.choices?.length) {
+        lines.push(`   Choices: ${question.choices.join(' | ')}`);
+      }
+      lines.push(`   Evidence: ${question.evidence.map(evidenceLabel).join('; ')}.`);
+    }
+  }
+  lines.push('');
+  lines.push('## 9. Self-check answer key');
+  if (selfCheck.length === 0) {
+    lines.push('- No answers generated.');
+  } else {
+    for (const [index, question] of selfCheck.slice(0, 7).entries()) {
+      const acceptable = question.answer.acceptable.length ? ` Also acceptable: ${question.answer.acceptable.join(', ')}.` : '';
+      lines.push(`${index + 1}. ${question.answer.value}.${acceptable}`);
+    }
+  }
+  lines.push('');
+  lines.push('## 10. What I am uncertain about');
   lines.push('- No AST, call graph, or runtime test result has been incorporated yet.');
   lines.push('- Risk levels are transparent heuristics, not a safety proof.');
   lines.push('');
-  lines.push('## 9. Suggested next actions');
+  lines.push('## 11. Suggested next actions');
+  lines.push('- Try the self-check questions before reading the answer key.');
   lines.push('- Review the ordered files above.');
   lines.push('- Run targeted tests for changed production code.');
   lines.push('- Add missing tests when production code changed without nearby test changes.');

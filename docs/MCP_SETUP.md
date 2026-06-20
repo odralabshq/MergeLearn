@@ -16,9 +16,9 @@ npm run build
 
 Both tools return:
 - human-readable Markdown in `content` by default,
-- structured `ChangeContext` in `structuredContent`,
+- structured `ChangeContext` in `structuredContent`, including `repoTips` and `selfCheck`,
 - basename-only `repoPath` to avoid exposing absolute filesystem layout,
-- No raw diff or source snippets unless explicitly requested. Raw diff and snippets are best-effort redacted.
+- no raw diff or source snippets unless explicitly requested. Raw diff and snippets are best-effort redacted.
 
 ## Example stdio config
 
@@ -87,3 +87,16 @@ Branch diff:
   "maxSnippetLines": 10
 }
 ```
+
+## Structured self-check usage
+
+MCP clients should treat `selfCheck` as interactive learning data:
+
+1. Show a question prompt and evidence first.
+2. Ask the human to answer before revealing `answer.value`.
+3. Use `answer.acceptable`, `grading.mode`, and `evidence` for deterministic checking.
+4. Reveal answers only after the attempt.
+
+Default self-check questions are source-minimizing. Snippet-derived cloze/MCQ
+questions appear only when `includeSnippets` is true, and carry
+`privacy.requiresSnippetsOptIn: true`.

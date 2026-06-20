@@ -89,7 +89,7 @@ describe('mergelearn MCP server', () => {
       name: 'analyze_current_changes',
       arguments: { repoPath: repo, format: 'json' },
     });
-    const context = result.structuredContent as { totals?: { files?: number }; sourceSnippets?: unknown[]; files?: Array<{ path: string }> };
+    const context = result.structuredContent as { totals?: { files?: number }; sourceSnippets?: unknown[]; selfCheck?: unknown[]; repoTips?: unknown[]; files?: Array<{ path: string }> };
     const directContext = await collectChangeContext({ repoPath: repo });
     const content = Array.isArray(result.content) ? result.content : [];
     const textPayload = content.find((item): item is { type: 'text'; text: string } => {
@@ -99,6 +99,8 @@ describe('mergelearn MCP server', () => {
     expect(result.isError).not.toBe(true);
     expect(context.totals?.files).toBe(1);
     expect(context.sourceSnippets).toEqual([]);
+    expect(Array.isArray(context.selfCheck)).toBe(true);
+    expect(Array.isArray(context.repoTips)).toBe(true);
     expect(context.files?.map((file) => file.path)).toEqual(directContext.files.map((file) => file.path));
     expect(context.files?.[0]?.path).toBe('src/app.ts');
     expect(JSON.parse(textPayload).totals).toEqual(directContext.totals);
@@ -120,11 +122,13 @@ describe('mergelearn MCP server', () => {
       name: 'analyze_branch_diff',
       arguments: { repoPath: repo, baseRef: 'main', format: 'json' },
     });
-    const context = result.structuredContent as { mode?: string; baseRef?: string; files?: Array<{ path: string }> };
+    const context = result.structuredContent as { mode?: string; baseRef?: string; selfCheck?: unknown[]; repoTips?: unknown[]; files?: Array<{ path: string }> };
 
     expect(result.isError).not.toBe(true);
     expect(context.mode).toBe('branch-diff');
     expect(context.baseRef).toBe('main');
+    expect(Array.isArray(context.selfCheck)).toBe(true);
+    expect(Array.isArray(context.repoTips)).toBe(true);
     expect(context.files?.[0]?.path).toBe('src/app.ts');
   });
 

@@ -18,8 +18,8 @@ async function runCli(args) {
 
 const json = await runCli(['analyze', '--repo', root, '--format', 'json']);
 const parsed = JSON.parse(json);
-if (!parsed.totals || !Array.isArray(parsed.files)) {
-  throw new Error('CLI JSON smoke did not return ChangeContext-shaped output');
+if (!parsed.totals || !Array.isArray(parsed.files) || !Array.isArray(parsed.selfCheck) || !Array.isArray(parsed.repoTips)) {
+  throw new Error('CLI JSON smoke did not return ChangeContext-shaped output with selfCheck/repoTips');
 }
 
 const markdown = await runCli([

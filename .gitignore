@@ -7,3 +7,4 @@ coverage/
 *.log
 mergelearn-output.md
 *:Zone.Identifier
+docs/agent/AUTOLOOP_STATE.json

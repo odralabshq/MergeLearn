@@ -1,6 +1,6 @@
 # AGENT_STATE
 
-Updated: 2026-06-21T00:10:40+02:00
+Updated: 2026-06-21T01:16:06+02:00
 
 ## Current mission
 Build MergeLearn / MergeGate / Code Understanding Assistant: a local-first, Git-first, MCP-first tool that helps AI-heavy engineering teams understand AI-generated code changes before trusting them.
@@ -77,16 +77,22 @@ Build MergeLearn / MergeGate / Code Understanding Assistant: a local-first, Git-
 - Added MergeLearn to Hermes MCP config and verified it on `/home/adam/startup/hermes-app`.
 - Added standalone repo/product briefing at `docs/AGENT_REPO_BRIEFING.md` for future agents.
 - Added education-core design review at `docs/agent/DESIGN_REVIEW_EDUCATION.md` (static self-check gap, structured `selfCheck` refactor, repo tips, fill-in-the-blank puzzles, MCP quiz angle).
+- Implemented structured `ChangeContext.selfCheck` and `ChangeContext.repoTips` from the deep-research report.
+- Added deterministic evidence-backed self-check generation from risks, blast-radius hints, repo context, repo tips, and opt-in snippets.
+- Added snippet-gated cloze/MCQ generation for source-code languages only, with redaction, username/path-token filtering, deterministic shuffled choices, and prompt answer-leak prevention.
+- Rendered repo tips, self-check prompts, and a separate answer key in Markdown packets.
+- Logged Opus 4.8 post-implementation review and fixed its must-fix privacy/quality findings.
 - Added a TypeScript API fixture example.
 
 ## Verification
 - `npm run check` passes.
-- `npm test` passes: 58 tests, including CLI output/snippet limits, MCP stdio contract/error path, branch-diff MCP alias, renderer golden/truncation/capping/escaping, larger-diff compactness eval, opt-in bounded source snippets, snippet symlink containment, ref validation, repoPath allowlist, version sync, risk heuristics, severity sorting, docs-only low-noise eval, package-manager-specific dependency hints, capped low-confidence blast-radius hints, repo-context summaries, fixture evals, redaction matrix, submodule pointer, binary/CRLF/detached HEAD, clean tree, no-HEAD, and robust untracked coverage.
+- `npm test` passes: 63 tests, including CLI output/snippet limits and structured learning assertions, MCP stdio contract/error path and `selfCheck`/`repoTips` propagation, branch-diff MCP alias, renderer golden/truncation/capping/escaping, larger-diff compactness eval, opt-in bounded source snippets, snippet symlink containment, ref validation, repoPath allowlist, version sync, risk heuristics, severity sorting, docs-only low-noise eval, package-manager-specific dependency hints, capped low-confidence blast-radius hints, repo-context summaries, structured self-check/repo-tip generators, fixture evals, redaction matrix, submodule pointer, binary/CRLF/detached HEAD, clean tree, no-HEAD, and robust untracked coverage.
 - `npm run build` passes.
 - `npm run smoke:bin` passes.
 - `npm pack --dry-run` passes with dist plus public docs, README, LICENSE, and package metadata only.
 - CLI smoke passes with `npm run --silent cli -- analyze --repo . --format json`.
 - Hermes MCP integration passes: `hermes mcp test mergelearn` discovers 2 tools; a fresh Hermes session called MergeLearn on `/home/adam/startup/hermes-app` for working-tree and branch-diff analysis.
+- Final education-slice dogfood passed on this repo, `/home/adam/startup/hermes-app`, a public `octocat/Hello-World` clone, and a synthetic TypeScript repo. Checked that prose/doc clozes and username/path-token answer leaks are absent, while a code-derived cloze/MCQ still appears for TypeScript source changes.
 
 ## Known gaps
 - MCP protocol exposes distinct working-tree and branch-diff tools.
@@ -96,13 +102,13 @@ Build MergeLearn / MergeGate / Code Understanding Assistant: a local-first, Git-
 - `parse-git-diff` is now secondary for hunks, but still installed.
 
 ## Open design questions
-- Education/revision core is currently static (hardcoded self-check in `renderMarkdown.ts`); see `docs/agent/DESIGN_REVIEW_EDUCATION.md` for the proposed structured `selfCheck` refactor, repo tips, and fill-in-the-blank puzzles.
 - Whether to replace custom redaction with Secretlint after raising Node target to 22+.
-- Whether source snippets stay useful enough to justify ref-aware branch-diff extraction.
+- Whether source snippets stay useful enough to justify deeper ref-aware extraction and future AST/tree-sitter puzzles.
+- Whether advisory CI should eventually post a PR comment or remain artifact-only.
 
 ## Next 5 concrete actions
-1. Promote `selfCheck` to a structured `ChangeContext` field and generate it from the diff (see `docs/agent/DESIGN_REVIEW_EDUCATION.md` section 2); this closes the static-education honesty gap.
-2. Add evidence-backed repo tips as a default-safe packet section.
-3. Add diff-grounded cloze/MCQ puzzles behind the snippet opt-in gate, redaction-safe.
-4. Add broader real-repo dogfood fixtures before public release.
-5. Revisit Secretlint when Node target is raised to 22+.
+1. Dogfood structured self-check/repo tips on more real repos before public release.
+2. Consider optional AST/tree-sitter-backed puzzle generation only after deterministic heuristics prove useful.
+3. Add release automation if npm/package publishing becomes in scope.
+4. Revisit Secretlint when Node target is raised to 22+.
+5. Decide whether advisory CI should post PR comments, still without becoming a hard gate.

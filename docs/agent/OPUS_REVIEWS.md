@@ -228,3 +228,30 @@ Reviewer judged the local-first MVP solid and scoped correctly, but called out o
 - Thicker MCP handshake smoke.
 - Blast-radius cost caps beyond current compact packet bounds.
 - Deeper semantic import resolver, explicitly avoided as scope creep.
+
+## Review 5: Structured self-check post-implementation review
+Date: 2026-06-21
+Reviewer model: claude-opus-4.8 (custom Opus/Kiro route)
+Raw log: docs/agent/opus_reviews_selfcheck_post.log
+
+### Verdict
+Reviewer judged the structured education slice strong and well-scoped: shared `finalizeContext`, evidence on every generated item, snippet gating, and prompt/answer separation are the right local-first shape.
+
+### Must-fix items
+1. Do not commit `docs/agent/AUTOLOOP_STATE.json`; it is machine-specific scratch state and contains absolute local paths.
+2. Prevent username/path-token leakage in snippet-derived MCQ choices.
+3. Gate cloze/MCQ generation to real source-code languages; avoid Markdown/JSON/YAML/prose trivia.
+
+### Actions taken
+- Added `docs/agent/AUTOLOOP_STATE.json` to `.gitignore` and left it unstaged.
+- Gated snippet-derived cloze/MCQ generation to TypeScript/JavaScript/Python/Go/Rust/Java/Ruby source files only.
+- Added contextual token deny-listing for environment usernames, file-path segments, and path-like line literals.
+- Added deterministic choice shuffling so the correct answer is not always first.
+- Replaced all exact identifier occurrences in cloze prompts so the answer is not leaked later in the same line.
+- Preferred same-snippet distractors before global snippet tokens, and skipped weak MCQ choices.
+- Added tests for non-code snippet skipping, answer-leak prevention, shuffled choices, and username/path token exclusion.
+- Re-ran dogfood on KnowMerge, `/home/adam/startup/hermes-app`, a public `octocat/Hello-World` clone, and a synthetic TypeScript repo.
+
+### Deferred
+- AST/tree-sitter semantic puzzles remain out of scope for this local-first deterministic slice.
+- PR comment mutation remains out of scope; current CI mode is advisory artifact output.

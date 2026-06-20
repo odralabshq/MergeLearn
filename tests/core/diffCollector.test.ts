@@ -70,6 +70,10 @@ describe('collectChangeContext', () => {
     expect(context.repoContext.some((summary) => {
       return summary.path === 'src/handler.ts' && summary.nearestTests.includes('src/handler.test.ts');
     })).toBe(true);
+    expect(context.repoTips.length).toBeGreaterThan(0);
+    expect(context.selfCheck.length).toBeGreaterThan(0);
+    expect(context.selfCheck.some((question) => question.privacy.requiresSnippetsOptIn)).toBe(true);
+    expect(JSON.stringify(context.selfCheck)).not.toContain('super-secret-value');
     expect(context.totals.files).toBe(3);
   });
 
@@ -123,6 +127,8 @@ describe('collectChangeContext', () => {
     expect(renamed?.additions).toBeGreaterThan(0);
     expect(context.sourceSnippets[0]?.path).toBe('src/routes/handler.ts');
     expect(context.sourceSnippets[0]?.content).toContain('feature');
+    expect(context.selfCheck.length).toBeGreaterThan(0);
+    expect(Array.isArray(context.repoTips)).toBe(true);
   });
 
   it('rejects unsafe branch diff refs before invoking git', async () => {

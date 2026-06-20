@@ -1,11 +1,11 @@
 # HANDOFF
 
 ## Current state
-The repository has a tested TypeScript CLI/core/MCP slice. `collectChangeContext()` analyzes working-tree or branch diffs using read-only Git commands, validates the Zod ChangeContext contract, redacts raw diff secrets, renders JSON/Markdown packets, and is exposed through MCP stdio as `analyze_current_changes`.
+The repository has a tested TypeScript CLI/core/MCP slice. `collectChangeContext()` analyzes working-tree or branch diffs using read-only Git commands, validates the Zod ChangeContext contract, redacts raw diff secrets, renders JSON/Markdown packets with risk hotspots, repo tips, and structured educational self-checks, and is exposed through MCP stdio as `analyze_current_changes` and `analyze_branch_diff`.
 
 ## What works
 - `npm run check`
-- `npm test` currently passes 58 tests.
+- `npm test` currently passes 63 tests.
 - `npm run build`
 - `npm run smoke:bin`
 - `npm pack --dry-run`
@@ -64,6 +64,11 @@ The repository has a tested TypeScript CLI/core/MCP slice. `collectChangeContext
 - Fresh Hermes sessions successfully called MergeLearn against `/home/adam/startup/hermes-app` for working-tree and branch-diff analysis.
 - Standalone repo/product briefing for future agents added at `docs/AGENT_REPO_BRIEFING.md`.
 - Severity sorting added for risk hotspots and review path ordering.
+- Structured `ChangeContext.selfCheck` and `repoTips` implemented from the deep research report.
+- Markdown packets now render repo tips, self-check prompts, and a separate answer key.
+- Snippet-derived cloze/MCQ questions are opt-in, source-code-language-gated, redaction-safe, and protected against username/path-token leaks.
+- Opus 4.8 post-implementation review completed; must-fix privacy/quality issues were addressed.
+- Final dogfood passed on KnowMerge, `/home/adam/startup/hermes-app`, public `octocat/Hello-World`, and a synthetic TypeScript repo.
 
 ## What to read first after reset
 1. `docs/agent/AGENT_STATE.md`
@@ -75,7 +80,7 @@ The repository has a tested TypeScript CLI/core/MCP slice. `collectChangeContext
 7. `long_running_agent_manual_mergelearn.md`
 
 ## Immediate next action
-Private dogfood MVP wrap criteria are satisfied locally and through Hermes MCP. Next useful work is broader real-repo dogfood, release automation, or PR-comment CI integration.
+Private dogfood MVP plus the structured education slice are satisfied locally and through Hermes MCP. Next useful work is broader real-repo dogfood, optional release automation, or a product decision on PR-comment CI integration.
 
 ## Human input needed
 None right now.

@@ -72,6 +72,54 @@ export const sourceSnippetSchema = z.object({
   reason: z.string().min(1),
 });
 
+export const evidencePointerSchema = z.object({
+  kind: z.enum(['file', 'risk-hotspot', 'blast-radius-hint', 'repo-context', 'snippet', 'diff-hunk']),
+  id: z.string().min(1),
+  path: z.string().min(1).optional(),
+  startLine: z.number().int().positive().optional(),
+  endLine: z.number().int().positive().optional(),
+  label: z.string().min(1).optional(),
+});
+
+export const answerSchema = z.object({
+  value: z.string().min(1),
+  acceptable: z.array(z.string().min(1)).default([]),
+});
+
+export const selfCheckQuestionSchema = z.object({
+  id: z.string().min(1),
+  kind: z.enum(['concept', 'multiple-choice', 'cloze', 'repo-tip', 'explain-purpose', 'review-order', 'impact']),
+  prompt: z.string().min(1),
+  answer: answerSchema,
+  choices: z.array(z.string().min(1)).optional(),
+  difficulty: z.enum(['easy', 'medium', 'hard']).default('medium'),
+  evidence: z.array(evidencePointerSchema).min(1),
+  provenance: z.object({
+    generator: z.enum(['deterministic', 'snippet-derived', 'llm-assisted']),
+    derivedFrom: z.array(z.enum(['files', 'riskHotspots', 'blastRadiusHints', 'repoContext', 'sourceSnippets', 'rawDiff'])).min(1),
+    ruleId: z.string().min(1),
+    version: z.string().min(1),
+  }),
+  privacy: z.object({
+    containsSource: z.boolean().default(false),
+    requiresSnippetsOptIn: z.boolean().default(false),
+    redactionApplied: z.boolean().default(false),
+  }),
+  grading: z.object({
+    mode: z.enum(['exact', 'case-insensitive', 'set-match', 'manual-review']),
+    rationale: z.string().min(1).optional(),
+  }),
+  tags: z.array(z.string().min(1)).default([]),
+});
+
+export const repoTipSchema = z.object({
+  id: z.string().min(1),
+  category: z.enum(['package-manager', 'test-convention', 'nearby-test', 'missing-test', 'dependency-change', 'config-change', 'blast-radius', 'review-focus']),
+  message: z.string().min(1),
+  evidence: evidencePointerSchema,
+  defaultSafe: z.literal(true).default(true),
+});
+
 export const changeContextSchema = z.object({
   repoPath: z.string().min(1),
   mode: diffModeSchema,
@@ -83,6 +131,8 @@ export const changeContextSchema = z.object({
   blastRadiusHints: z.array(blastRadiusHintSchema),
   repoContext: z.array(repoContextSummarySchema),
   sourceSnippets: z.array(sourceSnippetSchema),
+  selfCheck: z.array(selfCheckQuestionSchema).default([]),
+  repoTips: z.array(repoTipSchema).default([]),
   totals: z.object({
     files: z.number().int().nonnegative(),
     additions: z.number().int().nonnegative(),

@@ -1,0 +1,132 @@
+Review complete. I inspected the schema/types, both generators (selfCheck.ts, repoTips.ts), the finalizer in diffCollector.ts, the renderer, redaction, snippet extraction, classify, and the dogfood packets for KnowMerge, hermes-app, and the online README run. Findings below, concrete and grounded.
+
+═══════════════════════════════════════════
+OPUS 4.8 POST-IMPLEMENTATION REVIEW — MergeLearn self-check slice
+═══════════════════════════════════════════
+
+VERDICT: Strong, well-scoped slice. Architecture is clean (shared finalizeContext, evidence on every item, snippet gating, prompt/answer separation). But the dogfood output exposes three real defects that are visible to any first user, plus one artifact that should not be committed. None are deep; all are localized.
+
+───────────────────────────────────────────
+(1) MUST-FIX BEFORE COMMIT
+───────────────────────────────────────────
+
+1a. Do not stage docs/agent/AUTOLOOP_STATE.json.
+   It is machine-specific agent scratch state and leaks an absolute user path:
+     docs/agent/AUTOLOOP_STATE.json:5 → "repo": "/home/adam/KnowMerge"
+   It is currently untracked. Add it to .gitignore rather than committing it.
+   Fix: append to .gitignore:
+     docs/agent/AUTOLOOP_STATE.json
+   (or the whole autoloop-state pattern if more will appear).
+
+1b. Username/PII leaks into generated MCQ choices.
+   In /tmp/mergelearn-knowmerge.md the MCQ distractors are:
+     Q5 Choices: started | actions | adam | add
+     Q6 Choices: Structured | actions | adam | add
+   "adam" is harvested as a candidate token. Root cause: allSnippetTokens()
+   (selfCheck.ts:137-140) builds one global token pool across every snippet,
+   and isUnsafeToken() (selfCheck.ts:49-58) has no rule for path segments or
+   usernames — "adam" passes SAFE_IDENTIFIER and is not a secret. For a
+   local-first product whose entire promise is "your code/identity stays
+   local," surfacing the OS username inside a generated quiz is the kind of
+   detail a privacy-conscious reviewer will notice immediately.
+   This is largely resolved by the language gating in (2a) (the only snippets
+   that contained "adam" were a JSON state file and prose), but the token
+   pool is the real source. Recommend both: gate languages AND drop tokens
+   that appear as path segments / match a username deny rule.
+
+───────────────────────────────────────────
+(2) SHOULD-FIX POLISH (quality of the education output)
+───────────────────────────────────────────
+
+2a. Gate cloze/MCQ to real source languages. This is the highest-leverage fix.
+   shouldSnippet() (snippets.ts:18-20) excludes binary/deleted/dependency/
+   config, but NOT markdown, JSON, YAML, or unknown. So cloze runs over docs
+   and produces meaningless or embarrassing questions:
+     KnowMerge Q6: "Fill the blank in ...PLAN.md:1: # ____ self-check
+                    implementation plan" → "Structured"
+     KnowMerge Q7: "Fill the blank in CLI_USAGE.md:45: ```____" → "bash"
+                    (filling in a code-fence language tag)
+     online README Q2: "Fill the blank in README:1: ____ World!" → "Hello"
+   These are not learning questions about a code change; they're trivia about
+   prose. Recommended fix in selfCheck.ts clozeQuestions(): skip snippets whose
+   file language is not in a code set. You already have language on ChangedFile;
+   pass it through (or filter snippets by a CODE_LANGUAGES set:
+   typescript/javascript/python/go/rust/java/ruby). Drop markdown/json/yaml/
+   unknown. This single change removes the JSON-key, markdown-header, and
+   code-fence clozes and the "adam" distractor in one move.
+
+2b. The correct answer is always choices[0] — trivially gameable.
+   selfCheck.ts:152: choices = [token, ...allTokens.filter(!==token)].slice(0,4)
+   In every dogfood MCQ the answer is the first listed choice (started,
+   Structured, bash, Hello). Apply a deterministic shuffle keyed on the
+   question id (stable across runs, so determinism holds) so the answer
+   position varies.
+
+2c. line.replace(token, '____') replaces only the first occurrence (selfCheck.ts:157).
+   If the answer token appears twice on the line (e.g.
+   "return computeTotal(computeTotal)") the second copy leaks the answer in
+   the prompt. Use a word-boundary global replace of the exact token.
+
+2d. Distractors are drawn from a global cross-snippet pool, so they are
+   frequently irrelevant to the line under test (started/actions/add for a
+   "Structured" header). After 2a lands, prefer same-snippet (then same-file)
+   tokens before falling back to the global pool, so distractors are
+   plausible. Keep "skip weak MCQ rather than fabricate" — if you can't get
+   3 plausible same-context distractors, emit a cloze, not an MCQ.
+
+2e. Minor: repoTipSchema.category enum (schema.ts:117) lists 'package-manager',
+   'test-convention', 'review-focus' which repoTips.ts never emits. Harmless
+   forward-compat, but worth a one-line comment so a reader doesn't hunt for
+   the generator.
+
+───────────────────────────────────────────
+(3) PRIVACY / SECURITY
+───────────────────────────────────────────
+
+Good:
+- rawDiff is redacted before emit (diffCollector.ts:212).
+- Snippet content runs through redactSecrets before tokenization (snippets.ts:45).
+- isUnsafeToken applies the deny-list to value, acceptable, AND choices
+  (selfCheck.ts:60-64, 134) — matches the pre-impl addendum item 5.
+- Markdown suppresses raw snippet bodies when snippet-derived questions exist
+  (renderMarkdown.ts:72-86), so the answer isn't visible above the question.
+  The privacy leak-test (tests/core/selfCheck.test.ts:79-97) covers REDACTED/
+  ghp_/apiKey/secret. Solid.
+- Snippet extraction has a realpath containment check against the repo root
+  (snippets.ts:35-38,64-70) — good symlink-escape guard.
+
+Gaps:
+- The deny-list catches secrets but not identity/PII (usernames, path
+  segments, emails). See 1b. Add: reject tokens that appear inside a path
+  literal in the source line, and reject a configurable username if present.
+- The duplicate docs/deep-research-report.md that appears in the dogfood
+  packet (knowmerge.md:12-13) has already been cleaned — only
+  docs/deepResearch/deep-research-report.md remains on disk. Confirm you don't
+  re-introduce the top-level copy when staging. (Verified: git status shows
+  only docs/deepResearch/ untracked.)
+
+───────────────────────────────────────────
+(4) IS THIS A GOOD LOCAL-FIRST MVP FOR THE EDUCATION SLICE?
+───────────────────────────────────────────
+
+Yes — the default-safe layer is genuinely good and ships as-is. The
+review-order / missing-test / impact / repo-tip questions are diff-grounded,
+evidence-backed, deterministic, and non-source by construction. repoTips are
+useful and bounded. The prompt/answer separation and snippet-body suppression
+are the right privacy posture. The schema is lean and correct (you correctly
+dropped the ui object and used evidence[] not evidencePath).
+
+The snippet-derived cloze/MCQ layer is the one part not yet MVP-quality: run
+against this repo and a bare README it produces doc-trivia, predictable
+answer positions, and a username distractor. Fix 2a (language gating) and 2b
+(shuffle) and the snippet layer becomes a credible feature rather than a
+liability. 2a + 1a are the only two I'd block the commit on; everything else
+can be a fast-follow.
+
+Suggested commit sequencing:
+  1. .gitignore AUTOLOOP_STATE.json (don't stage it).            [must, 1 line]
+  2. Gate cloze to code languages in selfCheck.ts.               [must, ~5 lines]
+  3. Deterministic choice shuffle + global token replace.        [should]
+  4. Same-context distractor preference + path/username token drop. [should]
+Re-run npm run check && npm test && npm run smoke:bin, re-dogfood KnowMerge,
+and confirm the JSON/MD no longer contain "adam" or doc-fence clozes before commit.

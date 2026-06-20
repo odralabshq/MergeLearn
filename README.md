@@ -12,8 +12,8 @@ Current status: private dogfood MVP.
 - Emit Markdown or JSON change understanding packets.
 - Highlight risk hotspots with severity and confidence labels.
 - Suggest review focus and low-confidence blast-radius hints.
-- Include nearby repo context and educational self-check questions.
-- Optionally include bounded, best-effort-redacted source snippets.
+- Include nearby repo context, evidence-backed repo tips, and structured educational self-check questions with a separate answer key.
+- Optionally include bounded, best-effort-redacted source snippets and snippet-derived fill-in-the-blank questions.
 - Expose the same analyzer through a stdio MCP server.
 
 ## Requirements
@@ -60,7 +60,7 @@ Write a packet to a file:
 node dist/cli.js analyze --repo . --output mergelearn-output.md
 ```
 
-Opt in to bounded source snippets only when local source exposure is acceptable:
+Opt in to bounded source snippets only when local source exposure is acceptable. In Markdown, snippet bodies may be hidden when snippet-derived self-check questions are generated so the answer is not shown above the puzzle:
 
 ```bash
 node dist/cli.js analyze --repo . --format markdown --snippets --max-snippets 3 --max-snippet-lines 8
@@ -148,6 +148,8 @@ Privacy defaults:
 
 - Raw diff output is off unless `includeRawDiff` is true.
 - Source snippets are off unless `includeSnippets` is true.
+- Structured `selfCheck` and `repoTips` are included in JSON/MCP output; default questions are source-minimizing.
+- Snippet-derived cloze/MCQ questions are generated only when snippets are enabled.
 - Snippets are bounded and best-effort redacted.
 - The analyzer runs read-only Git commands.
 - If `MERGELEARN_ALLOWED_ROOTS` is unset, the MCP server warns because LLM clients could request any repo readable by the local user.

@@ -47,3 +47,16 @@ mergelearn analyze --repo . --snippets --max-snippets 3 --max-snippet-lines 8
 ```
 
 Snippets are redacted best-effort and bounded. Raw diffs are also off by default.
+When snippets are enabled, MergeLearn may add source-derived fill-in-the-blank
+self-check questions. Markdown hides snippet bodies for those questions so the
+answer is not shown before the answer key.
+
+## Structured learning output
+
+JSON output includes:
+
+- `repoTips`: evidence-backed, source-minimizing tips about the repo/change.
+- `selfCheck`: structured questions with evidence, provenance, privacy metadata,
+  grading mode, and answers.
+
+Markdown renders self-check prompts first and a separate answer key later in the packet.
