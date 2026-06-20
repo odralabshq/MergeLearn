@@ -127,4 +127,38 @@ describe('renderMarkdownPacket', () => {
 
     expect(packet).toContain('1. Inspect src/removed.ts');
   });
+
+  it('caps risk rows, escapes table cells, and handles code-fence collisions', () => {
+    const risks = Array.from({ length: 9 }, (_, index) => ({
+      level: 'medium' as const,
+      category: 'prod-code-without-test' as const,
+      evidence: index === 0 ? 'src/a|b.ts' : `src/file${index}.ts`,
+      why: 'why | details',
+      suggestedCheck: 'check | details',
+    }));
+    const context: ChangeContext = {
+      repoPath: 'repo',
+      mode: 'working-tree',
+      files: [changedFile('src/a|b.ts', {})],
+      riskHotspots: risks,
+      blastRadiusHints: [],
+      repoContext: [],
+      sourceSnippets: [
+        {
+          path: 'src/a|b.ts',
+          startLine: 1,
+          endLine: 1,
+          content: '```\ninside fence\n```',
+          reason: 'Bounded context around the first changed hunk.',
+        },
+      ],
+      totals: { files: 1, additions: 1, deletions: 0 },
+    };
+
+    const packet = renderMarkdownPacket(context);
+
+    expect(packet).toContain('src/a\\|b.ts');
+    expect(packet).toContain('1 additional hotspot(s) omitted');
+    expect(packet).toContain('````');
+  });
 });

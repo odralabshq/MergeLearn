@@ -43,6 +43,7 @@ The repository has a tested TypeScript CLI/core/MCP slice. `collectChangeContext
 - Bounded source snippets added with redaction before Markdown/JSON exposure.
 - Follow-up Opus/Kiro critique processed: snippets are opt-in and symlink-contained; branch-diff snippets are skipped until ref-aware extraction exists.
 - Prod-code-without-test now uses existing nearby tests from repo context; docs-only low-noise eval added.
+- Markdown risk rows and source fences are capped/escaped for compactness/format safety.
 - Severity sorting added for risk hotspots and review path ordering.
 
 ## What to read first after reset
@@ -54,7 +55,7 @@ The repository has a tested TypeScript CLI/core/MCP slice. `collectChangeContext
 6. `long_running_agent_manual_mergelearn.md`
 
 ## Immediate next action
-Cap/escape Markdown risk/blast/context sections, then clarify overlapping MCP tool semantics.
+Clarify/collapse overlapping MCP tool semantics, then tighten blast-radius grep precision or mark confidence explicitly.
 
 ## Human input needed
 None right now.

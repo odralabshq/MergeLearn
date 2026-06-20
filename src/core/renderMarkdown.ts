@@ -24,6 +24,14 @@ function renderRiskLevel(level: RiskHotspot['level']): string {
   return level[0].toUpperCase() + level.slice(1);
 }
 
+function escapeTableCell(value: string): string {
+  return value.replaceAll('|', '\\|').replace(/\s+/g, ' ').trim();
+}
+
+function fenceFor(content: string): string {
+  return content.includes('```') ? '````' : '```';
+}
+
 function fileReviewRank(file: ChangedFile, context: ChangeContext): number {
   const matching = context.riskHotspots.find((risk) => risk.evidence === file.path);
   if (matching?.level === 'high') return 0;
@@ -51,10 +59,14 @@ export function renderMarkdownPacket(context: ChangeContext): string {
     lines.push('');
     lines.push('Bounded changed snippets:');
     for (const snippet of context.sourceSnippets.slice(0, 5)) {
+      const fence = fenceFor(snippet.content);
       lines.push(`- ${snippet.path}:${snippet.startLine}-${snippet.endLine} (${snippet.reason})`);
-      lines.push('```');
+      lines.push(fence);
       lines.push(snippet.content);
-      lines.push('```');
+      lines.push(fence);
+    }
+    if (context.sourceSnippets.length > 5) {
+      lines.push(`- ${context.sourceSnippets.length - 5} additional snippet(s) omitted.`);
     }
   }
   lines.push('');
@@ -65,8 +77,12 @@ export function renderMarkdownPacket(context: ChangeContext): string {
   if (hotspots.length === 0) {
     lines.push('| Low/Unknown | No deterministic hotspot rule fired | Only basic diff rules have run | Inspect changed source and run relevant tests |');
   } else {
-    for (const risk of hotspots) {
-      lines.push(`| ${renderRiskLevel(risk.level)} | ${risk.evidence} (${risk.category}) | ${risk.why} | ${risk.suggestedCheck} |`);
+    const shown = hotspots.slice(0, 8);
+    for (const risk of shown) {
+      lines.push(`| ${renderRiskLevel(risk.level)} | ${escapeTableCell(`${risk.evidence} (${risk.category})`)} | ${escapeTableCell(risk.why)} | ${escapeTableCell(risk.suggestedCheck)} |`);
+    }
+    if (hotspots.length > shown.length) {
+      lines.push(`| More | ${hotspots.length - shown.length} additional hotspot(s) omitted | Compact packet limit | Inspect JSON output for full detail |`);
     }
   }
   lines.push('');
@@ -74,9 +90,13 @@ export function renderMarkdownPacket(context: ChangeContext): string {
   if (context.blastRadiusHints.length === 0) {
     lines.push('- No deterministic import/reference hints found.');
   } else {
-    for (const hint of context.blastRadiusHints) {
+    const shown = context.blastRadiusHints.slice(0, 8);
+    for (const hint of shown) {
       const related = hint.relatedPaths.join(', ');
       lines.push(`- ${hint.sourcePath} may affect ${related}. ${hint.suggestedCheck}`);
+    }
+    if (context.blastRadiusHints.length > shown.length) {
+      lines.push(`- ${context.blastRadiusHints.length - shown.length} additional blast-radius hint(s) omitted.`);
     }
   }
   lines.push('');
@@ -88,6 +108,9 @@ export function renderMarkdownPacket(context: ChangeContext): string {
       const tests = summary.nearestTests.length ? ` tests: ${summary.nearestTests.join(', ')}` : '';
       const siblings = summary.siblingFiles.length ? ` siblings: ${summary.siblingFiles.join(', ')}` : '';
       lines.push(`- ${summary.path}.${tests}${siblings}`);
+    }
+    if (context.repoContext.length > 8) {
+      lines.push(`- ${context.repoContext.length - 8} additional repo-context entries omitted.`);
     }
   }
   lines.push('');
