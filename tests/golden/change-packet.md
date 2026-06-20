@@ -18,10 +18,10 @@ export function app() {
 ```
 
 ## 3. Risk hotspots
-| Risk | Evidence | Why it matters | Suggested check |
+| Level / confidence | Evidence | Why it matters | Suggested check |
 |---|---|---|---|
-| Medium | package.json (dependency-change) | Dependency manifests can change install, build, or runtime behavior. | Use npm context: inspect manifest and matching lockfile, then run npm install/build/tests. |
-| Medium | src/app.ts (prod-code-without-test) | Production code changed without a nearby changed test in this diff. | Run existing nearest tests or add focused coverage for the changed behavior. |
+| Medium / medium confidence | package.json (dependency-change) | Dependency manifests can change install, build, or runtime behavior. | Use npm context: inspect manifest and matching lockfile, then run npm install/build/tests. |
+| Medium / medium confidence | src/app.ts (prod-code-without-test) | Production code changed without a nearby changed test in this diff. | Run existing nearest tests or add focused coverage for the changed behavior. |
 
 ## 4. Blast-radius hints
 - src/app.ts may affect src/app.test.ts. Review callers for behavior assumptions and run targeted tests around the related paths.

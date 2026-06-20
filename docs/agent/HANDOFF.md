@@ -52,6 +52,7 @@ The repository has a tested TypeScript CLI/core/MCP slice. `collectChangeContext
 - Snippet count/line limits added to core, CLI, and MCP.
 - Opt-in branch-diff snippets now read bounded redacted snippets from `headRef`/`HEAD`.
 - CLI usage docs, npm-link guidance, package exports/engine metadata, and `smoke:bin` were added.
+- Structured risk hotspots and Markdown risk rows now include confidence labels.
 - Severity sorting added for risk hotspots and review path ordering.
 
 ## What to read first after reset
@@ -63,7 +64,7 @@ The repository has a tested TypeScript CLI/core/MCP slice. `collectChangeContext
 6. `long_running_agent_manual_mergelearn.md`
 
 ## Immediate next action
-Revisit Secretlint when Node target is raised to 22+, or add confidence/precision labels to more heuristic sections.
+Prepare another checkpoint review once next feature slice lands, or add release checklist/package polish if staying local-only.
 
 ## Human input needed
 None right now.

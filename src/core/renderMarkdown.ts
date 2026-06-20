@@ -32,6 +32,10 @@ function fenceFor(content: string): string {
   return content.includes('```') ? '````' : '```';
 }
 
+function renderRiskLabel(risk: RiskHotspot): string {
+  return `${renderRiskLevel(risk.level)} / ${risk.confidence ?? 'medium'} confidence`;
+}
+
 function fileReviewRank(file: ChangedFile, context: ChangeContext): number {
   const matching = context.riskHotspots.find((risk) => risk.evidence === file.path);
   if (matching?.level === 'high') return 0;
@@ -71,7 +75,7 @@ export function renderMarkdownPacket(context: ChangeContext): string {
   }
   lines.push('');
   lines.push('## 3. Risk hotspots');
-  lines.push('| Risk | Evidence | Why it matters | Suggested check |');
+  lines.push('| Level / confidence | Evidence | Why it matters | Suggested check |');
   lines.push('|---|---|---|---|');
   const hotspots = context.riskHotspots;
   if (hotspots.length === 0) {
@@ -79,7 +83,7 @@ export function renderMarkdownPacket(context: ChangeContext): string {
   } else {
     const shown = hotspots.slice(0, 8);
     for (const risk of shown) {
-      lines.push(`| ${renderRiskLevel(risk.level)} | ${escapeTableCell(`${risk.evidence} (${risk.category})`)} | ${escapeTableCell(risk.why)} | ${escapeTableCell(risk.suggestedCheck)} |`);
+      lines.push(`| ${renderRiskLabel(risk)} | ${escapeTableCell(`${risk.evidence} (${risk.category})`)} | ${escapeTableCell(risk.why)} | ${escapeTableCell(risk.suggestedCheck)} |`);
     }
     if (hotspots.length > shown.length) {
       lines.push(`| More | ${hotspots.length - shown.length} additional hotspot(s) omitted | Compact packet limit | Inspect JSON output for full detail |`);

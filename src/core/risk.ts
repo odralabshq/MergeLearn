@@ -46,8 +46,8 @@ function dependencyReviewCheck(filePath: string): string {
   return 'Run install/build checks and inspect lockfile intent.';
 }
 
-function hotspot(input: RiskHotspot): RiskHotspot {
-  return input;
+function hotspot(input: Omit<RiskHotspot, 'confidence'> & Partial<Pick<RiskHotspot, 'confidence'>>): RiskHotspot {
+  return { confidence: 'medium', ...input };
 }
 
 function riskRank(risk: RiskHotspot): number {
@@ -70,6 +70,7 @@ export function analyzeRiskHotspots(files: ChangedFile[], repoContext: RepoConte
   if (files.length >= 20 || totalChangedLines >= 500) {
     risks.push(hotspot({
       level: 'medium',
+      confidence: 'low',
       category: 'large-diff',
       evidence: `${files.length} files, ${totalChangedLines} changed lines`,
       why: 'Large diffs are harder to review completely and can hide unrelated concerns.',
@@ -80,6 +81,7 @@ export function analyzeRiskHotspots(files: ChangedFile[], repoContext: RepoConte
     if (file.isDependency) {
       risks.push(hotspot({
         level: 'medium',
+        confidence: 'high',
         category: 'dependency-change',
         evidence: file.path,
         why: 'Dependency manifests can change install, build, or runtime behavior.',
@@ -89,6 +91,7 @@ export function analyzeRiskHotspots(files: ChangedFile[], repoContext: RepoConte
     if (file.isConfig) {
       risks.push(hotspot({
         level: 'medium',
+        confidence: 'high',
         category: 'config-change',
         evidence: file.path,
         why: 'Configuration changes can alter environments or deployment behavior.',
@@ -98,6 +101,7 @@ export function analyzeRiskHotspots(files: ChangedFile[], repoContext: RepoConte
     if (file.isTest && file.status === 'deleted') {
       risks.push(hotspot({
         level: 'high',
+        confidence: 'high',
         category: 'deleted-test',
         evidence: file.path,
         why: 'Deleting tests can silently reduce coverage for changed behavior.',
@@ -107,6 +111,7 @@ export function analyzeRiskHotspots(files: ChangedFile[], repoContext: RepoConte
     if (isProductionSource(file) && file.status === 'deleted') {
       risks.push(hotspot({
         level: 'high',
+        confidence: 'high',
         category: 'deleted-production-file',
         evidence: file.path,
         why: 'Deleting production files can remove expected runtime behavior.',
@@ -116,6 +121,7 @@ export function analyzeRiskHotspots(files: ChangedFile[], repoContext: RepoConte
     if (isProductionSource(file) && file.status !== 'deleted' && !hasNearbyChangedTest(file, files) && !hasExistingNearbyTest(file, repoContext)) {
       risks.push(hotspot({
         level: 'medium',
+        confidence: 'medium',
         category: 'prod-code-without-test',
         evidence: file.path,
         why: 'Production code changed without a nearby changed test in this diff.',

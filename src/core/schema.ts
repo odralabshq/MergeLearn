@@ -37,6 +37,7 @@ export const changedFileSchema = z.object({
 
 export const riskHotspotSchema = z.object({
   level: z.enum(['low', 'medium', 'high']),
+  confidence: z.enum(['low', 'medium', 'high']),
   category: z.enum([
     'dependency-change',
     'config-change',
