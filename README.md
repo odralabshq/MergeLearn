@@ -21,3 +21,4 @@ npm run mcp
 - MCP client setup lives at `docs/MCP_SETUP.md`.
 - Fixture/eval authoring notes live at `docs/EVAL_AUTHORING.md`.
 - CLI install/link usage lives at `docs/CLI_USAGE.md`.
+- Private dogfood release checklist lives at `docs/RELEASE_CHECKLIST.md`.

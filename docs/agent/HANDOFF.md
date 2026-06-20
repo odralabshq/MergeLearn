@@ -53,6 +53,7 @@ The repository has a tested TypeScript CLI/core/MCP slice. `collectChangeContext
 - Opt-in branch-diff snippets now read bounded redacted snippets from `headRef`/`HEAD`.
 - CLI usage docs, npm-link guidance, package exports/engine metadata, and `smoke:bin` were added.
 - Structured risk hotspots and Markdown risk rows now include confidence labels.
+- Private dogfood release checklist added at `docs/RELEASE_CHECKLIST.md`.
 - Severity sorting added for risk hotspots and review path ordering.
 
 ## What to read first after reset
@@ -64,7 +65,7 @@ The repository has a tested TypeScript CLI/core/MCP slice. `collectChangeContext
 6. `long_running_agent_manual_mergelearn.md`
 
 ## Immediate next action
-Prepare another checkpoint review once next feature slice lands, or add release checklist/package polish if staying local-only.
+Process Opus/Kiro packaging checkpoint review when ready, then address any must-fix issues.
 
 ## Human input needed
 None right now.
