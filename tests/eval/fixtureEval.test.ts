@@ -8,6 +8,7 @@ import { describe, expect, it } from 'vitest';
 
 import { collectChangeContext } from '../../src/core/diffCollector.js';
 import { renderMarkdownPacket } from '../../src/core/renderMarkdown.js';
+import type { ChangeContext, ChangedFile } from '../../src/core/types.js';
 
 const execFileAsync = promisify(execFile);
 
@@ -32,6 +33,22 @@ async function createEmptyRepo(prefix = 'mergelearn-eval-'): Promise<string> {
 async function commitAll(repo: string, message: string): Promise<void> {
   await git(repo, ['add', '.']);
   await git(repo, ['commit', '-m', message]);
+}
+
+function syntheticFile(filePath: string): ChangedFile {
+  return {
+    path: filePath,
+    status: 'modified',
+    additions: 10,
+    deletions: 2,
+    isBinary: false,
+    language: 'typescript',
+    isTest: false,
+    isConfig: false,
+    isDependency: false,
+    isGenerated: false,
+    hunks: [{ oldStart: 1, oldLines: 1, newStart: 1, newLines: 1, additions: 1, deletions: 0 }],
+  };
 }
 
 async function createFixtureRepo(): Promise<string> {
@@ -113,5 +130,48 @@ describe('fixture usefulness eval', () => {
     const context = await collectChangeContext({ repoPath: repo });
 
     expect(context.riskHotspots).toEqual([]);
+  });
+
+  it('keeps large synthetic packets bounded and explicit about omissions', () => {
+    const files = Array.from({ length: 30 }, (_, index) => syntheticFile(`src/file${index}.ts`));
+    const context: ChangeContext = {
+      repoPath: 'large-repo',
+      mode: 'working-tree',
+      files,
+      riskHotspots: files.map((file) => ({
+        level: 'medium',
+        category: 'prod-code-without-test',
+        evidence: file.path,
+        why: 'Production source changed without a nearby changed or existing test.',
+        suggestedCheck: 'Add or update nearby tests or document why existing coverage is sufficient.',
+      })),
+      blastRadiusHints: files.map((file) => ({
+        sourcePath: file.path,
+        relatedPaths: [`tests/file${file.path.match(/\\d+/)?.[0] ?? '0'}.test.ts`],
+        reason: 'Low-confidence hint: tracked files contain a module-like string literal matching this changed file stem.',
+        suggestedCheck: 'Review callers for behavior assumptions and run targeted tests around the related paths.',
+      })),
+      repoContext: files.map((file) => ({
+        path: file.path,
+        nearestTests: [`tests/${file.path.replace('src/', '').replace('.ts', '.test.ts')}`],
+        siblingFiles: ['src/shared.ts'],
+      })),
+      sourceSnippets: files.slice(0, 12).map((file) => ({
+        path: file.path,
+        startLine: 1,
+        endLine: 3,
+        content: 'export const value = 1;\nexport const next = 2;',
+        reason: 'Bounded context around the first changed hunk.',
+      })),
+      totals: { files: files.length, additions: 300, deletions: 60 },
+    };
+
+    const packet = renderMarkdownPacket(context);
+
+    expect(packet.length).toBeLessThan(9_000);
+    expect(packet).toContain('22 additional hotspot(s) omitted');
+    expect(packet).toContain('22 additional blast-radius hint(s) omitted');
+    expect(packet).toContain('22 additional repo-context entries omitted');
+    expect(packet).toContain('7 additional snippet(s) omitted');
   });
 });

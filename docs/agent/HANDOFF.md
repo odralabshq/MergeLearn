@@ -5,7 +5,7 @@ The repository has a tested TypeScript CLI/core/MCP slice. `collectChangeContext
 
 ## What works
 - `npm run check`
-- `npm test` currently passes 32 tests.
+- `npm test` currently passes 40 tests.
 - `npm run build`
 - `npm run --silent cli -- analyze --repo . --format json`
 - `node dist/cli.js analyze --repo . --format markdown`
@@ -46,6 +46,7 @@ The repository has a tested TypeScript CLI/core/MCP slice. `collectChangeContext
 - Markdown risk rows and source fences are capped/escaped for compactness/format safety.
 - MCP tool semantics are split: current changes are working-tree-only; branch comparisons use `analyze_branch_diff`.
 - Blast-radius matching tightened to module-like string literals and marked low-confidence.
+- Larger-diff packet eval added to guard compactness and omission notices.
 - Severity sorting added for risk hotspots and review path ordering.
 
 ## What to read first after reset
@@ -57,7 +58,7 @@ The repository has a tested TypeScript CLI/core/MCP slice. `collectChangeContext
 6. `long_running_agent_manual_mergelearn.md`
 
 ## Immediate next action
-Add larger-diff packet eval for compactness under many files, then consider optional snippet size/section limits.
+Add optional snippet size/section limits to CLI/MCP, then consider ref-aware branch-diff snippets only if snippets keep proving valuable.
 
 ## Human input needed
 None right now.
