@@ -6,6 +6,7 @@ import { Command } from 'commander';
 
 import { collectChangeContext } from './core/diffCollector.js';
 import { renderMarkdownPacket } from './core/renderMarkdown.js';
+import { VERSION } from './version.js';
 
 const program = new Command();
 
@@ -20,7 +21,7 @@ function parsePositiveInteger(value: string): number {
 program
   .name('mergelearn')
   .description('Local Git/MCP assistant for understanding code changes')
-  .version('0.1.0');
+  .version(VERSION);
 
 program
   .command('analyze')

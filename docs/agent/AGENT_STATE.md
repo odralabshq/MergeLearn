@@ -1,6 +1,6 @@
 # AGENT_STATE
 
-Updated: 2026-06-20T03:01:58+02:00
+Updated: 2026-06-20T03:05:52+02:00
 
 ## Current mission
 Build MergeLearn / MergeGate / Code Understanding Assistant: a local-first, Git-first, MCP-first tool that helps AI-heavy engineering teams understand AI-generated code changes before trusting them.
@@ -71,11 +71,12 @@ Build MergeLearn / MergeGate / Code Understanding Assistant: a local-first, Git-
 - Added private dogfood release checklist.
 - Processed Opus/Kiro packaging checkpoint review and fixed must-fix privacy/security issues.
 - Thickened `smoke:bin` to exercise CLI JSON, Markdown snippets, branch diff, and MCP tool listing.
+- Centralized CLI/MCP version constant and added package-version regression test.
 - Added a TypeScript API fixture example.
 
 ## Verification
 - `npm run check` passes.
-- `npm test` passes: 56 tests, including CLI output/snippet limits, MCP stdio contract/error path, branch-diff MCP alias, renderer golden/truncation/capping/escaping, larger-diff compactness eval, opt-in bounded source snippets, snippet symlink containment, ref validation, repoPath allowlist, risk heuristics, severity sorting, docs-only low-noise eval, package-manager-specific dependency hints, low-confidence blast-radius hints, repo-context summaries, fixture evals, redaction matrix, submodule pointer, binary/CRLF/detached HEAD, clean tree, no-HEAD, and robust untracked coverage.
+- `npm test` passes: 57 tests, including CLI output/snippet limits, MCP stdio contract/error path, branch-diff MCP alias, renderer golden/truncation/capping/escaping, larger-diff compactness eval, opt-in bounded source snippets, snippet symlink containment, ref validation, repoPath allowlist, version sync, risk heuristics, severity sorting, docs-only low-noise eval, package-manager-specific dependency hints, low-confidence blast-radius hints, repo-context summaries, fixture evals, redaction matrix, submodule pointer, binary/CRLF/detached HEAD, clean tree, no-HEAD, and robust untracked coverage.
 - `npm run build` passes.
 - `npm run smoke:bin` passes.
 - `npm pack --dry-run` passes with dist plus public docs, README, LICENSE, and package metadata only.
@@ -93,8 +94,8 @@ Build MergeLearn / MergeGate / Code Understanding Assistant: a local-first, Git-
 - Whether source snippets stay useful enough to justify ref-aware branch-diff extraction.
 
 ## Next 5 concrete actions
-1. Centralize package version usage across CLI/MCP/package metadata.
-2. Add blast-radius search cost cap and document tracked-only limitations in packet.
-3. Revisit Secretlint when Node target is raised to 22+.
-4. Prepare another checkpoint review once next feature slice lands.
-5. Add release checklist automation if npm publish becomes in scope.
+1. Add blast-radius search cost cap and document tracked-only limitations in packet.
+2. Revisit Secretlint when Node target is raised to 22+.
+3. Prepare another checkpoint review once next feature slice lands.
+4. Add release checklist automation if npm publish becomes in scope.
+5. Add MCP handshake to release checklist if keeping private dogfood path.

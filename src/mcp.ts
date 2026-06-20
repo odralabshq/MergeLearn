@@ -6,6 +6,7 @@ import { z } from 'zod';
 import { collectChangeContext } from './core/diffCollector.js';
 import { changeContextSchema } from './core/schema.js';
 import { renderMarkdownPacket } from './core/renderMarkdown.js';
+import { VERSION } from './version.js';
 
 const sharedInputFields = {
   repoPath: z.string().min(1),
@@ -59,7 +60,7 @@ export function mcpAllowedRootsWarning(): string | undefined {
 export function createMergeLearnMcpServer(): McpServer {
   const server = new McpServer({
     name: 'mergelearn',
-    version: '0.1.0',
+    version: VERSION,
   });
 
   server.registerTool(
