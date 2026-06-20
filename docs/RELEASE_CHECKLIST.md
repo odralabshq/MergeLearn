@@ -6,14 +6,15 @@ This checklist is for a private dogfood release. Do not use it to publish public
 
 - `npm run check` passes.
 - `npm test` passes.
-- `npm run smoke:bin` passes.
-- `npm pack --dry-run` contains only `dist`, public docs, `README.md`, and `package.json`.
+- `npm run smoke:bin` passes. It exercises CLI JSON, Markdown snippets, branch diff, and MCP tool listing.
+- `npm pack --dry-run` contains only `dist`, public docs, `README.md`, `LICENSE`, and `package.json`.
 - `docs/agent/AGENT_STATE.md` and `docs/agent/HANDOFF.md` are current.
 
 ## Privacy review
 
 - Raw diff output is opt-in only.
 - Source snippets are opt-in only.
+- Blast-radius hints search tracked files only and cap changed-source searches at 25 files.
 - Snippet count and line limits are set for MCP clients.
 - `MERGELEARN_ALLOWED_ROOTS` is set for MCP usage.
 - No private repo contents are sent to external LLMs by default.

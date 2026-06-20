@@ -4,6 +4,7 @@ import { runGit } from './gitRunner.js';
 import type { BlastRadiusHint, ChangedFile } from './types.js';
 
 const SOURCE_EXTENSIONS = new Set(['.ts', '.tsx', '.js', '.jsx', '.mjs', '.cjs']);
+export const MAX_BLAST_RADIUS_SEARCH_FILES = 25;
 
 function escapeRegExp(value: string): string {
   return value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
@@ -30,7 +31,8 @@ function moduleLiteralPattern(stem: string): string {
 export async function analyzeBlastRadius(repoPath: string, files: ChangedFile[]): Promise<BlastRadiusHint[]> {
   const changedPaths = new Set(files.map((file) => file.path));
   const hints: BlastRadiusHint[] = [];
-  for (const file of files.filter(isSearchableSource)) {
+  const searchableFiles = files.filter(isSearchableSource).slice(0, MAX_BLAST_RADIUS_SEARCH_FILES);
+  for (const file of searchableFiles) {
     const stem = sourceStem(file.path);
     if (stem.length < 3) continue;
     const pattern = moduleLiteralPattern(stem);
@@ -44,7 +46,7 @@ export async function analyzeBlastRadius(repoPath: string, files: ChangedFile[])
     hints.push({
       sourcePath: file.path,
       relatedPaths,
-      reason: 'Low-confidence hint: tracked files contain a module-like string literal matching this changed file stem.',
+      reason: 'Low-confidence hint: tracked files contain a module-like string literal matching this changed file stem. Search is tracked-file-only and capped at 25 changed source files.',
       suggestedCheck: 'Review callers for behavior assumptions and run targeted tests around the related paths.',
     });
   }

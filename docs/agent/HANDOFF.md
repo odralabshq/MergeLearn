@@ -5,7 +5,7 @@ The repository has a tested TypeScript CLI/core/MCP slice. `collectChangeContext
 
 ## What works
 - `npm run check`
-- `npm test` currently passes 57 tests.
+- `npm test` currently passes 58 tests.
 - `npm run build`
 - `npm run smoke:bin`
 - `npm pack --dry-run`
@@ -57,6 +57,7 @@ The repository has a tested TypeScript CLI/core/MCP slice. `collectChangeContext
 - Packaging checkpoint Opus/Kiro review processed; hunk-context leak closed; security/default/error-path tests added; MCP root warning added.
 - `smoke:bin` now exercises CLI JSON, Markdown snippets, branch diff, and MCP tool listing.
 - CLI/MCP version now comes from a shared version constant with package metadata regression coverage.
+- Blast-radius hint work is capped at 25 changed source files and documented as tracked-file-only.
 - Severity sorting added for risk hotspots and review path ordering.
 
 ## What to read first after reset
@@ -68,7 +69,7 @@ The repository has a tested TypeScript CLI/core/MCP slice. `collectChangeContext
 6. `long_running_agent_manual_mergelearn.md`
 
 ## Immediate next action
-Add blast-radius search cost cap and document tracked-only limitations in packet, then refresh release checklist if needed.
+Private dogfood MVP wrap criteria are satisfied locally. Next useful work is broader real-repo dogfood or release automation, not more MVP-blocking feature work.
 
 ## Human input needed
 None right now.

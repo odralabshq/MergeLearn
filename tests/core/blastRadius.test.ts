@@ -6,7 +6,7 @@ import { promisify } from 'node:util';
 
 import { describe, expect, it } from 'vitest';
 
-import { analyzeBlastRadius } from '../../src/core/blastRadius.js';
+import { analyzeBlastRadius, MAX_BLAST_RADIUS_SEARCH_FILES } from '../../src/core/blastRadius.js';
 import type { ChangedFile } from '../../src/core/types.js';
 
 const execFileAsync = promisify(execFile);
@@ -53,5 +53,25 @@ describe('analyzeBlastRadius', () => {
     expect(hints[0]?.relatedPaths).toContain('src/caller.ts');
     expect(hints[0]?.relatedPaths).not.toContain('src/noise.ts');
     expect(hints[0]?.reason).toContain('Low-confidence');
+    expect(hints[0]?.reason).toContain('tracked-file-only');
+  });
+
+  it('caps searched changed source files to bound large repo cost', async () => {
+    const repo = await mkdtemp(path.join(os.tmpdir(), 'mergelearn-blast-cap-'));
+    await git(repo, ['init', '-b', 'main']);
+    const files: ChangedFile[] = [];
+    for (let index = 0; index < MAX_BLAST_RADIUS_SEARCH_FILES + 3; index += 1) {
+      const name = `module${index}`;
+      await write(repo, `src/${name}.ts`, `export const ${name} = true;\n`);
+      await write(repo, `src/caller-${name}.ts`, `import { ${name} } from './${name}';\n`);
+      files.push(changedFile(`src/${name}.ts`));
+    }
+    await git(repo, ['add', '.']);
+    await git(repo, ['commit', '-m', 'initial']);
+
+    const hints = await analyzeBlastRadius(repo, files);
+
+    expect(hints).toHaveLength(MAX_BLAST_RADIUS_SEARCH_FILES);
+    expect(hints.map((hint) => hint.sourcePath)).not.toContain(`src/module${MAX_BLAST_RADIUS_SEARCH_FILES}.ts`);
   });
 });
