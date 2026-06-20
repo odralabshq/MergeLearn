@@ -1,6 +1,6 @@
 # AGENT_STATE
 
-Updated: 2026-06-20T09:45:40+02:00
+Updated: 2026-06-20T23:39:04+02:00
 
 ## Current mission
 Build MergeLearn / MergeGate / Code Understanding Assistant: a local-first, Git-first, MCP-first tool that helps AI-heavy engineering teams understand AI-generated code changes before trusting them.
@@ -75,6 +75,7 @@ Build MergeLearn / MergeGate / Code Understanding Assistant: a local-first, Git-
 - Added blast-radius search cap and tracked-file-only release note/test.
 - Added README setup instructions for CLI, MCP server use, and advisory CI/GitHub Actions.
 - Added MergeLearn to Hermes MCP config and verified it on `/home/adam/startup/hermes-app`.
+- Added standalone repo/product briefing at `docs/AGENT_REPO_BRIEFING.md` for future agents.
 - Added a TypeScript API fixture example.
 
 ## Verification

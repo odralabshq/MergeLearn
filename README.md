@@ -238,6 +238,7 @@ node /path/to/mergelearn/dist/cli.js analyze \
 
 ## Project docs
 
+- Standalone repo/product briefing for future agents: `docs/AGENT_REPO_BRIEFING.md`
 - MCP setup: `docs/MCP_SETUP.md`
 - CLI usage: `docs/CLI_USAGE.md`
 - Fixture/eval authoring: `docs/EVAL_AUTHORING.md`

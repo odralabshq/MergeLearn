@@ -62,15 +62,17 @@ The repository has a tested TypeScript CLI/core/MCP slice. `collectChangeContext
 - README now explains CLI setup, MCP server setup, and advisory GitHub Actions CI usage.
 - MergeLearn is installed into Hermes MCP tools as server `mergelearn` with both tools enabled.
 - Fresh Hermes sessions successfully called MergeLearn against `/home/adam/startup/hermes-app` for working-tree and branch-diff analysis.
+- Standalone repo/product briefing for future agents added at `docs/AGENT_REPO_BRIEFING.md`.
 - Severity sorting added for risk hotspots and review path ordering.
 
 ## What to read first after reset
 1. `docs/agent/AGENT_STATE.md`
-2. `docs/agent/OPUS_REVIEWS.md`
-3. `docs/agent/ROADMAP.md`
-4. `docs/agent/ARCHITECTURE.md`
-5. `docs/agent/TEST_PLAN.md`
-6. `long_running_agent_manual_mergelearn.md`
+2. `docs/AGENT_REPO_BRIEFING.md`
+3. `docs/agent/OPUS_REVIEWS.md`
+4. `docs/agent/ROADMAP.md`
+5. `docs/agent/ARCHITECTURE.md`
+6. `docs/agent/TEST_PLAN.md`
+7. `long_running_agent_manual_mergelearn.md`
 
 ## Immediate next action
 Private dogfood MVP wrap criteria are satisfied locally and through Hermes MCP. Next useful work is broader real-repo dogfood, release automation, or PR-comment CI integration.
