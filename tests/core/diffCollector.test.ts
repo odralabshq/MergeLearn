@@ -56,6 +56,7 @@ describe('collectChangeContext', () => {
     expect(byPath.get('.env.example')?.isConfig).toBe(true);
     expect(context.rawDiff).toContain('TOKEN=[REDACTED]');
     expect(context.rawDiff).not.toContain('super-secret-value');
+    expect(context.files.flatMap((file) => file.hunks).every((hunk) => hunk.context === undefined)).toBe(true);
     const handlerSnippet = context.sourceSnippets.find((snippet) => snippet.path === 'src/handler.ts');
     expect(handlerSnippet?.content).toContain('[REDACTED]');
     expect(handlerSnippet?.content).not.toContain('super-secret-value');

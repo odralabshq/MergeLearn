@@ -24,7 +24,7 @@ export function app() {
 | Medium / medium confidence | src/app.ts (prod-code-without-test) | Production code changed without a nearby changed test in this diff. | Run existing nearest tests or add focused coverage for the changed behavior. |
 
 ## 4. Blast-radius hints
-- src/app.ts may affect src/app.test.ts. Review callers for behavior assumptions and run targeted tests around the related paths.
+- src/app.ts may affect src/app.test.ts. Tracked files appear to import or reference this changed module path. Review callers for behavior assumptions and run targeted tests around the related paths.
 
 ## 5. Nearby repo context
 - src/app.ts. tests: src/app.test.ts siblings: src/util.ts

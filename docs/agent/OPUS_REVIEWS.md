@@ -192,3 +192,39 @@ Raw log: docs/agent/opus_reviews_followup_mvp.log
 - Split MCP semantics so `analyze_current_changes` is working-tree-only and `analyze_branch_diff` owns branch comparisons.
 - Add docs-only/LICENSE negative eval.
 - Implement ref-aware branch-diff snippets using `git show` only if snippets remain valuable.
+
+## Review 4: Packaging checkpoint review
+Date: 2026-06-20
+Reviewer model: claude-opus-4.8 (custom Opus/Kiro route)
+Prompt: docs/agent/opus_prompts/packaging_checkpoint_review.md
+Raw log: docs/agent/opus_reviews_packaging_checkpoint.log
+
+### Verdict
+Reviewer judged the local-first MVP solid and scoped correctly, but called out one source-leak bug and several security/default hardening gaps before private dogfood.
+
+### Must-fix items
+1. Hunk `context` leaked source-like hunk headers regardless of snippet/raw-diff opt-in.
+2. Ref validation and allowed-root security guards needed direct tests.
+3. MCP default allowed any readable repo path when `MERGELEARN_ALLOWED_ROOTS` was unset.
+4. Blast-radius low-confidence wording existed in structured data but was not rendered in Markdown.
+5. Error/traversal paths needed tests: non-git MCP repo, symlink snippet guard, scope guards.
+
+### Actions taken
+- Dropped hunk `context` from default `ChangeContext` hunk output.
+- Added dedicated ref validation tests for unsafe ref patterns.
+- Added dedicated allowed-root tests.
+- Added MCP warning when `MERGELEARN_ALLOWED_ROOTS` is unset.
+- Added MCP non-git repo error test.
+- Kept and verified symlink snippet containment coverage.
+- Rendered blast-radius `reason` in Markdown so low-confidence caveats reach humans.
+
+### Nice-to-haves accepted
+- Added LICENSE file.
+- Marked package private for private dogfood safety.
+- Kept package tarball constrained to dist and public docs.
+
+### Deferred
+- Centralized version metadata.
+- Thicker MCP handshake smoke.
+- Blast-radius cost caps beyond current compact packet bounds.
+- Deeper semantic import resolver, explicitly avoided as scope creep.

@@ -97,7 +97,7 @@ export function renderMarkdownPacket(context: ChangeContext): string {
     const shown = context.blastRadiusHints.slice(0, 8);
     for (const hint of shown) {
       const related = hint.relatedPaths.join(', ');
-      lines.push(`- ${hint.sourcePath} may affect ${related}. ${hint.suggestedCheck}`);
+      lines.push(`- ${hint.sourcePath} may affect ${related}. ${hint.reason} ${hint.suggestedCheck}`);
     }
     if (context.blastRadiusHints.length > shown.length) {
       lines.push(`- ${context.blastRadiusHints.length - shown.length} additional blast-radius hint(s) omitted.`);

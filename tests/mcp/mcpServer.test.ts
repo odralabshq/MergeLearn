@@ -9,6 +9,7 @@ import { StdioClientTransport } from '@modelcontextprotocol/sdk/client/stdio.js'
 import { afterEach, describe, expect, it } from 'vitest';
 
 import { collectChangeContext } from '../../src/core/diffCollector.js';
+import { mcpAllowedRootsWarning } from '../../src/mcp.js';
 
 const execFileAsync = promisify(execFile);
 const transports: StdioClientTransport[] = [];
@@ -56,7 +57,23 @@ async function connectClient(): Promise<Client> {
   return client;
 }
 
-describe('MergeLearn MCP server', () => {
+describe('mergelearn MCP server', () => {
+  it('warns when MCP allowed roots are unset', () => {
+    const previous = process.env.MERGELEARN_ALLOWED_ROOTS;
+    delete process.env.MERGELEARN_ALLOWED_ROOTS;
+    try {
+      expect(mcpAllowedRootsWarning()).toContain('MERGELEARN_ALLOWED_ROOTS is unset');
+      process.env.MERGELEARN_ALLOWED_ROOTS = '/tmp';
+      expect(mcpAllowedRootsWarning()).toBeUndefined();
+    } finally {
+      if (previous === undefined) {
+        delete process.env.MERGELEARN_ALLOWED_ROOTS;
+      } else {
+        process.env.MERGELEARN_ALLOWED_ROOTS = previous;
+      }
+    }
+  });
+
   it('exposes analyze_current_changes over stdio', async () => {
     const repo = await createChangedRepo();
     const client = await connectClient();
@@ -109,5 +126,22 @@ describe('MergeLearn MCP server', () => {
     expect(context.mode).toBe('branch-diff');
     expect(context.baseRef).toBe('main');
     expect(context.files?.[0]?.path).toBe('src/app.ts');
+  });
+
+  it('returns MCP tool errors for non-git repositories', async () => {
+    const repo = await mkdtemp(path.join(os.tmpdir(), 'mergelearn-non-git-'));
+    const client = await connectClient();
+
+    const result = await client.callTool({
+      name: 'analyze_current_changes',
+      arguments: { repoPath: repo, format: 'json' },
+    });
+    const content = Array.isArray(result.content) ? result.content : [];
+    const textPayload = content.find((item): item is { type: 'text'; text: string } => {
+      return typeof item === 'object' && item !== null && (item as { type?: unknown }).type === 'text';
+    })?.text ?? '';
+
+    expect(result.isError).toBe(true);
+    expect(textPayload).toContain('git');
   });
 });

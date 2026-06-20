@@ -28,7 +28,8 @@
 - Temp Git repository with committed base plus working-tree modifications.
 - Untracked file detection including path-substring collision case.
 - Branch diff with rename metadata.
-- Unsafe ref rejection.
+- Hunk metadata omits source-like hunk context unless explicitly represented by opt-in snippets.
+- Unsafe ref rejection through dedicated ref validator matrix.
 - Dependency/config/deleted-test/deleted-production/large-diff/prod-code-without-test risk signals, with severity/confidence sorting and package-manager-specific dependency review hints.
 - Import/reference blast-radius hints for changed modules with tracked callers, using module-like string literal matching and low-confidence wording.
 - Repo-context summaries for nearby tracked tests and sibling files.
@@ -36,7 +37,8 @@
 - Raw diff redaction for token-like values.
 - Redaction matrix covers AWS, GitHub, Slack, Google API keys, bearer JWTs, URL userinfo credentials, generic assignments, and private keys.
 - Clean working tree returns an empty context.
-- Repository allowlist rejection via `MERGELEARN_ALLOWED_ROOTS`.
+- Repository allowlist rejection via `MERGELEARN_ALLOWED_ROOTS`, with dedicated repoPath tests.
+- MCP non-git repository calls return tool errors.
 - Repository without a HEAD commit still reports added files.
 - Binary file modifications preserve binary flag and zero line counts.
 - CRLF edits, submodule pointer changes, and detached HEAD checkouts are handled deterministically.

@@ -58,7 +58,7 @@ For development, use `tsx` directly:
 
 Set `MERGELEARN_ALLOWED_ROOTS` to a path-delimited allowlist of repository roots that the MCP client may analyze. On Linux/macOS, separate multiple roots with `:`. On Windows, separate with `;`.
 
-If the variable is unset, MergeLearn accepts any Git repository the local user can access. That is useful for CLI dogfood but too broad for LLM-driven MCP clients.
+If the variable is unset, MergeLearn accepts any Git repository the local user can access and the MCP server emits a stderr warning. This is useful for CLI dogfood but too broad for LLM-driven MCP clients.
 
 ## Example tool arguments
 

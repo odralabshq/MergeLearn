@@ -77,7 +77,7 @@ describe('renderMarkdownPacket', () => {
     const packet = renderMarkdownPacket(context);
 
     expect(packet).toBe(expected);
-    expect(packet.length).toBeLessThan(2_500);
+    expect(packet.length).toBeLessThan(2_700);
     expect(packet).not.toContain('src/missing.ts');
   });
 

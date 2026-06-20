@@ -53,7 +53,6 @@ function summarizeChunk(chunk: AnyChunk): DiffHunk {
     oldLines: oldRange.lines,
     newStart: chunk.toFileRange.start,
     newLines: chunk.toFileRange.lines,
-    context: chunk.context,
     additions,
     deletions,
   };

@@ -2,6 +2,7 @@
   "name": "mergelearn",
   "version": "0.1.0",
   "description": "Local Git/MCP assistant for understanding AI-assisted code changes.",
+  "private": true,
   "type": "module",
   "engines": {
     "node": ">=20"
@@ -19,6 +20,7 @@
     "docs/EVAL_AUTHORING.md",
     "docs/MCP_SETUP.md",
     "docs/RELEASE_CHECKLIST.md",
+    "LICENSE",
     "README.md"
   ],
   "scripts": {

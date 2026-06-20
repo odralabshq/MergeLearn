@@ -51,6 +51,11 @@ async function runAnalysis(input: AnalyzeInput) {
   return { content: [{ type: 'text' as const, text }], structuredContent: context };
 }
 
+export function mcpAllowedRootsWarning(): string | undefined {
+  if ((process.env.MERGELEARN_ALLOWED_ROOTS ?? '').trim()) return undefined;
+  return 'mergelearn-mcp: warning MERGELEARN_ALLOWED_ROOTS is unset; MCP clients can request any readable repository path. Set it to a path-delimited allowlist for safer LLM use.\n';
+}
+
 export function createMergeLearnMcpServer(): McpServer {
   const server = new McpServer({
     name: 'mergelearn',
@@ -83,6 +88,8 @@ export function createMergeLearnMcpServer(): McpServer {
 }
 
 export async function runStdioServer(): Promise<void> {
+  const warning = mcpAllowedRootsWarning();
+  if (warning) process.stderr.write(warning);
   const server = createMergeLearnMcpServer();
   const transport = new StdioServerTransport();
   await server.connect(transport);
