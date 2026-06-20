@@ -48,6 +48,7 @@ The repository has a tested TypeScript CLI/core/MCP slice. `collectChangeContext
 - Blast-radius matching tightened to module-like string literals and marked low-confidence.
 - Larger-diff packet eval added to guard compactness and omission notices.
 - Snippet count/line limits added to core, CLI, and MCP.
+- Opt-in branch-diff snippets now read bounded redacted snippets from `headRef`/`HEAD`.
 - Severity sorting added for risk hotspots and review path ordering.
 
 ## What to read first after reset
@@ -59,7 +60,7 @@ The repository has a tested TypeScript CLI/core/MCP slice. `collectChangeContext
 6. `long_running_agent_manual_mergelearn.md`
 
 ## Immediate next action
-Add optional ref-aware branch-diff snippets if snippets remain useful, or move to npm-link/bin usage docs if staying privacy-conservative.
+Add packaged CLI smoke docs for npm-link/bin usage, then package metadata polish for first local install.
 
 ## Human input needed
 None right now.

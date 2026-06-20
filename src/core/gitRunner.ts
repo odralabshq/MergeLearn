@@ -2,7 +2,7 @@ import { execFile } from 'node:child_process';
 import { promisify } from 'node:util';
 
 const execFileAsync = promisify(execFile);
-const READ_ONLY_GIT_COMMANDS = new Set(['branch', 'diff', 'grep', 'ls-files', 'rev-parse', 'status']);
+const READ_ONLY_GIT_COMMANDS = new Set(['branch', 'diff', 'grep', 'ls-files', 'rev-parse', 'show', 'status']);
 
 export interface GitResult {
   stdout: string;

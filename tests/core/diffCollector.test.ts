@@ -120,7 +120,8 @@ describe('collectChangeContext', () => {
     expect(renamed?.status).toBe('renamed');
     expect(renamed?.oldPath).toBe('src/handler.ts');
     expect(renamed?.additions).toBeGreaterThan(0);
-    expect(context.sourceSnippets).toEqual([]);
+    expect(context.sourceSnippets[0]?.path).toBe('src/routes/handler.ts');
+    expect(context.sourceSnippets[0]?.content).toContain('feature');
   });
 
   it('rejects unsafe branch diff refs before invoking git', async () => {

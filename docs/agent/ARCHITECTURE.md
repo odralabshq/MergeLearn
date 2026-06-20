@@ -16,7 +16,7 @@ MergeLearn starts as a local CLI plus MCP server over shared deterministic core 
 Developer or agent calls CLI/MCP -> core analyzer collects Git evidence -> classifier/risk/blast-radius engines annotate evidence -> renderer emits Markdown/JSON packet.
 
 ## Core contract
-`ChangeContext` contains changed files, totals, optional redacted raw diff, structured `riskHotspots`, structured `blastRadiusHints`, structured `repoContext`, and bounded `sourceSnippets`. Risk hotspots are advisory objects with level, category, evidence path, why-it-matters text, and suggested check. Blast-radius hints currently point from changed modules to tracked files with import/reference matches. Repo context summarizes nearby tracked tests and sibling files for changed paths. Source snippets are opt-in (`--snippets` or `includeSnippets: true`), skipped for branch diffs until ref-aware extraction exists, bounded by `maxSnippets`/`maxSnippetLines`, and redacted before exposure.
+`ChangeContext` contains changed files, totals, optional redacted raw diff, structured `riskHotspots`, structured `blastRadiusHints`, structured `repoContext`, and bounded `sourceSnippets`. Risk hotspots are advisory objects with level, category, evidence path, why-it-matters text, and suggested check. Blast-radius hints currently point from changed modules to tracked files with import/reference matches. Repo context summarizes nearby tracked tests and sibling files for changed paths. Source snippets are opt-in (`--snippets` or `includeSnippets: true`), read from the working tree or requested branch `headRef`, bounded by `maxSnippets`/`maxSnippetLines`, and redacted before exposure.
 
 ## Privacy model
 - Local-first by default.

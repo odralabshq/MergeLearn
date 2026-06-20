@@ -1,6 +1,6 @@
 # AGENT_STATE
 
-Updated: 2026-06-20T02:28:28+02:00
+Updated: 2026-06-20T02:32:54+02:00
 
 ## Current mission
 Build MergeLearn / MergeGate / Code Understanding Assistant: a local-first, Git-first, MCP-first tool that helps AI-heavy engineering teams understand AI-generated code changes before trusting them.
@@ -65,6 +65,7 @@ Build MergeLearn / MergeGate / Code Understanding Assistant: a local-first, Git-
 - Tightened blast-radius matching to module-like string literals and marked hints low-confidence.
 - Added larger-diff packet eval for compactness/omission notices.
 - Added optional snippet count/line limits to core, CLI, and MCP.
+- Added opt-in ref-aware branch-diff snippets from `headRef`/`HEAD`.
 - Added a TypeScript API fixture example.
 
 ## Verification
@@ -86,7 +87,7 @@ Build MergeLearn / MergeGate / Code Understanding Assistant: a local-first, Git-
 
 ## Next 5 concrete actions
 1. Revisit Secretlint when Node target is raised to 22+.
-2. Add optional ref-aware branch-diff snippets if snippets remain useful.
-3. Add confidence/precision labels to more heuristic sections if needed.
-4. Prepare another checkpoint review once next feature slice lands.
-5. Add packaged CLI smoke docs for npm-link/bin usage.
+2. Add confidence/precision labels to more heuristic sections if needed.
+3. Prepare another checkpoint review once next feature slice lands.
+4. Add packaged CLI smoke docs for npm-link/bin usage.
+5. Add package metadata polish for first local install.

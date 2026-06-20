@@ -18,7 +18,7 @@ import { validateGitRef } from './refs.js';
 import { redactSecrets } from './redact.js';
 import { summarizeRepoContext } from './repoContext.js';
 import { analyzeRiskHotspots } from './risk.js';
-import { extractSourceSnippets } from './snippets.js';
+import { extractSourceSnippets, extractSourceSnippetsFromGit } from './snippets.js';
 import { validateRepoPath } from './repoPath.js';
 import { changeContextSchema } from './schema.js';
 import { parsePorcelainStatus, type StatusEntry } from './status.js';
@@ -195,7 +195,10 @@ export async function collectChangeContext(options: CollectChangeContextOptions)
     const files = mergeMetadataOnlyFiles(applyGitMetadata(filesFromDiff(rawDiff), metadata), metadata);
     const blastRadiusHints = await analyzeBlastRadius(repoPath, files);
     const repoContext = await summarizeRepoContext(repoPath, files);
-    const sourceSnippets: ChangeContext['sourceSnippets'] = [];
+    const sourceSnippets = options.includeSnippets ? await extractSourceSnippetsFromGit(repoPath, files, options.headRef ?? 'HEAD', {
+      maxSnippets: options.maxSnippets,
+      maxSnippetLines: options.maxSnippetLines,
+    }) : [];
     const context: ChangeContext = {
       repoPath: publicRepoPath,
       mode,
