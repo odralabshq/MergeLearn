@@ -11,6 +11,7 @@ The repository has a tested TypeScript CLI/core/MCP slice. `collectChangeContext
 - `npm pack --dry-run`
 - `npm run --silent cli -- analyze --repo . --format json`
 - `node dist/cli.js analyze --repo . --format markdown`
+- Hermes MCP config includes `mergelearn`; `hermes mcp test mergelearn` discovers 2 tools.
 
 ## What changed most recently
 - Phase 0 docs and OSS research completed.
@@ -58,6 +59,9 @@ The repository has a tested TypeScript CLI/core/MCP slice. `collectChangeContext
 - `smoke:bin` now exercises CLI JSON, Markdown snippets, branch diff, and MCP tool listing.
 - CLI/MCP version now comes from a shared version constant with package metadata regression coverage.
 - Blast-radius hint work is capped at 25 changed source files and documented as tracked-file-only.
+- README now explains CLI setup, MCP server setup, and advisory GitHub Actions CI usage.
+- MergeLearn is installed into Hermes MCP tools as server `mergelearn` with both tools enabled.
+- Fresh Hermes sessions successfully called MergeLearn against `/home/adam/startup/hermes-app` for working-tree and branch-diff analysis.
 - Severity sorting added for risk hotspots and review path ordering.
 
 ## What to read first after reset
@@ -69,7 +73,7 @@ The repository has a tested TypeScript CLI/core/MCP slice. `collectChangeContext
 6. `long_running_agent_manual_mergelearn.md`
 
 ## Immediate next action
-Private dogfood MVP wrap criteria are satisfied locally. Next useful work is broader real-repo dogfood or release automation, not more MVP-blocking feature work.
+Private dogfood MVP wrap criteria are satisfied locally and through Hermes MCP. Next useful work is broader real-repo dogfood, release automation, or PR-comment CI integration.
 
 ## Human input needed
 None right now.

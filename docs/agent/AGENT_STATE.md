@@ -1,6 +1,6 @@
 # AGENT_STATE
 
-Updated: 2026-06-20T08:53:25+02:00
+Updated: 2026-06-20T09:45:40+02:00
 
 ## Current mission
 Build MergeLearn / MergeGate / Code Understanding Assistant: a local-first, Git-first, MCP-first tool that helps AI-heavy engineering teams understand AI-generated code changes before trusting them.
@@ -73,6 +73,8 @@ Build MergeLearn / MergeGate / Code Understanding Assistant: a local-first, Git-
 - Thickened `smoke:bin` to exercise CLI JSON, Markdown snippets, branch diff, and MCP tool listing.
 - Centralized CLI/MCP version constant and added package-version regression test.
 - Added blast-radius search cap and tracked-file-only release note/test.
+- Added README setup instructions for CLI, MCP server use, and advisory CI/GitHub Actions.
+- Added MergeLearn to Hermes MCP config and verified it on `/home/adam/startup/hermes-app`.
 - Added a TypeScript API fixture example.
 
 ## Verification
@@ -82,6 +84,7 @@ Build MergeLearn / MergeGate / Code Understanding Assistant: a local-first, Git-
 - `npm run smoke:bin` passes.
 - `npm pack --dry-run` passes with dist plus public docs, README, LICENSE, and package metadata only.
 - CLI smoke passes with `npm run --silent cli -- analyze --repo . --format json`.
+- Hermes MCP integration passes: `hermes mcp test mergelearn` discovers 2 tools; a fresh Hermes session called MergeLearn on `/home/adam/startup/hermes-app` for working-tree and branch-diff analysis.
 
 ## Known gaps
 - MCP protocol exposes distinct working-tree and branch-diff tools.
@@ -98,5 +101,5 @@ Build MergeLearn / MergeGate / Code Understanding Assistant: a local-first, Git-
 1. Revisit Secretlint when Node target is raised to 22+.
 2. Prepare another checkpoint review once next feature slice lands.
 3. Add release checklist automation if npm publish becomes in scope.
-4. Add MCP handshake to release checklist if keeping private dogfood path.
-5. Add broader real-repo dogfood fixtures before public release.
+4. Add broader real-repo dogfood fixtures before public release.
+5. Consider posting CI packets as PR comments after artifact-only dogfood is stable.
