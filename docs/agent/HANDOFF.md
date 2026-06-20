@@ -45,6 +45,7 @@ The repository has a tested TypeScript CLI/core/MCP slice. `collectChangeContext
 - Prod-code-without-test now uses existing nearby tests from repo context; docs-only low-noise eval added.
 - Markdown risk rows and source fences are capped/escaped for compactness/format safety.
 - MCP tool semantics are split: current changes are working-tree-only; branch comparisons use `analyze_branch_diff`.
+- Blast-radius matching tightened to module-like string literals and marked low-confidence.
 - Severity sorting added for risk hotspots and review path ordering.
 
 ## What to read first after reset
@@ -56,7 +57,7 @@ The repository has a tested TypeScript CLI/core/MCP slice. `collectChangeContext
 6. `long_running_agent_manual_mergelearn.md`
 
 ## Immediate next action
-Tighten blast-radius grep precision or mark confidence explicitly, then add larger-diff packet eval for compactness under many files.
+Add larger-diff packet eval for compactness under many files, then consider optional snippet size/section limits.
 
 ## Human input needed
 None right now.

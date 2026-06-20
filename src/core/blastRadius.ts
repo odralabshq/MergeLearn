@@ -23,13 +23,17 @@ function isSearchableSource(file: ChangedFile): boolean {
     && file.status !== 'deleted';
 }
 
+function moduleLiteralPattern(stem: string): string {
+  return `['\"]([^'\"]*/)?${escapeRegExp(stem)}(\\.[^'\"/]+)?['\"]`;
+}
+
 export async function analyzeBlastRadius(repoPath: string, files: ChangedFile[]): Promise<BlastRadiusHint[]> {
   const changedPaths = new Set(files.map((file) => file.path));
   const hints: BlastRadiusHint[] = [];
   for (const file of files.filter(isSearchableSource)) {
     const stem = sourceStem(file.path);
     if (stem.length < 3) continue;
-    const pattern = `['\"][^'\"]*${escapeRegExp(stem)}['\"]`;
+    const pattern = moduleLiteralPattern(stem);
     const result = await runGit(repoPath, ['grep', '-Il', '-E', pattern, '--', '.'], { allowExitCodeOne: true });
     const relatedPaths = result.stdout
       .split('\n')
@@ -40,7 +44,7 @@ export async function analyzeBlastRadius(repoPath: string, files: ChangedFile[])
     hints.push({
       sourcePath: file.path,
       relatedPaths,
-      reason: 'Tracked files appear to import or reference this changed module path.',
+      reason: 'Low-confidence hint: tracked files contain a module-like string literal matching this changed file stem.',
       suggestedCheck: 'Review callers for behavior assumptions and run targeted tests around the related paths.',
     });
   }
