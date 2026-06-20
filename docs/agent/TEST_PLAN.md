@@ -47,7 +47,7 @@
 A packet is useful when it is compact, grounded in file evidence, honest about uncertainty, and suggests a concrete review path. The first automated rubric reports total, passed, score, and failed checks for the TypeScript API fixture: expected changed files, config risk detection, no false prod-code risk when a nearby test changes, self-check presence, compactness, and no invented file names. Additional fixture evals cover deleted-test, dependency-change packets including package-lock evidence, and docs-only low-noise behavior.
 
 ## Known gaps
-- MCP stdio smoke tests exist for `analyze_current_changes` and `analyze_branch_diff`.
+- MCP stdio smoke tests verify distinct schemas for working-tree-only `analyze_current_changes` and branch-diff `analyze_branch_diff`.
 - Golden Markdown renderer test exists; add more fixture-based semantic evals next.
 - Failure-mode cases still needed: recursive submodule internals if that becomes product scope.
 - Scored fixture eval for required facts, config risk, self-check presence, compactness, and no invented missing file; additional fixture evals cover deleted-test and dependency-change risks.

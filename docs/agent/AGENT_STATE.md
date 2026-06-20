@@ -1,6 +1,6 @@
 # AGENT_STATE
 
-Updated: 2026-06-20T02:00:44+02:00
+Updated: 2026-06-20T02:09:38+02:00
 
 ## Current mission
 Build MergeLearn / MergeGate / Code Understanding Assistant: a local-first, Git-first, MCP-first tool that helps AI-heavy engineering teams understand AI-generated code changes before trusting them.
@@ -61,6 +61,7 @@ Build MergeLearn / MergeGate / Code Understanding Assistant: a local-first, Git-
 - Processed Opus/Kiro follow-up critique: snippets are now opt-in, branch snippets skipped, symlink snippet reads contained.
 - Tightened prod-code-without-test using existing nearby tests from `repoContext` and added docs-only negative eval.
 - Capped/escaped Markdown risk rows and code fences for compactness/format safety.
+- Split MCP semantics so `analyze_current_changes` is working-tree-only and `analyze_branch_diff` owns branch comparisons.
 - Added a TypeScript API fixture example.
 
 ## Verification
@@ -70,20 +71,19 @@ Build MergeLearn / MergeGate / Code Understanding Assistant: a local-first, Git-
 - CLI smoke passes with `npm run --silent cli -- analyze --repo . --format json`.
 
 ## Known gaps
-- MCP protocol currently exposes `analyze_current_changes` and `analyze_branch_diff`.
+- MCP protocol exposes distinct working-tree and branch-diff tools.
 - Structured `riskHotspots` contract populated with dependency/config/deleted-test/prod-code-without-test categories.
 - Golden Markdown renderer test exists; more semantic/eval checks still needed.
 - Binary/CRLF/detached HEAD tests exist; submodule pointer changes are covered but not recursively expanded.
 - `parse-git-diff` is now secondary for hunks, but still installed.
 
 ## Open design questions
-- Default report output path and whether to add `mergelearn-output.md` to `.gitignore`.
-- Exact MCP tool schema names beyond `analyze_current_changes`.
-- Whether to replace custom redaction with Secretlint in the next privacy slice.
+- Whether to replace custom redaction with Secretlint after raising Node target to 22+.
+- Whether source snippets stay useful enough to justify ref-aware branch-diff extraction.
 
 ## Next 5 concrete actions
-1. Clarify or collapse overlapping MCP tool semantics.
+1. Tighten blast-radius grep precision or mark confidence explicitly.
 2. Revisit Secretlint when Node target is raised to 22+.
 3. Add optional ref-aware branch-diff snippets if snippets remain useful.
 4. Add optional snippet size/section limits to CLI/MCP.
-5. Tighten blast-radius grep precision or mark confidence explicitly.
+5. Add larger-diff packet eval for compactness under many files.

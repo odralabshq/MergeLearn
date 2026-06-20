@@ -62,13 +62,16 @@ describe('MergeLearn MCP server', () => {
     const client = await connectClient();
 
     const tools = await client.listTools();
-    expect(tools.tools.map((tool) => tool.name)).toContain('analyze_current_changes');
+    const currentTool = tools.tools.find((tool) => tool.name === 'analyze_current_changes');
+    expect(currentTool).toBeDefined();
+    expect(JSON.stringify(currentTool?.inputSchema)).not.toContain('baseRef');
+    expect(JSON.stringify(currentTool?.inputSchema)).not.toContain('headRef');
 
     const result = await client.callTool({
       name: 'analyze_current_changes',
       arguments: { repoPath: repo, format: 'json' },
     });
-    const context = result.structuredContent as { totals?: { files?: number }; files?: Array<{ path: string }> };
+    const context = result.structuredContent as { totals?: { files?: number }; sourceSnippets?: unknown[]; files?: Array<{ path: string }> };
     const directContext = await collectChangeContext({ repoPath: repo });
     const content = Array.isArray(result.content) ? result.content : [];
     const textPayload = content.find((item): item is { type: 'text'; text: string } => {
@@ -91,7 +94,9 @@ describe('MergeLearn MCP server', () => {
     const client = await connectClient();
 
     const tools = await client.listTools();
-    expect(tools.tools.map((tool) => tool.name)).toContain('analyze_branch_diff');
+    const branchTool = tools.tools.find((tool) => tool.name === 'analyze_branch_diff');
+    expect(branchTool).toBeDefined();
+    expect(JSON.stringify(branchTool?.inputSchema)).toContain('baseRef');
 
     const result = await client.callTool({
       name: 'analyze_branch_diff',

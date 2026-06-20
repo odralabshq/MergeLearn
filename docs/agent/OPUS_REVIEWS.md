@@ -161,7 +161,7 @@ Opus found the MVP slice direction sound but flagged five risks: substring-based
 - Add submodule handling test/decision.
 
 ### Explicitly not changed now
-- Kept `analyze_branch_diff` despite Opus calling it overlapping with `analyze_current_changes`. Rationale: MCP tool discovery benefits from a separately named branch-diff affordance with required `baseRef`, and the tool still shares the same core handler. Revisit if tool surface grows noisy.
+- Split MCP semantics so `analyze_current_changes` is working-tree-only and `analyze_branch_diff` owns `baseRef`/`headRef` branch comparisons.
 - Kept hunk fields in the contract for now. Rationale: upcoming LLM/context work is expected to use hunk evidence; remove later if still unused.
 
 ### First recommendation
@@ -189,6 +189,6 @@ Raw log: docs/agent/opus_reviews_followup_mvp.log
 ### Accepted but deferred
 - Tighten prod-code-without-test using existing repo tests from `repoContext`.
 - Cap/escape Markdown risk/blast/context sections more consistently.
-- Clarify or collapse overlapping MCP tool semantics.
+- Split MCP semantics so `analyze_current_changes` is working-tree-only and `analyze_branch_diff` owns branch comparisons.
 - Add docs-only/LICENSE negative eval.
 - Implement ref-aware branch-diff snippets using `git show` only if snippets remain valuable.

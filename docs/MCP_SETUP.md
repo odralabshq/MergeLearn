@@ -11,8 +11,8 @@ npm run build
 
 ## Tools exposed
 
-- `analyze_current_changes`: analyze the working tree by default. Optional `baseRef` turns it into a branch diff.
-- `analyze_branch_diff`: explicit branch-diff alias that requires `baseRef` and defaults `headRef` to `HEAD`.
+- `analyze_current_changes`: analyze only the current working tree; it does not accept `baseRef` or `headRef`.
+- `analyze_branch_diff`: analyze branch diffs, requires `baseRef`, and defaults `headRef` to `HEAD`.
 
 Both tools return:
 - human-readable Markdown in `content` by default,

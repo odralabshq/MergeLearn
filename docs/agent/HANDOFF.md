@@ -15,7 +15,7 @@ The repository has a tested TypeScript CLI/core/MCP slice. `collectChangeContext
 - Opus/Kiro architecture review completed and logged.
 - Opus recommendations 1-6 were mostly implemented.
 - TypeScript API fixture example added under `fixtures/typescript-api/`.
-- MCP stdio server added at `src/mcp.ts` with `analyze_current_changes` and `analyze_branch_diff` tools.
+- MCP stdio server added at `src/mcp.ts` with working-tree `analyze_current_changes` and branch-diff `analyze_branch_diff` tools.
 - MCP smoke/contract test added at `tests/mcp/mcpServer.test.ts`.
 - Renderer golden test added at `tests/core/renderMarkdown.test.ts` with golden output in `tests/golden/change-packet.md`.
 - Clean working tree and no-HEAD diff collector tests added.
@@ -44,6 +44,7 @@ The repository has a tested TypeScript CLI/core/MCP slice. `collectChangeContext
 - Follow-up Opus/Kiro critique processed: snippets are opt-in and symlink-contained; branch-diff snippets are skipped until ref-aware extraction exists.
 - Prod-code-without-test now uses existing nearby tests from repo context; docs-only low-noise eval added.
 - Markdown risk rows and source fences are capped/escaped for compactness/format safety.
+- MCP tool semantics are split: current changes are working-tree-only; branch comparisons use `analyze_branch_diff`.
 - Severity sorting added for risk hotspots and review path ordering.
 
 ## What to read first after reset
@@ -55,7 +56,7 @@ The repository has a tested TypeScript CLI/core/MCP slice. `collectChangeContext
 6. `long_running_agent_manual_mergelearn.md`
 
 ## Immediate next action
-Clarify/collapse overlapping MCP tool semantics, then tighten blast-radius grep precision or mark confidence explicitly.
+Tighten blast-radius grep precision or mark confidence explicitly, then add larger-diff packet eval for compactness under many files.
 
 ## Human input needed
 None right now.

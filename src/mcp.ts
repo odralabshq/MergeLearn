@@ -7,20 +7,29 @@ import { collectChangeContext } from './core/diffCollector.js';
 import { changeContextSchema } from './core/schema.js';
 import { renderMarkdownPacket } from './core/renderMarkdown.js';
 
-const analyzeInputSchema = z.object({
+const sharedInputFields = {
   repoPath: z.string().min(1),
-  baseRef: z.string().min(1).optional(),
-  headRef: z.string().min(1).optional(),
   format: z.enum(['json', 'markdown']).default('markdown'),
   includeRawDiff: z.boolean().default(false),
   includeSnippets: z.boolean().default(false),
-});
+};
 
-const branchInputSchema = analyzeInputSchema.extend({
+const currentChangesInputSchema = z.object(sharedInputFields).strict();
+
+const branchInputSchema = z.object({
+  ...sharedInputFields,
   baseRef: z.string().min(1),
-});
+  headRef: z.string().min(1).optional(),
+}).strict();
 
-type AnalyzeInput = z.infer<typeof analyzeInputSchema>;
+type AnalyzeInput = {
+  repoPath: string;
+  baseRef?: string;
+  headRef?: string;
+  format: 'json' | 'markdown';
+  includeRawDiff: boolean;
+  includeSnippets: boolean;
+};
 
 async function runAnalysis(input: AnalyzeInput) {
   const context = await collectChangeContext({
@@ -45,9 +54,9 @@ export function createMergeLearnMcpServer(): McpServer {
   server.registerTool(
     'analyze_current_changes',
     {
-      title: 'Analyze current Git changes',
-      description: 'Analyze a local repository working tree or branch diff and return a grounded change understanding packet.',
-      inputSchema: analyzeInputSchema,
+      title: 'Analyze current working-tree changes',
+      description: 'Analyze only the local repository working tree. Use analyze_branch_diff for baseRef/headRef branch comparisons.',
+      inputSchema: currentChangesInputSchema,
       outputSchema: changeContextSchema,
     },
     runAnalysis,
