@@ -12,6 +12,8 @@ const sharedInputFields = {
   format: z.enum(['json', 'markdown']).default('markdown'),
   includeRawDiff: z.boolean().default(false),
   includeSnippets: z.boolean().default(false),
+  maxSnippets: z.number().int().positive().max(20).default(8),
+  maxSnippetLines: z.number().int().positive().max(40).default(10),
 };
 
 const currentChangesInputSchema = z.object(sharedInputFields).strict();
@@ -29,6 +31,8 @@ type AnalyzeInput = {
   format: 'json' | 'markdown';
   includeRawDiff: boolean;
   includeSnippets: boolean;
+  maxSnippets?: number;
+  maxSnippetLines?: number;
 };
 
 async function runAnalysis(input: AnalyzeInput) {
@@ -38,6 +42,8 @@ async function runAnalysis(input: AnalyzeInput) {
     headRef: input.headRef,
     includeRawDiff: input.includeRawDiff,
     includeSnippets: input.includeSnippets,
+    maxSnippets: input.maxSnippets,
+    maxSnippetLines: input.maxSnippetLines,
   });
   const text = input.format === 'json'
     ? JSON.stringify(context, null, 2)

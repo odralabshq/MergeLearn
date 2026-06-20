@@ -68,7 +68,9 @@ Working tree:
 {
   "repoPath": "/home/adam/KnowMerge",
   "format": "markdown",
-  "includeSnippets": false
+  "includeSnippets": false,
+  "maxSnippets": 8,
+  "maxSnippetLines": 10
 }
 ```
 
@@ -80,6 +82,8 @@ Branch diff:
   "baseRef": "main",
   "headRef": "HEAD",
   "format": "json",
-  "includeSnippets": false
+  "includeSnippets": false,
+  "maxSnippets": 8,
+  "maxSnippetLines": 10
 }
 ```

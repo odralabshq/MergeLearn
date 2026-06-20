@@ -9,6 +9,14 @@ import { renderMarkdownPacket } from './core/renderMarkdown.js';
 
 const program = new Command();
 
+function parsePositiveInteger(value: string): number {
+  const parsed = Number.parseInt(value, 10);
+  if (!Number.isInteger(parsed) || parsed <= 0) {
+    throw new Error(`Expected a positive integer, got: ${value}`);
+  }
+  return parsed;
+}
+
 program
   .name('mergelearn')
   .description('Local Git/MCP assistant for understanding code changes')
@@ -24,13 +32,27 @@ program
   .option('-o, --output <path>', 'write output to a file instead of stdout')
   .option('--raw-diff', 'include raw diff in JSON output', false)
   .option('--snippets', 'include bounded redacted source snippets', false)
-  .action(async (options: { repo: string; base?: string; head?: string; format: string; output?: string; rawDiff: boolean; snippets: boolean }) => {
+  .option('--max-snippets <count>', 'maximum snippets to collect when --snippets is set', parsePositiveInteger)
+  .option('--max-snippet-lines <count>', 'maximum lines per collected snippet', parsePositiveInteger)
+  .action(async (options: {
+    repo: string;
+    base?: string;
+    head?: string;
+    format: string;
+    output?: string;
+    rawDiff: boolean;
+    snippets: boolean;
+    maxSnippets?: number;
+    maxSnippetLines?: number;
+  }) => {
     const context = await collectChangeContext({
       repoPath: options.repo,
       baseRef: options.base,
       headRef: options.head,
       includeRawDiff: options.rawDiff,
       includeSnippets: options.snippets,
+      maxSnippets: options.maxSnippets,
+      maxSnippetLines: options.maxSnippetLines,
     });
 
     let output: string;

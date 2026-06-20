@@ -84,6 +84,25 @@ describe('collectChangeContext', () => {
     expect(context.sourceSnippets.some((snippet) => snippet.path === 'src/leak.ts')).toBe(false);
   });
 
+  it('honors requested snippet count and line limits', async () => {
+    const repo = await createRepo();
+    for (const name of ['one', 'two', 'three']) {
+      await write(repo, `src/${name}.ts`, 'export const a = 1;\nexport const b = 2;\nexport const c = 3;\nexport const d = 4;\n');
+    }
+
+    const context = await collectChangeContext({
+      repoPath: repo,
+      includeSnippets: true,
+      maxSnippets: 2,
+      maxSnippetLines: 3,
+    });
+
+    expect(context.sourceSnippets).toHaveLength(2);
+    for (const snippet of context.sourceSnippets) {
+      expect(snippet.content.split('\n').length).toBeLessThanOrEqual(3);
+    }
+  });
+
   it('collects branch diffs with rename information', async () => {
     const repo = await createRepo();
     await git(repo, ['checkout', '-b', 'feature/rename-handler']);

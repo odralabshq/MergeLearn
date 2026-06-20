@@ -218,7 +218,10 @@ export async function collectChangeContext(options: CollectChangeContextOptions)
   const files = await mergeStatusOnlyFiles(repoPath, mergeMetadataOnlyFiles(parsedFiles, metadata), statusEntries);
   const blastRadiusHints = await analyzeBlastRadius(repoPath, files);
   const repoContext = await summarizeRepoContext(repoPath, files);
-  const sourceSnippets = options.includeSnippets ? await extractSourceSnippets(repoPath, files) : [];
+  const sourceSnippets = options.includeSnippets ? await extractSourceSnippets(repoPath, files, {
+    maxSnippets: options.maxSnippets,
+    maxSnippetLines: options.maxSnippetLines,
+  }) : [];
   const context: ChangeContext = {
     repoPath: publicRepoPath,
     mode,

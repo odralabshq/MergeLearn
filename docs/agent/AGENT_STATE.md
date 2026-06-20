@@ -1,6 +1,6 @@
 # AGENT_STATE
 
-Updated: 2026-06-20T02:16:37+02:00
+Updated: 2026-06-20T02:28:28+02:00
 
 ## Current mission
 Build MergeLearn / MergeGate / Code Understanding Assistant: a local-first, Git-first, MCP-first tool that helps AI-heavy engineering teams understand AI-generated code changes before trusting them.
@@ -64,11 +64,12 @@ Build MergeLearn / MergeGate / Code Understanding Assistant: a local-first, Git-
 - Split MCP semantics so `analyze_current_changes` is working-tree-only and `analyze_branch_diff` owns branch comparisons.
 - Tightened blast-radius matching to module-like string literals and marked hints low-confidence.
 - Added larger-diff packet eval for compactness/omission notices.
+- Added optional snippet count/line limits to core, CLI, and MCP.
 - Added a TypeScript API fixture example.
 
 ## Verification
 - `npm run check` passes.
-- `npm test` passes: 40 tests, including CLI output, MCP stdio contract, branch-diff MCP alias, renderer golden/truncation/capping/escaping, larger-diff compactness eval, opt-in bounded source snippets, snippet symlink containment, risk heuristics, severity sorting, docs-only low-noise eval, package-manager-specific dependency hints, low-confidence blast-radius hints, repo-context summaries, fixture evals, redaction matrix, repo allowlist, submodule pointer, binary/CRLF/detached HEAD, clean tree, no-HEAD, and robust untracked coverage.
+- `npm test` passes: 42 tests, including CLI output/snippet limits, MCP stdio contract, branch-diff MCP alias, renderer golden/truncation/capping/escaping, larger-diff compactness eval, opt-in bounded source snippets, snippet symlink containment, risk heuristics, severity sorting, docs-only low-noise eval, package-manager-specific dependency hints, low-confidence blast-radius hints, repo-context summaries, fixture evals, redaction matrix, repo allowlist, submodule pointer, binary/CRLF/detached HEAD, clean tree, no-HEAD, and robust untracked coverage.
 - `npm run build` passes.
 - CLI smoke passes with `npm run --silent cli -- analyze --repo . --format json`.
 
@@ -86,6 +87,6 @@ Build MergeLearn / MergeGate / Code Understanding Assistant: a local-first, Git-
 ## Next 5 concrete actions
 1. Revisit Secretlint when Node target is raised to 22+.
 2. Add optional ref-aware branch-diff snippets if snippets remain useful.
-3. Add optional snippet size/section limits to CLI/MCP.
-4. Add confidence/precision labels to more heuristic sections if needed.
-5. Prepare another checkpoint review once next feature slice lands.
+3. Add confidence/precision labels to more heuristic sections if needed.
+4. Prepare another checkpoint review once next feature slice lands.
+5. Add packaged CLI smoke docs for npm-link/bin usage.

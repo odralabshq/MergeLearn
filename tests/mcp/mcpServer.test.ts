@@ -66,6 +66,7 @@ describe('MergeLearn MCP server', () => {
     expect(currentTool).toBeDefined();
     expect(JSON.stringify(currentTool?.inputSchema)).not.toContain('baseRef');
     expect(JSON.stringify(currentTool?.inputSchema)).not.toContain('headRef');
+    expect(JSON.stringify(currentTool?.inputSchema)).toContain('maxSnippets');
 
     const result = await client.callTool({
       name: 'analyze_current_changes',

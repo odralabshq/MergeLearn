@@ -45,4 +45,26 @@ describe('mergelearn CLI', () => {
     expect(packet).toContain('# Change Understanding Packet');
     expect(packet).toContain('src/app.ts');
   });
+
+  it('passes snippet limits through CLI flags', async () => {
+    const repo = await createRepo();
+    await write(repo, 'src/other.ts', 'export const a = 1;\nexport const b = 2;\nexport const c = 3;\nexport const d = 4;\n');
+    const { stdout } = await execFileAsync(
+      path.join(process.cwd(), 'node_modules/.bin/tsx'),
+      [
+        'src/cli.ts',
+        'analyze',
+        '--repo', repo,
+        '--format', 'json',
+        '--snippets',
+        '--max-snippets', '1',
+        '--max-snippet-lines', '2',
+      ],
+      { cwd: process.cwd(), encoding: 'utf8' },
+    );
+    const context = JSON.parse(stdout) as { sourceSnippets: Array<{ content: string }> };
+
+    expect(context.sourceSnippets).toHaveLength(1);
+    expect(context.sourceSnippets[0]?.content.split('\n').length).toBeLessThanOrEqual(2);
+  });
 });
