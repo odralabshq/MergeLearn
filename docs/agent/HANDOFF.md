@@ -69,15 +69,17 @@ The repository has a tested TypeScript CLI/core/MCP slice. `collectChangeContext
 - Snippet-derived cloze/MCQ questions are opt-in, source-code-language-gated, redaction-safe, and protected against username/path-token leaks.
 - Opus 4.8 post-implementation review completed; must-fix privacy/quality issues were addressed.
 - Final dogfood passed on mergeLearn, `/home/adam/startup/hermes-app`, public `octocat/Hello-World`, and a synthetic TypeScript repo.
+- Holistic full guide added at `docs/MERGELEARN_FULL_GUIDE.md` and linked from README.
 
 ## What to read first after reset
 1. `docs/agent/AGENT_STATE.md`
-2. `docs/AGENT_REPO_BRIEFING.md`
-3. `docs/agent/OPUS_REVIEWS.md`
-4. `docs/agent/ROADMAP.md`
-5. `docs/agent/ARCHITECTURE.md`
-6. `docs/agent/TEST_PLAN.md`
-7. `long_running_agent_manual_mergelearn.md`
+2. `docs/MERGELEARN_FULL_GUIDE.md`
+3. `docs/AGENT_REPO_BRIEFING.md`
+4. `docs/agent/OPUS_REVIEWS.md`
+5. `docs/agent/ROADMAP.md`
+6. `docs/agent/ARCHITECTURE.md`
+7. `docs/agent/TEST_PLAN.md`
+8. `long_running_agent_manual_mergelearn.md`
 
 ## Immediate next action
 Private dogfood MVP plus the structured education slice are satisfied locally and through Hermes MCP. Next useful work is broader real-repo dogfood, optional release automation, or a product decision on PR-comment CI integration.

@@ -1,6 +1,6 @@
 # AGENT_STATE
 
-Updated: 2026-06-21T01:16:06+02:00
+Updated: 2026-06-21T15:31:30+02:00
 
 ## Current mission
 Build MergeLearn / MergeGate / Code Understanding Assistant: a local-first, Git-first, MCP-first tool that helps AI-heavy engineering teams understand AI-generated code changes before trusting them.
@@ -83,13 +83,14 @@ Build MergeLearn / MergeGate / Code Understanding Assistant: a local-first, Git-
 - Rendered repo tips, self-check prompts, and a separate answer key in Markdown packets.
 - Logged Opus 4.8 post-implementation review and fixed its must-fix privacy/quality findings.
 - Added a TypeScript API fixture example.
+- Added `docs/MERGELEARN_FULL_GUIDE.md`, a holistic setup, usage, functionality, architecture, privacy, MCP, CI, and learning-workflow guide linked from README and included in npm package dry-run output.
 
 ## Verification
 - `npm run check` passes.
 - `npm test` passes: 63 tests, including CLI output/snippet limits and structured learning assertions, MCP stdio contract/error path and `selfCheck`/`repoTips` propagation, branch-diff MCP alias, renderer golden/truncation/capping/escaping, larger-diff compactness eval, opt-in bounded source snippets, snippet symlink containment, ref validation, repoPath allowlist, version sync, risk heuristics, severity sorting, docs-only low-noise eval, package-manager-specific dependency hints, capped low-confidence blast-radius hints, repo-context summaries, structured self-check/repo-tip generators, fixture evals, redaction matrix, submodule pointer, binary/CRLF/detached HEAD, clean tree, no-HEAD, and robust untracked coverage.
 - `npm run build` passes.
 - `npm run smoke:bin` passes.
-- `npm pack --dry-run` passes with dist plus public docs, README, LICENSE, and package metadata only.
+- `npm pack --dry-run` passes with dist plus public docs including `docs/MERGELEARN_FULL_GUIDE.md`, README, LICENSE, and package metadata only.
 - CLI smoke passes with `npm run --silent cli -- analyze --repo . --format json`.
 - Hermes MCP integration passes: `hermes mcp test mergelearn` discovers 2 tools; a fresh Hermes session called MergeLearn on `/home/adam/startup/hermes-app` for working-tree and branch-diff analysis.
 - Final education-slice dogfood passed on this repo, `/home/adam/startup/hermes-app`, a public `octocat/Hello-World` clone, and a synthetic TypeScript repo. Checked that prose/doc clozes and username/path-token answer leaks are absent, while a code-derived cloze/MCQ still appears for TypeScript source changes.

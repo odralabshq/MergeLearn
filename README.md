@@ -248,6 +248,7 @@ node /path/to/mergelearn/dist/cli.js analyze \
 
 ## Project docs
 
+- Full functionality, setup, usage, and architecture guide: `docs/MERGELEARN_FULL_GUIDE.md`
 - Standalone repo/product briefing for future agents: `docs/AGENT_REPO_BRIEFING.md`
 - MCP setup: `docs/MCP_SETUP.md`
 - CLI usage: `docs/CLI_USAGE.md`
