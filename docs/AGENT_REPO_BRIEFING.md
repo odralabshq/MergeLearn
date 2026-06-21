@@ -35,7 +35,7 @@ explicitly configures that behavior. Raw diffs and source snippets are opt-in.
 - Package name: `mergelearn`
 - Language/runtime: TypeScript on Node.js >= 20
 - Package manager: npm
-- License: MIT
+- License: PolyForm Noncommercial License 1.0.0 (`PolyForm-Noncommercial-1.0.0`)
 - Current package status: private package, not public npm release
 - CLI bin names after build/link: `mergelearn`, `mergelearn-mcp`
 - Main source directory: `src/`
