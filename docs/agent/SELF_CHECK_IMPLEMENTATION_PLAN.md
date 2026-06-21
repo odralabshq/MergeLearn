@@ -118,7 +118,7 @@ Work:
 - Keep existing defaults unless a count flag proves necessary.
 - Assert MCP structured output includes the new fields.
 - Document how an MCP agent can use `selfCheck` interactively.
-- Dogfood on `KnowMerge` and at least one Hermes repo.
+- Dogfood on `mergeLearn` and at least one Hermes repo.
 
 ## Opus 4.8 review checkpoints
 
@@ -195,5 +195,5 @@ Completed on 2026-06-21:
 - Added code-language gating, username/path-token filtering, deterministic shuffled choices, and prompt answer-leak prevention after Opus review.
 - Added CLI/MCP/smoke assertions and generator/privacy regression tests.
 - Verification passed: `npm run check && npm test && npm run smoke:bin && npm pack --dry-run`.
-- Dogfood passed on KnowMerge, `/home/adam/startup/hermes-app`, public `octocat/Hello-World`, and a synthetic TypeScript code repo.
+- Dogfood passed on mergeLearn, `/home/adam/startup/hermes-app`, public `octocat/Hello-World`, and a synthetic TypeScript code repo.
 

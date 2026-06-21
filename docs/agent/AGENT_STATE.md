@@ -14,7 +14,7 @@ Build MergeLearn / MergeGate / Code Understanding Assistant: a local-first, Git-
 - Advisory and educational, not a merge blocker.
 
 ## Repository state
-- Path: `/home/adam/KnowMerge`
+- Path: `/home/adam/mergeLearn`
 - Branch: `main`; latest committed baseline before MCP slice: `f630e13`.
 - Separate product research report: not found; using manual thesis for now.
 

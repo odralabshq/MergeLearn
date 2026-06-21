@@ -1,4 +1,4 @@
-Review complete. I inspected the schema/types, both generators (selfCheck.ts, repoTips.ts), the finalizer in diffCollector.ts, the renderer, redaction, snippet extraction, classify, and the dogfood packets for KnowMerge, hermes-app, and the online README run. Findings below, concrete and grounded.
+Review complete. I inspected the schema/types, both generators (selfCheck.ts, repoTips.ts), the finalizer in diffCollector.ts, the renderer, redaction, snippet extraction, classify, and the dogfood packets for mergeLearn, hermes-app, and the online README run. Findings below, concrete and grounded.
 
 ═══════════════════════════════════════════
 OPUS 4.8 POST-IMPLEMENTATION REVIEW — MergeLearn self-check slice
@@ -12,7 +12,7 @@ VERDICT: Strong, well-scoped slice. Architecture is clean (shared finalizeContex
 
 1a. Do not stage docs/agent/AUTOLOOP_STATE.json.
    It is machine-specific agent scratch state and leaks an absolute user path:
-     docs/agent/AUTOLOOP_STATE.json:5 → "repo": "/home/adam/KnowMerge"
+     docs/agent/AUTOLOOP_STATE.json:5 → "repo": "/home/adam/mergeLearn"
    It is currently untracked. Add it to .gitignore rather than committing it.
    Fix: append to .gitignore:
      docs/agent/AUTOLOOP_STATE.json
@@ -42,9 +42,9 @@ VERDICT: Strong, well-scoped slice. Architecture is clean (shared finalizeContex
    shouldSnippet() (snippets.ts:18-20) excludes binary/deleted/dependency/
    config, but NOT markdown, JSON, YAML, or unknown. So cloze runs over docs
    and produces meaningless or embarrassing questions:
-     KnowMerge Q6: "Fill the blank in ...PLAN.md:1: # ____ self-check
+     mergeLearn Q6: "Fill the blank in ...PLAN.md:1: # ____ self-check
                     implementation plan" → "Structured"
-     KnowMerge Q7: "Fill the blank in CLI_USAGE.md:45: ```____" → "bash"
+     mergeLearn Q7: "Fill the blank in CLI_USAGE.md:45: ```____" → "bash"
                     (filling in a code-fence language tag)
      online README Q2: "Fill the blank in README:1: ____ World!" → "Hello"
    These are not learning questions about a code change; they're trivia about
@@ -128,5 +128,5 @@ Suggested commit sequencing:
   2. Gate cloze to code languages in selfCheck.ts.               [must, ~5 lines]
   3. Deterministic choice shuffle + global token replace.        [should]
   4. Same-context distractor preference + path/username token drop. [should]
-Re-run npm run check && npm test && npm run smoke:bin, re-dogfood KnowMerge,
+Re-run npm run check && npm test && npm run smoke:bin, re-dogfood mergeLearn,
 and confirm the JSON/MD no longer contain "adam" or doc-fence clozes before commit.

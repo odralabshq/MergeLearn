@@ -68,7 +68,7 @@ The repository has a tested TypeScript CLI/core/MCP slice. `collectChangeContext
 - Markdown packets now render repo tips, self-check prompts, and a separate answer key.
 - Snippet-derived cloze/MCQ questions are opt-in, source-code-language-gated, redaction-safe, and protected against username/path-token leaks.
 - Opus 4.8 post-implementation review completed; must-fix privacy/quality issues were addressed.
-- Final dogfood passed on KnowMerge, `/home/adam/startup/hermes-app`, public `octocat/Hello-World`, and a synthetic TypeScript repo.
+- Final dogfood passed on mergeLearn, `/home/adam/startup/hermes-app`, public `octocat/Hello-World`, and a synthetic TypeScript repo.
 
 ## What to read first after reset
 1. `docs/agent/AGENT_STATE.md`

@@ -4,7 +4,7 @@ Purpose: a standalone report to hand to the next agent. It covers (1) what was
 done in this session, (2) a review of the current design with focus on the
 education/revision core, and (3) concrete proposed next steps.
 
-Repo: `/home/adam/KnowMerge` (package `mergelearn`). Product: a local-first,
+Repo: `/home/adam/mergeLearn` (package `mergelearn`). Product: a local-first,
 Git-first, MCP-first assistant that helps developers understand AI-assisted code
 changes. Advisory and educational, not a merge blocker.
 

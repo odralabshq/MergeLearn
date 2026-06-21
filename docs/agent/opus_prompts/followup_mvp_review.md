@@ -1,6 +1,6 @@
 You are Opus/Kiro reviewing the MergeLearn MVP after several local-first product slices.
 
-Repository: /home/adam/KnowMerge
+Repository: /home/adam/mergeLearn
 Current branch: main
 Recent commits include:
 - d256e5e feat: add redacted source snippets

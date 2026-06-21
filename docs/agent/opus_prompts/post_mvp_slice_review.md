@@ -1,4 +1,4 @@
-You are Opus/Kiro reviewing the MergeLearn MVP slice in /home/adam/KnowMerge.
+You are Opus/Kiro reviewing the MergeLearn MVP slice in /home/adam/mergeLearn.
 
 Please inspect the current repository and critique the product/code before scope expands.
 

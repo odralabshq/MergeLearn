@@ -31,7 +31,7 @@ explicitly configures that behavior. Raw diffs and source snippets are opt-in.
 
 ## Repository facts
 
-- Repository path in the current environment: `/home/adam/KnowMerge`
+- Repository path in the current environment: `/home/adam/mergeLearn`
 - Package name: `mergelearn`
 - Language/runtime: TypeScript on Node.js >= 20
 - Package manager: npm
@@ -114,9 +114,9 @@ Vitest tests. The smoke script exercises CLI JSON, CLI Markdown with snippets,
 branch diff analysis, and MCP stdio tool listing.
 
 Hermes MCP integration has also been dogfooded. The default Hermes profile has
-a `mergelearn` MCP server pointing at `node /home/adam/KnowMerge/dist/mcp.js`
+a `mergelearn` MCP server pointing at `node /home/adam/mergeLearn/dist/mcp.js`
 with allowed roots including `/home/adam/startup`, `/home/adam/.hermes/hermes-agent`,
-and `/home/adam/KnowMerge`. Fresh Hermes sessions successfully called MergeLearn
+and `/home/adam/mergeLearn`. Fresh Hermes sessions successfully called MergeLearn
 against `/home/adam/startup/hermes-app` for both working-tree and branch-diff
 analysis.
 
@@ -125,7 +125,7 @@ analysis.
 Fresh local setup:
 
 ```bash
-cd /home/adam/KnowMerge
+cd /home/adam/mergeLearn
 npm install
 npm run build
 ```
@@ -165,7 +165,7 @@ npm run build
 MCP stdio server command:
 
 ```bash
-MERGELEARN_ALLOWED_ROOTS=/path/to/repos node /home/adam/KnowMerge/dist/mcp.js
+MERGELEARN_ALLOWED_ROOTS=/path/to/repos node /home/adam/mergeLearn/dist/mcp.js
 ```
 
 Example MCP client config:
@@ -175,9 +175,9 @@ Example MCP client config:
   "mcpServers": {
     "mergelearn": {
       "command": "node",
-      "args": ["/home/adam/KnowMerge/dist/mcp.js"],
+      "args": ["/home/adam/mergeLearn/dist/mcp.js"],
       "env": {
-        "MERGELEARN_ALLOWED_ROOTS": "/home/adam/KnowMerge:/path/to/other/repos"
+        "MERGELEARN_ALLOWED_ROOTS": "/home/adam/mergeLearn:/path/to/other/repos"
       }
     }
   }
@@ -474,7 +474,7 @@ When writing new features, keep the dependency order:
 Test this repo's working tree:
 
 ```bash
-node dist/cli.js analyze --repo /home/adam/KnowMerge --format markdown
+node dist/cli.js analyze --repo /home/adam/mergeLearn --format markdown
 ```
 
 Test a Hermes app branch diff, replacing refs as needed:

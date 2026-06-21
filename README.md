@@ -25,7 +25,7 @@ Current status: private dogfood MVP.
 ## Local setup
 
 ```bash
-cd /home/adam/KnowMerge
+cd /home/adam/mergeLearn
 npm install
 npm run build
 ```
@@ -106,9 +106,9 @@ Configure your MCP client to launch the built stdio server:
   "mcpServers": {
     "mergelearn": {
       "command": "node",
-      "args": ["/home/adam/KnowMerge/dist/mcp.js"],
+      "args": ["/home/adam/mergeLearn/dist/mcp.js"],
       "env": {
-        "MERGELEARN_ALLOWED_ROOTS": "/home/adam/KnowMerge:/path/to/other/repos"
+        "MERGELEARN_ALLOWED_ROOTS": "/home/adam/mergeLearn:/path/to/other/repos"
       }
     }
   }
@@ -184,10 +184,10 @@ jobs:
       - name: Checkout MergeLearn
         uses: actions/checkout@v4
         with:
-          repository: YOUR_ORG_OR_USER/KnowMerge
+          repository: YOUR_ORG_OR_USER/mergeLearn
           path: .mergelearn
           fetch-depth: 1
-          # If KnowMerge is private and outside this repo/org, add:
+          # If mergeLearn is private and outside this repo/org, add:
           # token: ${{ secrets.MERGELEARN_REPO_TOKEN }}
 
       - name: Setup Node
@@ -221,7 +221,7 @@ jobs:
 CI notes:
 
 - Use `fetch-depth: 0` for the target repo so branch diffs have enough Git history.
-- Replace `YOUR_ORG_OR_USER/KnowMerge` with the actual repository that contains this project.
+- Replace `YOUR_ORG_OR_USER/mergeLearn` with the actual repository that contains this project.
 - For private cross-repo checkout, create a read-only token secret and use it only for the MergeLearn checkout step.
 - This workflow uploads the packet as an artifact. It does not block merges because of risk findings.
 - If you want a required technical check, make only tool failures fail the job.

@@ -29,9 +29,9 @@ Use the built output for stable client configuration:
   "mcpServers": {
     "mergelearn": {
       "command": "node",
-      "args": ["/home/adam/KnowMerge/dist/mcp.js"],
+      "args": ["/home/adam/mergeLearn/dist/mcp.js"],
       "env": {
-        "MERGELEARN_ALLOWED_ROOTS": "/home/adam/KnowMerge"
+        "MERGELEARN_ALLOWED_ROOTS": "/home/adam/mergeLearn"
       }
     }
   }
@@ -44,10 +44,10 @@ For development, use `tsx` directly:
 {
   "mcpServers": {
     "mergelearn-dev": {
-      "command": "/home/adam/KnowMerge/node_modules/.bin/tsx",
-      "args": ["/home/adam/KnowMerge/src/mcp.ts"],
+      "command": "/home/adam/mergeLearn/node_modules/.bin/tsx",
+      "args": ["/home/adam/mergeLearn/src/mcp.ts"],
       "env": {
-        "MERGELEARN_ALLOWED_ROOTS": "/home/adam/KnowMerge"
+        "MERGELEARN_ALLOWED_ROOTS": "/home/adam/mergeLearn"
       }
     }
   }
@@ -66,7 +66,7 @@ Working tree:
 
 ```json
 {
-  "repoPath": "/home/adam/KnowMerge",
+  "repoPath": "/home/adam/mergeLearn",
   "format": "markdown",
   "includeSnippets": false,
   "maxSnippets": 8,
@@ -78,7 +78,7 @@ Branch diff:
 
 ```json
 {
-  "repoPath": "/home/adam/KnowMerge",
+  "repoPath": "/home/adam/mergeLearn",
   "baseRef": "main",
   "headRef": "HEAD",
   "format": "json",

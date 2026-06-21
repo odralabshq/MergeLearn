@@ -1,7 +1,7 @@
 # Design review: education/revision core and proposed refinements
 
 Audience: the next coding agent working on MergeLearn.
-Author: reviewing agent, grounded in the current `/home/adam/KnowMerge` source.
+Author: reviewing agent, grounded in the current `/home/adam/mergeLearn` source.
 Scope: assess current state, judge MVP quality, and propose how to make the
 core education/revision experience the best part of the product. Incorporates
 two user ideas: (1) repo tips, (2) solvable fill-in-the-blank code puzzles.

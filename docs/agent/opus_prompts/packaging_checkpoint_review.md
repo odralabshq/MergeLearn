@@ -1,6 +1,6 @@
 You are Opus/Kiro reviewing the MergeLearn MVP after packaging, snippet, MCP, and confidence-label slices.
 
-Repository: /home/adam/KnowMerge
+Repository: /home/adam/mergeLearn
 Current branch: main
 
 Please inspect the repository and critique readiness for a local-first MVP handoff.

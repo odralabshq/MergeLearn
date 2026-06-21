@@ -250,7 +250,7 @@ Reviewer judged the structured education slice strong and well-scoped: shared `f
 - Replaced all exact identifier occurrences in cloze prompts so the answer is not leaked later in the same line.
 - Preferred same-snippet distractors before global snippet tokens, and skipped weak MCQ choices.
 - Added tests for non-code snippet skipping, answer-leak prevention, shuffled choices, and username/path token exclusion.
-- Re-ran dogfood on KnowMerge, `/home/adam/startup/hermes-app`, a public `octocat/Hello-World` clone, and a synthetic TypeScript repo.
+- Re-ran dogfood on mergeLearn, `/home/adam/startup/hermes-app`, a public `octocat/Hello-World` clone, and a synthetic TypeScript repo.
 
 ### Deferred
 - AST/tree-sitter semantic puzzles remain out of scope for this local-first deterministic slice.
