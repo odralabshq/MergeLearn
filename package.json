@@ -38,7 +38,7 @@
     "code-understanding",
     "ai-code-review"
   ],
-  "author": "",
+  "author": "Odra Labs",
   "license": "PolyForm-Noncommercial-1.0.0",
   "dependencies": {
     "@modelcontextprotocol/sdk": "^1.29.0",

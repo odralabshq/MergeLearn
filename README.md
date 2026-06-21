@@ -10,7 +10,7 @@ Current status: private dogfood MVP.
 
 MergeLearn is licensed under the PolyForm Noncommercial License 1.0.0.
 
-Noncommercial use is allowed under the public license. Commercial use requires separate permission from the copyright holder. The copyright holder may also grant separate commercial, internal, or company-specific licenses outside the public license.
+Noncommercial use is allowed under the public license. Commercial use requires separate permission from the copyright holder, Odra Labs. Odra Labs may also grant separate commercial, internal, or company-specific licenses outside the public license.
 
 This is a source-available license, not an OSI-approved open-source license.
 
