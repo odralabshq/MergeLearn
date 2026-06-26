@@ -36,6 +36,12 @@ if (!markdown.includes('# Change Understanding Packet')) {
 
 await runCli(['analyze', '--repo', root, '--base', 'HEAD', '--format', 'json']);
 
+const guard = await runCli(['guard', '--repo', root, '--base', 'HEAD', '--out', '.mergelearn/smoke', '--format', 'json']);
+const guardReport = JSON.parse(guard);
+if (!guardReport.questionSetId || !Array.isArray(guardReport.questions)) {
+  throw new Error('CLI guard smoke did not return a GuardReport-shaped output');
+}
+
 const transport = new StdioClientTransport({
   command: 'node',
   args: ['dist/mcp.js'],
