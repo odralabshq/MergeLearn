@@ -15,11 +15,15 @@
     "mergelearn-mcp": "./dist/mcp.js"
   },
   "files": [
+    "action.yml",
     "dist",
     "docs/CLI_USAGE.md",
     "docs/EVAL_AUTHORING.md",
     "docs/MCP_SETUP.md",
     "docs/MERGELEARN_FULL_GUIDE.md",
+    "docs/PR_GUARD.md",
+    "docs/PR_GUARD_DESIGN_REVIEW.md",
+    "docs/PR_GUARD_IMPLEMENTATION_PLAN.md",
     "docs/RELEASE_CHECKLIST.md",
     "LICENSE",
     "README.md"
@@ -28,6 +32,8 @@
     "build": "tsc -p tsconfig.json",
     "check": "tsc -p tsconfig.json --noEmit",
     "smoke:bin": "npm run build && node scripts/smoke-bin.mjs",
+    "guard:eval:local": "npm run build && node scripts/eval-local-fixtures.mjs",
+    "guard:eval:public": "npm run build && node scripts/eval-public-prs.mjs",
     "test": "vitest run",
     "test:watch": "vitest",
     "cli": "tsx src/cli.ts",

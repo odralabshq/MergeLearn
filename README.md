@@ -24,6 +24,19 @@ This is a source-available license, not an OSI-approved open-source license.
 - Optionally include bounded, best-effort-redacted source snippets and snippet-derived fill-in-the-blank questions.
 - Expose the same analyzer through a stdio MCP server.
 
+## MergeLearn Guard: PR understanding check
+
+This branch also includes MergeLearn Guard, a lightweight GitHub Action and CLI mode for PR understanding checks. It generates grounded questions from a PR diff and can optionally fail until the PR body contains answers.
+
+Quick local run:
+
+```bash
+npm run build
+node dist/cli.js guard --repo . --base origin/main --head HEAD --out .mergelearn --format markdown
+```
+
+GitHub Action usage and blocking-mode answer format are documented in `docs/PR_GUARD.md`.
+
 ## Requirements
 
 - Node.js >= 20

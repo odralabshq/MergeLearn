@@ -1,0 +1,54 @@
+name: MergeLearn Guard
+description: Generate grounded PR-understanding questions and optionally require PR-body answers.
+inputs:
+  mode:
+    description: advisory or blocking
+    required: false
+    default: advisory
+  config:
+    description: Path to .mergelearn.yml
+    required: false
+    default: .mergelearn.yml
+  repo:
+    description: Repository checkout path
+    required: false
+    default: ${{ github.workspace }}
+  base:
+    description: Base ref or SHA. Defaults to pull_request.base.sha.
+    required: false
+    default: ''
+  head:
+    description: Head ref or SHA. Defaults to pull_request.head.sha.
+    required: false
+    default: ''
+  out:
+    description: Output directory for JSON and Markdown reports
+    required: false
+    default: .mergelearn
+  skip-draft:
+    description: Skip draft pull requests
+    required: false
+    default: 'true'
+runs:
+  using: composite
+  steps:
+    - name: Install MergeLearn Guard dependencies
+      shell: bash
+      working-directory: ${{ github.action_path }}
+      run: npm ci --ignore-scripts
+    - name: Build MergeLearn Guard
+      shell: bash
+      working-directory: ${{ github.action_path }}
+      run: npm run build
+    - name: Run MergeLearn Guard
+      shell: bash
+      working-directory: ${{ github.action_path }}
+      env:
+        INPUT_MODE: ${{ inputs.mode }}
+        INPUT_CONFIG: ${{ inputs.config }}
+        INPUT_REPO: ${{ inputs.repo }}
+        INPUT_BASE: ${{ inputs.base }}
+        INPUT_HEAD: ${{ inputs.head }}
+        INPUT_OUT: ${{ inputs.out }}
+        INPUT_SKIP_DRAFT: ${{ inputs.skip-draft }}
+      run: node dist/action.js
